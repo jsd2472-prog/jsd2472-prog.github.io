@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSD CONCEPTS — Wear OS Apps &amp; Watch Faces</title>
+    <meta
+      name="description"
+      content="Official hub for JSD CONCEPTS Wear OS apps and custom smartwatch faces, starting with Wristwatch TV for Galaxy Watch &amp; Wear OS 6."
+    />
+    <link rel="icon" type="image/jpeg" href="jsd-circular.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand" href="#top">
+          <img src="jsd-circular.jpg" alt="JSD CONCEPTS Logo" />
+          <span>JSD <span class="brand-accent">CONCEPTS</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#apps">Apps</a>
+          <a href="#watchfaces">Watch Faces</a>
+          <a href="#install">Install Guide</a>
+          <a href="privacy.html">Privacy</a>
+          <a
+            class="nav-cta"
+            href="https://github.com/jsd2472-prog"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow"><span class="dot"></span> Wear OS 6 Independent Studio</span>
+            <h1>
+              Standalone <span class="gradient-text">Apps &amp; Watch Faces</span> Built for Your Wrist
+            </h1>
+            <p class="hero-lead">
+              Welcome to <strong>JSD CONCEPTS</strong> — crafting lightweight, standalone Wear OS
+              apps and high-contrast OLED watch faces engineered for Galaxy Watch and Wear OS 6.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="#apps">Download Wristwatch TV</a>
+              <a class="btn btn-secondary" href="#watchfaces">Upcoming Watch Faces</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <strong>Wear OS 3.5 – 6</strong>
+                <span>API 30 through API 36</span>
+              </div>
+              <div class="stat-item">
+                <strong>100% Standalone</strong>
+                <span>Runs directly on your watch</span>
+              </div>
+              <div class="stat-item">
+                <strong>Signed Releases</strong>
+                <span>Verified SHA-256 APKs</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="logo-showcase">
+              <img src="jsd-circular.jpg" alt="JSD CONCEPTS Circular Monogram" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="apps">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Wear OS Apps</h2>
+              <p>Standalone watch apps tested on real Galaxy Watch hardware.</p>
+            </div>
+          </div>
+          <div class="apps-grid" id="apps-container"></div>
+        </div>
+      </section>
+
+      <section class="section" id="watchfaces">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Watch Faces</h2>
+              <p>Custom OLED watch faces in development for Wear OS Watch Face Format.</p>
+            </div>
+          </div>
+          <div class="faces-grid" id="faces-container"></div>
+        </div>
+      </section>
+
+      <section class="section" id="install">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Quick Watch Install Guide</h2>
+              <p>Install any signed JSD CONCEPTS APK directly onto your Wear OS watch over Wi-Fi.</p>
+            </div>
+          </div>
+          <div class="guide-grid">
+            <div class="step-card">
+              <span class="step-num">1</span>
+              <h3>Enable Wireless Debugging</h3>
+              <p>
+                On your watch, open <strong>Settings → Developer options → Wireless debugging</strong>
+                and make sure your watch is on the same Wi-Fi network as your computer.
+              </p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">2</span>
+              <h3>Pair &amp; Connect via ADB</h3>
+              <p>Tap <strong>Pair new device</strong> on the watch, pair once, then connect to the main port:</p>
+              <div class="code-box">
+                <code>adb connect WATCH_IP:PORT</code>
+                <button class="copy-btn" type="button" data-copy="adb connect WATCH_IP:PORT">Copy</button>
+              </div>
+            </div>
+            <div class="step-card">
+              <span class="step-num">3</span>
+              <h3>Install the Signed APK</h3>
+              <p>Push and install the release APK directly onto your watch:</p>
+              <div class="code-box">
+                <code>adb install -r WristwatchTV-1.0.0-release.apk</code>
+                <button
+                  class="copy-btn"
+                  type="button"
+                  data-copy="adb install -r WristwatchTV-1.0.0-release.apk"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>&copy; 2026 <strong>JSD CONCEPTS</strong>. Built for Wear OS.</div>
+        <div class="footer-links">
+          <a href="#apps">Apps</a>
+          <a href="#watchfaces">Watch Faces</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="https://github.com/jsd2472-prog" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="catalog.js"></script>
+  </body>
+</html>

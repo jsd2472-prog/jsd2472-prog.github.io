@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — JSD CONCEPTS</title>
+    <link rel="icon" type="image/jpeg" href="jsd-circular.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand" href="index.html">
+          <img src="jsd-circular.jpg" alt="JSD CONCEPTS Logo" />
+          <span>JSD <span class="brand-accent">CONCEPTS</span></span>
+        </a>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="index.html#apps">Apps</a>
+          <a href="index.html#watchfaces">Watch Faces</a>
+          <a class="nav-cta" href="https://github.com/jsd2472-prog" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <article class="prose-card">
+        <h1>Privacy Policy</h1>
+        <p><strong>Effective Date:</strong> December 6, 2026 &nbsp;•&nbsp; <strong>Developer:</strong> JSD CONCEPTS</p>
+        <p>
+          JSD CONCEPTS builds standalone Wear OS applications and watch faces, including
+          <strong>Wristwatch TV</strong> (<code>jsd.wristwatchtv</code>). Your privacy matters: we do
+          not collect, sell, rent, or transmit your personal data to any JSD CONCEPTS servers.
+        </p>
+
+        <h2>1. Data Stored Locally on Your Device</h2>
+        <p>
+          App preferences—such as favorite channels, custom stream URLs, playlist URLs, renamed
+          channels, and EPG guide URLs—are stored strictly on your watch using Android
+          <code>SharedPreferences</code>. You can clear this data at any time by clearing app storage
+          or uninstalling the app.
+        </p>
+
+        <h2>2. Permissions Used by Wristwatch TV</h2>
+        <ul>
+          <li>
+            <strong>Internet &amp; Network State:</strong> Used solely to load user-selected or
+            publicly available live media streams (HLS/DASH), M3U playlists, and XMLTV program guides.
+          </li>
+          <li>
+            <strong>Location (Optional — Approximate / Fine):</strong> Only requested if you tap
+            <em>Local Channels</em>. Your device coordinates are reverse-geocoded on-device to identify
+            your city/country and filter regional public channels. Location data is never logged or
+            sent to JSD CONCEPTS.
+          </li>
+          <li>
+            <strong>Voice Recognition:</strong> Voice commands use the built-in Wear OS system speech
+            recognizer intent; JSD CONCEPTS does not record or store audio.
+          </li>
+        </ul>
+
+        <h2>3. Third-Party Streams &amp; Services</h2>
+        <p>
+          When you play a third-party media stream or load a custom M3U/EPG URL, your watch connects
+          directly to that media host, which is governed by that host's own privacy practices.
+        </p>
+
+        <h2>4. Contact</h2>
+        <p>
+          For support or privacy questions regarding any JSD CONCEPTS app or watch face, please open
+          an issue on our GitHub profile at
+          <a href="https://github.com/jsd2472-prog" target="_blank" rel="noopener" style="color: var(--orange-bright)">
+            github.com/jsd2472-prog
+          </a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>&copy; 2026 <strong>JSD CONCEPTS</strong>. Built for Wear OS.</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="https://github.com/jsd2472-prog" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSD CONCEPTS — Downloads &amp; Feedback Dashboard</title>
+    <link rel="icon" type="image/jpeg" href="jsd-circular.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0c10;
+        --elev: #12141b;
+        --card: #161922;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-accent: rgba(255, 115, 29, 0.38);
+        --text: #f4f6fa;
+        --muted: #9aa3b2;
+        --orange: #ff6b00;
+        --orange-bright: #ff9a2e;
+        --green: #22c55e;
+        --radius: 16px;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        background-image: radial-gradient(circle at 15% 5%, rgba(255, 107, 0, 0.14), transparent 36%);
+        color: var(--text);
+        line-height: 1.5;
+      }
+      a { color: inherit; text-decoration: none; }
+      .wrap { width: min(100% - 2rem, 1120px); margin: 0 auto; padding-bottom: 3rem; }
+      header {
+        position: sticky; top: 0; z-index: 20;
+        background: rgba(11, 12, 16, 0.85); backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+      .hdr-in {
+        width: min(100% - 2rem, 1120px); margin: 0 auto; height: 68px;
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      }
+      .brand { display: flex; align-items: center; gap: 0.7rem; font-family: "Space Grotesk", sans-serif; font-weight: 700; }
+      .brand img { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--border-accent); }
+      .accent { color: var(--orange-bright); }
+      .hdr-actions { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        padding: 0.52rem 0.95rem; border-radius: 10px; font-weight: 600; font-size: 0.86rem;
+        border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer;
+        transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      }
+      .btn:hover { border-color: var(--border-accent); transform: translateY(-1px); }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--orange), var(--orange-bright));
+        color: #120c07; border-color: transparent;
+      }
+      .status-bar {
+        display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+        margin: 1.4rem 0 1rem; color: var(--muted); font-size: 0.86rem;
+      }
+      .pill {
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        padding: 0.24rem 0.65rem; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+        background: rgba(255, 107, 0, 0.14); border: 1px solid var(--border-accent); color: var(--orange-bright);
+      }
+      .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+      .kpi-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.8rem;
+      }
+      .kpi {
+        background: linear-gradient(160deg, var(--card), var(--elev));
+        border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.3rem;
+      }
+      .kpi.hi { border-color: var(--border-accent); }
+      .kpi-label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+      .kpi-val { font-family: "Space Grotesk", sans-serif; font-size: 2.1rem; font-weight: 700; margin: 0.2rem 0; }
+      .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+      h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.35rem; margin: 1.8rem 0 0.85rem; }
+      .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.1rem; }
+      .card {
+        background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem;
+      }
+      .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.8rem; }
+      .card h3 { font-family: "Space Grotesk", sans-serif; margin: 0; font-size: 1.15rem; }
+      .muted { color: var(--muted); font-size: 0.86rem; }
+      .asset-row {
+        display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+        padding: 0.65rem 0.8rem; border-radius: 10px; background: #0e1017; border: 1px solid var(--border);
+        margin: 0.55rem 0;
+      }
+      .dl-count { font-family: "Space Grotesk", sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--orange-bright); }
+      .bar-track { height: 7px; border-radius: 999px; background: #232735; overflow: hidden; margin: 0.75rem 0 0.9rem; }
+      .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--orange), var(--orange-bright)); }
+      .links-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+      .reddit-card { display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; }
+      .sub-tag {
+        display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 0.22rem 0.6rem;
+        border-radius: 8px; background: rgba(255, 69, 0, 0.16); color: #ff6b35; border: 1px solid rgba(255, 69, 0, 0.35);
+      }
+      .note-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .note-inputs label { font-size: 0.74rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.25rem; }
+      .note-inputs input {
+        background: #0d0f15; border: 1px solid var(--border); border-radius: 8px;
+        color: var(--text); padding: 0.4rem 0.55rem; font-size: 0.88rem; width: 100%;
+      }
+      .issue-list { display: flex; flex-direction: column; gap: 0.7rem; }
+      .issue-item {
+        background: #0e1017; border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1rem;
+        display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+      }
+      .empty-box {
+        background: #0e1017; border: 1px dashed var(--border); border-radius: 12px;
+        padding: 1.25rem; text-align: center; color: var(--muted); font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="hdr-in">
+        <a class="brand" href="https://jsd2472-prog.github.io/">
+          <img src="jsd-circular.jpg" alt="JSD CONCEPTS" />
+          <span>JSD <span class="accent">CONCEPTS</span> &nbsp;Dashboard</span>
+        </a>
+        <div class="hdr-actions">
+          <button class="btn btn-primary" id="btn-refresh" type="button">Refresh Live Stats</button>
+          <a class="btn" href="https://www.reddit.com/notifications" target="_blank" rel="noopener">Reddit Inbox</a>
+          <a class="btn" href="https://jsd2472-prog.github.io/" target="_blank" rel="noopener">Live Site</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="status-bar">
+        <span class="pill"><span class="dot"></span> Live GitHub API Connected</span>
+        <span id="last-updated">Loading stats...</span>
+      </div>
+
+      <section class="kpi-grid">
+        <div class="kpi hi">
+          <div class="kpi-label">Total APK Downloads</div>
+          <div class="kpi-val" id="kpi-downloads">--</div>
+          <div class="kpi-sub">Across all GitHub Releases</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Published Releases</div>
+          <div class="kpi-val" id="kpi-releases">--</div>
+          <div class="kpi-sub">Wristwatch TV &amp; JSD Apex</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">GitHub Stars</div>
+          <div class="kpi-val" id="kpi-stars">--</div>
+          <div class="kpi-sub">Total across JSD repos</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">GitHub Issues &amp; Replies</div>
+          <div class="kpi-val" id="kpi-issues">--</div>
+          <div class="kpi-sub">User bug reports &amp; feedback</div>
+        </div>
+      </section>
+
+      <h2>Downloads by Release (Live GitHub API)</h2>
+      <section class="grid-2" id="products-grid"></section>
+
+      <h2>Reddit Posts &amp; Comments Hub</h2>
+      <p class="muted" style="margin-top:-0.4rem; margin-bottom:0.9rem;">
+        Jump straight to any thread or your Reddit Inbox to reply to comments. You can also log quick upvote/comment snapshots locally below.
+      </p>
+      <section class="grid-2" id="reddit-grid"></section>
+
+      <h2>GitHub Issues &amp; Feedback Feed</h2>
+      <section class="issue-list" id="issues-list"></section>
+    </main>
+
+    <script src="stats-data.js" onerror="void 0"></script>
+    <script>
+      const DEFAULT_CONFIG = {
+        repos: [
+          {
+            owner: "jsd2472-prog",
+            repo: "WristwatchTV-WearOS6",
+            name: "Wristwatch TV",
+            type: "Wear OS App",
+            driveUrl: "https://drive.google.com/file/d/1sogX07Dx83cqZF-ck4wAmA-hYMmWmpo7/view?usp=drivesdk"
+          },
+          {
+            owner: "jsd2472-prog",
+            repo: "JsdApex-WearOS6",
+            name: "JSD Apex",
+            type: "Wear OS 6 Watch Face",
+            driveUrl: "https://drive.google.com/file/d/15_2FB4_8xlMctZ92s1Yrp0oY2mg7nxa_/view?usp=drivesdk"
+          }
+        ],
+        redditPosts: [
+          {
+            id: "wearos",
+            subreddit: "r/WearOS",
+            title: "Wristwatch TV + JSD Apex Showcase",
+            url: "https://www.reddit.com/r/WearOS/comments/1yej7x2/i_built_a_free_standalone_live_tv_app_wristwatch/",
+            products: "Wristwatch TV, JSD Apex"
+          },
+          {
+            id: "galaxywatch",
+            subreddit: "r/GalaxyWatch",
+            title: "Galaxy Watch 5 Pro Showcase (Wristwatch TV & JSD Apex)",
+            url: "https://www.reddit.com/user/Hefty_Proposal_4341/submitted/",
+            products: "Wristwatch TV, JSD Apex"
+          },
+          {
+            id: "androidwatchfaces",
+            subreddit: "r/androidwatchfaces",
+            title: "[Free] JSD Apex — Customizable Wear OS 6 Hybrid Watch Face",
+            url: "https://www.reddit.com/r/androidwatchfaces/comments/1yejlmo/free_jsd_apex_customizable_wear_os_6_hybrid_watch/",
+            products: "JSD Apex"
+          }
+        ]
+      };
+
+      function fmtDate(iso) {
+        if (!iso) return "";
+        try { return new Date(iso).toLocaleString(); } catch { return iso; }
+      }
+
+      function renderData(data, sourceLabel) {
+        document.getElementById("kpi-downloads").textContent = data.totalDownloads ?? 0;
+        const relCount = (data.products || []).reduce((acc, p) => acc + (p.releases?.length || 0), 0);
+        document.getElementById("kpi-releases").textContent = relCount;
+        document.getElementById("kpi-stars").textContent = data.totalStars ?? 0;
+        document.getElementById("kpi-issues").textContent = (data.issues || []).length;
+        document.getElementById("last-updated").textContent = `Updated (${sourceLabel}): ${fmtDate(data.generatedAt)}`;
+
+        const maxDl = Math.max(1, ...(data.products || []).map((p) => p.totalDownloads || 0));
+        const prodGrid = document.getElementById("products-grid");
+        prodGrid.innerHTML = (data.products || [])
+          .map((p) => {
+            const pct = Math.round(((p.totalDownloads || 0) / maxDl) * 100);
+            const assetHtml = (p.releases || [])
+              .flatMap((rel) =>
+                (rel.assets || []).map(
+                  (a) => `
+                  <div class="asset-row">
+                    <div>
+                      <div style="font-weight:600; font-size:0.9rem;">${a.name}</div>
+                      <div class="muted">${rel.tag} • ${(a.sizeBytes / 1024 / 1024 >= 1 ? (a.sizeBytes / 1024 / 1024).toFixed(2) + " MB" : (a.sizeBytes / 1024).toFixed(1) + " KB")}</div>
+                    </div>
+                    <div class="dl-count">${a.downloadCount} <span class="muted" style="font-size:0.75rem;">DLs</span></div>
+                  </div>`
+                )
+              )
+              .join("");
+
+            return `
+              <article class="card">
+                <div class="card-top">
+                  <div>
+                    <h3>${p.name}</h3>
+                    <div class="muted">${p.type} • ★ ${p.stars}</div>
+                  </div>
+                  <div class="dl-count">${p.totalDownloads}</div>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+                ${assetHtml || '<div class="muted">No release assets yet.</div>'}
+                <div class="links-row">
+                  <a class="btn" href="${p.repoUrl}/releases" target="_blank" rel="noopener">GitHub Releases</a>
+                  <a class="btn" href="${p.repoUrl}/issues" target="_blank" rel="noopener">Issues</a>
+                  ${p.driveUrl ? `<a class="btn" href="${p.driveUrl}" target="_blank" rel="noopener">Google Drive</a>` : ""}
+                </div>
+              </article>`;
+          })
+          .join("");
+
+        // Reddit cards with localStorage quick counters
+        const savedNotes = JSON.parse(localStorage.getItem("jsd_reddit_notes") || "{}");
+        const rGrid = document.getElementById("reddit-grid");
+        rGrid.innerHTML = (DEFAULT_CONFIG.redditPosts)
+          .map((post) => {
+            const n = savedNotes[post.id] || { upvotes: "", comments: "" };
+            return `
+              <article class="card reddit-card">
+                <div>
+                  <span class="sub-tag">${post.subreddit}</span>
+                  <h3 style="margin-top:0.55rem;">${post.title}</h3>
+                  <div class="muted" style="margin-top:0.25rem;">Products: ${post.products}</div>
+                </div>
+                <div class="note-inputs">
+                  <label>Upvotes (log)
+                    <input type="number" min="0" data-rid="${post.id}" data-field="upvotes" value="${n.upvotes}" placeholder="0" />
+                  </label>
+                  <label>Comments (log)
+                    <input type="number" min="0" data-rid="${post.id}" data-field="comments" value="${n.comments}" placeholder="0" />
+                  </label>
+                </div>
+                <div class="links-row">
+                  <a class="btn btn-primary" href="${post.url}" target="_blank" rel="noopener">Open Thread</a>
+                  <a class="btn" href="https://www.reddit.com/notifications" target="_blank" rel="noopener">Replies</a>
+                </div>
+              </article>`;
+          })
+          .join("");
+
+        rGrid.querySelectorAll("input[data-rid]").forEach((inp) => {
+          inp.addEventListener("input", () => {
+            const cur = JSON.parse(localStorage.getItem("jsd_reddit_notes") || "{}");
+            const id = inp.getAttribute("data-rid");
+            const field = inp.getAttribute("data-field");
+            cur[id] = cur[id] || {};
+            cur[id][field] = inp.value;
+            localStorage.setItem("jsd_reddit_notes", JSON.stringify(cur));
+          });
+        });
+
+        // GitHub issues feed
+        const issBox = document.getElementById("issues-list");
+        const issues = data.issues || [];
+        if (issues.length === 0) {
+          issBox.innerHTML = `<div class="empty-box">No GitHub issues or bug reports yet across Wristwatch TV or JSD Apex — everything is running smoothly!</div>`;
+        } else {
+          issBox.innerHTML = issues
+            .map(
+              (i) => `
+              <div class="issue-item">
+                <div>
+                  <div style="font-weight:600;">[${i.product}] #${i.number}: ${i.title}</div>
+                  <div class="muted">${i.state.toUpperCase()} • by @${i.author} • ${i.comments} comments • ${fmtDate(i.updatedAt)}</div>
+                </div>
+                <a class="btn" href="${i.url}" target="_blank" rel="noopener">Open &amp; Reply</a>
+              </div>`
+            )
+            .join("");
+        }
+      }
+
+      async function fetchLiveFromGitHub() {
+        const btn = document.getElementById("btn-refresh");
+        btn.textContent = "Refreshing...";
+        btn.disabled = true;
+        try {
+          const products = [];
+          const issues = [];
+          let totalDownloads = 0;
+          let totalStars = 0;
+
+          for (const r of DEFAULT_CONFIG.repos) {
+            const base = `https://api.github.com/repos/${r.owner}/${r.repo}`;
+            const [repoRes, relRes, issRes] = await Promise.all([
+              fetch(base),
+              fetch(`${base}/releases`),
+              fetch(`${base}/issues?state=all&per_page=20`)
+            ]);
+            const repoInfo = repoRes.ok ? await repoRes.json() : {};
+            const rels = relRes.ok ? await relRes.json() : [];
+            const iss = issRes.ok ? await issRes.json() : [];
+
+            let repoDl = 0;
+            const releaseList = (Array.isArray(rels) ? rels : []).map((rel) => {
+              const assets = (rel.assets || []).map((a) => {
+                repoDl += Number(a.download_count || 0);
+                return {
+                  name: a.name,
+                  downloadCount: Number(a.download_count || 0),
+                  sizeBytes: Number(a.size || 0),
+                  downloadUrl: a.browser_download_url
+                };
+              });
+              return { tag: rel.tag_name, title: rel.name, publishedAt: rel.published_at, htmlUrl: rel.html_url, assets };
+            });
+
+            const stars = Number(repoInfo.stargazers_count || 0);
+            totalDownloads += repoDl;
+            totalStars += stars;
+
+            products.push({
+              name: r.name,
+              type: r.type,
+              repo: `${r.owner}/${r.repo}`,
+              repoUrl: `https://github.com/${r.owner}/${r.repo}`,
+              driveUrl: r.driveUrl,
+              stars,
+              totalDownloads: repoDl,
+              releases: releaseList
+            });
+
+            (Array.isArray(iss) ? iss : [])
+              .filter((x) => !x.pull_request)
+              .forEach((x) => {
+                issues.push({
+                  product: r.name,
+                  repo: `${r.owner}/${r.repo}`,
+                  number: x.number,
+                  title: x.title,
+                  state: x.state,
+                  author: x.user?.login || "user",
+                  comments: Number(x.comments || 0),
+                  updatedAt: x.updated_at,
+                  url: x.html_url
+                });
+              });
+          }
+
+          renderData(
+            { generatedAt: new Date().toISOString(), totalDownloads, totalStars, products, issues },
+            "Live GitHub API"
+          );
+        } catch (err) {
+          if (window.JSD_SNAPSHOT) {
+            renderData(window.JSD_SNAPSHOT, "Local Snapshot");
+          }
+        } finally {
+          btn.textContent = "Refresh Live Stats";
+          btn.disabled = false;
+        }
+      }
+
+      document.getElementById("btn-refresh").addEventListener("click", fetchLiveFromGitHub);
+      if (window.JSD_SNAPSHOT) {
+        renderData(window.JSD_SNAPSHOT, "Local Snapshot");
+      }
+      fetchLiveFromGitHub();
+    </script>
+  </body>
+</html>

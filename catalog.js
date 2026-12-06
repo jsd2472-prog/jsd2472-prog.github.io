@@ -39,12 +39,24 @@ const JSD_CATALOG = {
 
   watchFaces: [
     {
-      name: "JSD Apex Orange",
-      status: "Coming Soon",
-      previewTime: "10:09",
-      previewSub: "SAT 06 • 94%",
+      name: "JSD Apex",
+      version: "v1.0.0",
+      status: "Released",
+      released: true,
+      image: "jsd-apex-preview.png",
+      size: "262 KB APK",
+      packageId: "jsd.watchface.apexorange",
+      sha256: "F0B3D1D8159CF1C74579098E39DD24B77BD059EAB8B4577C161595B63BBF241F",
       description:
-        "High-contrast OLED analog/digital hybrid with luminous orange accents, battery arc, and 3 customizable complication slots."
+        "Watch Face Format v2 hybrid analog + digital OLED dial with 7 color themes, 4 backgrounds, 4 bezel styles, 5 hand styles, and 5 customizable complications (Steps top arc, Battery bottom arc, Weather, Heart Rate, Notifications).",
+      links: {
+        githubApk:
+          "https://github.com/jsd2472-prog/JsdApex-WearOS6/releases/download/v1.0.0/JsdApex-1.0.0-release.apk",
+        driveApk:
+          "https://drive.google.com/file/d/15_2FB4_8xlMctZ92s1Yrp0oY2mg7nxa_/view?usp=drivesdk",
+        releasePage:
+          "https://github.com/jsd2472-prog/JsdApex-WearOS6/releases/tag/v1.0.0"
+      }
     },
     {
       name: "Telemetry Pulse",
@@ -107,19 +119,35 @@ function renderWatchFaces() {
   if (!container) return;
 
   container.innerHTML = JSD_CATALOG.watchFaces
-    .map(
-      (face) => `
-      <article class="face-card">
-        <div class="watch-dial" aria-hidden="true">
-          <span class="dial-time">${face.previewTime}</span>
-          <span class="dial-sub">${face.previewSub}</span>
-        </div>
-        <span class="badge soon">${face.status}</span>
-        <h3>${face.name}</h3>
-        <p>${face.description}</p>
-      </article>
-    `
-    )
+    .map((face) => {
+      if (face.released) {
+        return `
+          <article class="face-card released">
+            <img class="face-preview-img" src="${face.image}" alt="${face.name} preview" />
+            <span class="badge live">${face.status} • ${face.version} • ${face.size}</span>
+            <h3>${face.name}</h3>
+            <p>${face.description}</p>
+            <div class="face-actions">
+              <a class="btn btn-primary" href="${face.links.githubApk}">Download APK</a>
+              <a class="btn btn-secondary" href="${face.links.driveApk}" target="_blank" rel="noopener">Drive Mirror</a>
+              <a class="btn btn-secondary" href="${face.links.releasePage}" target="_blank" rel="noopener">Notes</a>
+            </div>
+            <div class="meta-line">${face.packageId}</div>
+          </article>
+        `;
+      }
+      return `
+        <article class="face-card">
+          <div class="watch-dial" aria-hidden="true">
+            <span class="dial-time">${face.previewTime}</span>
+            <span class="dial-sub">${face.previewSub}</span>
+          </div>
+          <span class="badge soon">${face.status}</span>
+          <h3>${face.name}</h3>
+          <p>${face.description}</p>
+        </article>
+      `;
+    })
     .join("");
 }
 

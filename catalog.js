@@ -39,6 +39,26 @@ const JSD_CATALOG = {
 
   watchFaces: [
     {
+      name: "JSD Tactical HUD",
+      version: "v1.0.0",
+      status: "Released",
+      released: true,
+      image: "jsd-tactical-hud-preview.png",
+      size: "769 KB APK",
+      packageId: "jsd.watchface.tacticalhud",
+      sha256: "F971C04FA425D16C28ECF3A4B8663D6BB56A961EC55818527DDEC6AAD3542323",
+      description:
+        "Watch Face Format v2 machined mechanical hybrid dial with full 360° tactical numerals, mirrored dual curved bolted HUD panels (Heart Rate, Steps, Weather on left; Date, Digital Time, Battery on right — all 6 slots customizable), 8 accent colors, 4 chassis finishes, 4 panel styles, and 4 hand styles.",
+      links: {
+        githubApk:
+          "https://github.com/jsd2472-prog/JsdTacticalHud-WearOS6/releases/download/v1.0.0/JsdTacticalHud-1.0.0-release.apk",
+        driveApk:
+          "https://drive.google.com/file/d/1BKu9If_Qpabba8mT2az4sEiPb4LHoX9y/view?usp=drivesdk",
+        releasePage:
+          "https://github.com/jsd2472-prog/JsdTacticalHud-WearOS6/releases/tag/v1.0.0"
+      }
+    },
+    {
       name: "JSD Apex",
       version: "v1.0.0",
       status: "Released",

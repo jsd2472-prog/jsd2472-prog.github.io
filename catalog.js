@@ -39,6 +39,26 @@ const JSD_CATALOG = {
 
   watchFaces: [
     {
+      name: "JSD CyberPod",
+      version: "v1.0.0",
+      status: "Released",
+      released: true,
+      image: "jsd-cyberpod-preview.png",
+      size: "725 KB APK",
+      packageId: "jsd.watchface.cyberpod",
+      sha256: "9E58A83B584F8704A32BFF883425FA125200DB0342AD37DA4824971C9056D3E3",
+      description:
+        "Watch Face Format v2 sculpted multi-pod digital dial with native live Weather, frosted silver time capsule, day & seconds sub-dials, all 4 telemetry pods customizable, 8 accent colors, 7 selectable time fonts, 3 pod textures, 4 capsule finishes, and ultra-low-OPR wireframe AOD.",
+      links: {
+        githubApk:
+          "https://github.com/jsd2472-prog/JsdCyberPod-WearOS6/releases/download/v1.0.0/JsdCyberPod-1.0.0-release.apk",
+        driveApk:
+          "https://drive.google.com/file/d/1_E2xdteH1L0LPmVvH38HJR3cu3A9iVk5/view?usp=drivesdk",
+        releasePage:
+          "https://github.com/jsd2472-prog/JsdCyberPod-WearOS6/releases/tag/v1.0.0"
+      }
+    },
+    {
       name: "JSD Tactical HUD",
       version: "v1.0.0",
       status: "Released",

@@ -46,7 +46,7 @@ const JSD_CATALOG = {
       image: "jsd-cyberpod-preview.png",
       size: "725 KB APK",
       packageId: "jsd.watchface.cyberpod",
-      sha256: "9E58A83B584F8704A32BFF883425FA125200DB0342AD37DA4824971C9056D3E3",
+      sha256: "AF2BDB0F027060F56FC736ADD269DC2E2619A2747E9C1A52958DB5EFBEFF8C61",
       description:
         "Watch Face Format v2 sculpted multi-pod digital dial with native live Weather, frosted silver time capsule, day & seconds sub-dials, all 4 telemetry pods customizable, 8 accent colors, 7 selectable time fonts, 3 pod textures, 4 capsule finishes, and ultra-low-OPR wireframe AOD.",
       links: {

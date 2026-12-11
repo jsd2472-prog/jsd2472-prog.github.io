@@ -39,6 +39,26 @@ const JSD_CATALOG = {
 
   watchFaces: [
     {
+      name: "JSD StormCast",
+      version: "v1.0.0",
+      status: "Released",
+      released: true,
+      image: "jsd-stormcast-preview.png",
+      size: "354 KB APK",
+      packageId: "jsd.watchface.stormcast",
+      sha256: "E4B5709F21C92EAA5222CAFCDC4130E370C4713D06629E31715D40C9F9608AF3",
+      description:
+        "Watch Face Format v2 pure-OLED live weather & app-shortcut watch face with 9 vibrant full-color hero weather illustrations, 4 circular app shortcut rings + top calendar slot, toggleable bottom battery progress arc & percentage, 8 accent colors (Apex Orange default), 5 time fonts, and 3 dial styles.",
+      links: {
+        githubApk:
+          "https://github.com/jsd2472-prog/JsdStormCast-WearOS6/releases/download/v1.0.0/JsdStormCast-1.0.0-release.apk",
+        driveApk:
+          "https://drive.google.com/file/d/1uYEysSXSCpD5pQjs9nJ1IITW7uk7Mixg/view?usp=drivesdk",
+        releasePage:
+          "https://github.com/jsd2472-prog/JsdStormCast-WearOS6/releases/tag/v1.0.0"
+      }
+    },
+    {
       name: "JSD CyberPod",
       version: "v1.0.0",
       status: "Released",

@@ -777,9 +777,26 @@
         }
       }
 
-      function getRepoConfigs() {
-        if (window.JSD_SNAPSHOT && Array.isArray(window.JSD_SNAPSHOT.products) && window.JSD_SNAPSHOT.products.length > 0) {
-          return window.JSD_SNAPSHOT.products.map((p) => {
+      async function loadFreshSnapshot() {
+        if (location.protocol === "http:" || location.protocol === "https:") {
+          try {
+            const res = await fetch(`stats.json?t=${Date.now()}`, { cache: "no-store" });
+            if (res.ok) {
+              const fresh = await res.json();
+              if (fresh && fresh.generatedAt) {
+                window.JSD_SNAPSHOT = fresh;
+                return fresh;
+              }
+            }
+          } catch {}
+        }
+        return window.JSD_SNAPSHOT || currentData || {};
+      }
+
+      function getRepoConfigs(snap) {
+        const s = snap || window.JSD_SNAPSHOT;
+        if (s && Array.isArray(s.products) && s.products.length > 0) {
+          return s.products.map((p) => {
             const parts = String(p.repo || "").split("/");
             return {
               owner: parts[0] || "jsd2472-prog",
@@ -798,12 +815,17 @@
         btn.textContent = "Refreshing...";
         btn.disabled = true;
         try {
+          const baseSnap = await loadFreshSnapshot();
+          if (baseSnap && baseSnap.generatedAt) {
+            renderData(baseSnap, "Latest Snapshot");
+          }
+
           const products = [];
           const issues = [];
           let totalDownloads = 0;
           let totalStars = 0;
 
-          for (const r of getRepoConfigs()) {
+          for (const r of getRepoConfigs(baseSnap)) {
             const base = `https://api.github.com/repos/${r.owner}/${r.repo}`;
             const [repoRes, relRes, issRes] = await Promise.all([
               fetch(base),
@@ -860,7 +882,6 @@
               });
           }
 
-          const baseSnap = window.JSD_SNAPSHOT || currentData || {};
           renderData(
             {
               generatedAt: new Date().toISOString(),

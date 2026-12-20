@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JSD CONCEPTS — Downloads &amp; Feedback Dashboard</title>
+    <title>JSD CONCEPTS — Multi-Platform Downloads &amp; Syncs Dashboard</title>
     <link rel="icon" type="image/jpeg" href="jsd-circular.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,13 +16,19 @@
         --bg: #0b0c10;
         --elev: #12141b;
         --card: #161922;
+        --card-deep: #0e1017;
         --border: rgba(255, 255, 255, 0.08);
-        --border-accent: rgba(255, 115, 29, 0.38);
+        --border-accent: rgba(255, 107, 0, 0.42);
         --text: #f4f6fa;
         --muted: #9aa3b2;
         --orange: #ff6b00;
-        --orange-bright: #ff9a2e;
+        --orange-bright: #ff9e2c;
+        --facer: #ec4899;
+        --facer-soft: rgba(236, 72, 153, 0.16);
+        --garmin: #38bdf8;
+        --garmin-soft: rgba(56, 189, 248, 0.16);
         --green: #22c55e;
+        --amber: #f59e0b;
         --radius: 16px;
       }
       * { box-sizing: border-box; }
@@ -30,77 +36,149 @@
         margin: 0;
         font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         background: var(--bg);
-        background-image: radial-gradient(circle at 15% 5%, rgba(255, 107, 0, 0.14), transparent 36%);
+        background-image:
+          radial-gradient(circle at 14% 4%, rgba(255, 107, 0, 0.15), transparent 36%),
+          radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.08), transparent 34%);
         color: var(--text);
         line-height: 1.5;
       }
       a { color: inherit; text-decoration: none; }
-      .wrap { width: min(100% - 2rem, 1120px); margin: 0 auto; padding-bottom: 3rem; }
+      .wrap { width: min(100% - 2rem, 1180px); margin: 0 auto; padding-bottom: 3.5rem; }
       header {
         position: sticky; top: 0; z-index: 20;
-        background: rgba(11, 12, 16, 0.85); backdrop-filter: blur(12px);
+        background: rgba(11, 12, 16, 0.88); backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--border);
       }
       .hdr-in {
-        width: min(100% - 2rem, 1120px); margin: 0 auto; height: 68px;
-        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        width: min(100% - 2rem, 1180px); margin: 0 auto; min-height: 68px; padding: 0.5rem 0;
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
       }
-      .brand { display: flex; align-items: center; gap: 0.7rem; font-family: "Space Grotesk", sans-serif; font-weight: 700; }
-      .brand img { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--border-accent); }
+      .brand { display: flex; align-items: center; gap: 0.7rem; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.05rem; }
+      .brand img {
+        width: 40px; height: 40px; border-radius: 50%;
+        border: 1.5px solid var(--border-accent);
+        box-shadow: 0 0 14px rgba(255, 107, 0, 0.3);
+      }
       .accent { color: var(--orange-bright); }
-      .hdr-actions { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+      .hdr-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
       .btn {
-        display: inline-flex; align-items: center; gap: 0.45rem;
-        padding: 0.52rem 0.95rem; border-radius: 10px; font-weight: 600; font-size: 0.86rem;
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        padding: 0.48rem 0.88rem; border-radius: 10px; font-weight: 600; font-size: 0.83rem;
         border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer;
         transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
       }
       .btn:hover { border-color: var(--border-accent); transform: translateY(-1px); }
+      .btn-sm { padding: 0.34rem 0.68rem; font-size: 0.78rem; border-radius: 8px; }
       .btn-primary {
         background: linear-gradient(135deg, var(--orange), var(--orange-bright));
         color: #120c07; border-color: transparent;
       }
       .status-bar {
         display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
-        margin: 1.4rem 0 1rem; color: var(--muted); font-size: 0.86rem;
+        margin: 1.35rem 0 1rem; color: var(--muted); font-size: 0.84rem;
       }
       .pill {
         display: inline-flex; align-items: center; gap: 0.4rem;
-        padding: 0.24rem 0.65rem; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+        padding: 0.24rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
         background: rgba(255, 107, 0, 0.14); border: 1px solid var(--border-accent); color: var(--orange-bright);
       }
       .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
       .kpi-grid {
-        display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.8rem;
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.95rem; margin-bottom: 1.15rem;
       }
       .kpi {
         background: linear-gradient(160deg, var(--card), var(--elev));
-        border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.3rem;
+        border: 1px solid var(--border); border-radius: var(--radius); padding: 1.15rem 1.25rem;
       }
-      .kpi.hi { border-color: var(--border-accent); }
-      .kpi-label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-      .kpi-val { font-family: "Space Grotesk", sans-serif; font-size: 2.1rem; font-weight: 700; margin: 0.2rem 0; }
-      .kpi-sub { font-size: 0.82rem; color: var(--muted); }
-      h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.35rem; margin: 1.8rem 0 0.85rem; }
-      .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.1rem; }
+      .kpi.hi {
+        border-color: var(--border-accent);
+        background: linear-gradient(155deg, rgba(255, 107, 0, 0.16), var(--elev) 65%);
+      }
+      .kpi.facer-kpi { border-color: rgba(236, 72, 153, 0.32); }
+      .kpi.garmin-kpi { border-color: rgba(56, 189, 248, 0.32); }
+      .kpi-label { font-size: 0.77rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.055em; font-weight: 600; }
+      .kpi-val { font-family: "Space Grotesk", sans-serif; font-size: 2.05rem; font-weight: 700; margin: 0.18rem 0; line-height: 1.15; }
+      .kpi-sub { font-size: 0.8rem; color: var(--muted); }
+
+      /* Platform mix bar */
+      .mix-card {
+        background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+        padding: 0.95rem 1.2rem; margin-bottom: 1.7rem;
+      }
+      .mix-top {
+        display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.65rem;
+        font-size: 0.82rem; margin-bottom: 0.6rem;
+      }
+      .mix-legend { display: flex; gap: 1rem; flex-wrap: wrap; }
+      .legend-item { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--muted); }
+      .swatch { width: 10px; height: 10px; border-radius: 3px; }
+      .mix-bar {
+        display: flex; height: 10px; border-radius: 999px; overflow: hidden;
+        background: #232735; gap: 2px;
+      }
+      .mix-seg { height: 100%; transition: width 0.25s ease; }
+
+      .sec-hdr {
+        display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+        margin: 2rem 0 0.85rem;
+      }
+      .sec-hdr h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.32rem; margin: 0; display: flex; align-items: center; gap: 0.55rem; }
+      .sec-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+
+      .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
+      .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.95rem; }
       .card {
-        background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem;
+        background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.15rem 1.2rem;
+        display: flex; flex-direction: column; justify-content: space-between;
       }
-      .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.8rem; }
-      .card h3 { font-family: "Space Grotesk", sans-serif; margin: 0; font-size: 1.15rem; }
-      .muted { color: var(--muted); font-size: 0.86rem; }
+      .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.6rem; }
+      .card h3 { font-family: "Space Grotesk", sans-serif; margin: 0; font-size: 1.08rem; line-height: 1.3; }
+      .muted { color: var(--muted); font-size: 0.84rem; }
+
+      .badge {
+        display: inline-flex; align-items: center; gap: 0.3rem;
+        padding: 0.16rem 0.52rem; border-radius: 999px; font-size: 0.71rem; font-weight: 700;
+        letter-spacing: 0.03em; text-transform: uppercase;
+      }
+      .badge-live { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+      .badge-pending { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+      .badge-prepped { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+      .badge-facer { background: var(--facer-soft); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.35); }
+      .badge-garmin { background: var(--garmin-soft); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+
       .asset-row {
         display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
-        padding: 0.65rem 0.8rem; border-radius: 10px; background: #0e1017; border: 1px solid var(--border);
-        margin: 0.55rem 0;
+        padding: 0.6rem 0.78rem; border-radius: 10px; background: var(--card-deep); border: 1px solid var(--border);
+        margin: 0.48rem 0;
       }
-      .dl-count { font-family: "Space Grotesk", sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--orange-bright); }
-      .bar-track { height: 7px; border-radius: 999px; background: #232735; overflow: hidden; margin: 0.75rem 0 0.9rem; }
-      .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--orange), var(--orange-bright)); }
-      .links-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+      .dl-count { font-family: "Space Grotesk", sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--orange-bright); white-space: nowrap; }
+      .dl-count.facer-num { color: #f472b6; }
+      .dl-count.garmin-num { color: #7dd3fc; }
+      .bar-track { height: 7px; border-radius: 999px; background: #232735; overflow: hidden; margin: 0.65rem 0 0.85rem; }
+      .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--orange), var(--orange-bright)); transition: width 0.25s ease; }
+      .bar-fill.facer-bar { background: linear-gradient(90deg, #db2777, #f472b6); }
+      .bar-fill.garmin-bar { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+
+      .quick-log {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+        padding: 0.45rem 0.65rem; border-radius: 10px; background: var(--card-deep); border: 1px solid var(--border);
+        margin-bottom: 0.75rem; font-size: 0.78rem; color: var(--muted);
+      }
+      .stepper { display: inline-flex; align-items: center; gap: 0.3rem; }
+      .stepper button {
+        width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--border);
+        background: var(--card); color: var(--text); font-weight: 700; cursor: pointer;
+      }
+      .stepper button:hover { border-color: var(--border-accent); }
+      .stepper input {
+        width: 64px; text-align: center; background: #090b10; border: 1px solid var(--border);
+        border-radius: 7px; color: var(--text); padding: 0.24rem 0.35rem; font-size: 0.85rem; font-weight: 600;
+      }
+
+      .links-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.65rem; }
       .reddit-card { display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; }
       .sub-tag {
-        display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 0.22rem 0.6rem;
+        display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 0.2rem 0.56rem;
         border-radius: 8px; background: rgba(255, 69, 0, 0.16); color: #ff6b35; border: 1px solid rgba(255, 69, 0, 0.35);
       }
       .note-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
@@ -111,13 +189,21 @@
       }
       .issue-list { display: flex; flex-direction: column; gap: 0.7rem; }
       .issue-item {
-        background: #0e1017; border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1rem;
+        background: var(--card-deep); border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1rem;
         display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
       }
       .empty-box {
-        background: #0e1017; border: 1px dashed var(--border); border-radius: 12px;
+        background: var(--card-deep); border: 1px dashed var(--border); border-radius: 12px;
         padding: 1.25rem; text-align: center; color: var(--muted); font-size: 0.9rem;
       }
+      .toast {
+        position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 50;
+        background: #141824; border: 1px solid var(--border-accent); color: var(--text);
+        padding: 0.65rem 1rem; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); opacity: 0; pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+      .toast.show { opacity: 1; }
     </style>
   </head>
   <body>
@@ -129,6 +215,8 @@
         </a>
         <div class="hdr-actions">
           <button class="btn btn-primary" id="btn-refresh" type="button">Refresh Live Stats</button>
+          <a class="btn" href="https://beta.facer.io/creator" target="_blank" rel="noopener">Facer Creator</a>
+          <a class="btn" href="https://apps.garmin.com/developer/dashboard" target="_blank" rel="noopener">Garmin Dev</a>
           <a class="btn" href="https://www.reddit.com/notifications" target="_blank" rel="noopener">Reddit Inbox</a>
           <a class="btn" href="https://jsd2472-prog.github.io/" target="_blank" rel="noopener">Live Site</a>
         </div>
@@ -137,106 +225,456 @@
 
     <main class="wrap">
       <div class="status-bar">
-        <span class="pill"><span class="dot"></span> Live GitHub API Connected</span>
+        <span class="pill"><span class="dot"></span> Multi-Platform Tracker • GitHub + Facer + Garmin</span>
         <span id="last-updated">Loading stats...</span>
       </div>
 
       <section class="kpi-grid">
         <div class="kpi hi">
-          <div class="kpi-label">Total APK Downloads</div>
+          <div class="kpi-label">Total Installs &amp; Syncs</div>
+          <div class="kpi-val" id="kpi-grand">--</div>
+          <div class="kpi-sub">GitHub + Facer + Garmin combined</div>
+        </div>
+        <div class="kpi facer-kpi">
+          <div class="kpi-label">Facer Syncs</div>
+          <div class="kpi-val" id="kpi-facer" style="color:#f472b6;">--</div>
+          <div class="kpi-sub" id="kpi-facer-sub">-- live faces • -- followers</div>
+        </div>
+        <div class="kpi garmin-kpi">
+          <div class="kpi-label">Garmin Downloads</div>
+          <div class="kpi-val" id="kpi-garmin" style="color:#7dd3fc;">--</div>
+          <div class="kpi-sub" id="kpi-garmin-sub">-- live • -- in review</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">GitHub APK / AAB</div>
           <div class="kpi-val" id="kpi-downloads">--</div>
-          <div class="kpi-sub">Across all GitHub Releases</div>
+          <div class="kpi-sub" id="kpi-releases-sub">-- releases across -- repos</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">Published Releases</div>
-          <div class="kpi-val" id="kpi-releases">--</div>
-          <div class="kpi-sub">Wristwatch TV &amp; JSD Apex</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">GitHub Stars</div>
-          <div class="kpi-val" id="kpi-stars">--</div>
-          <div class="kpi-sub">Total across JSD repos</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">GitHub Issues &amp; Replies</div>
-          <div class="kpi-val" id="kpi-issues">--</div>
-          <div class="kpi-sub">User bug reports &amp; feedback</div>
+          <div class="kpi-label">Stars &amp; Issues</div>
+          <div class="kpi-val" id="kpi-stars-issues">--</div>
+          <div class="kpi-sub" id="kpi-stars-sub">GitHub community feedback</div>
         </div>
       </section>
 
-      <h2>Downloads by Release (Live GitHub API)</h2>
+      <section class="mix-card">
+        <div class="mix-top">
+          <strong style="font-family:'Space Grotesk',sans-serif;">Platform Distribution</strong>
+          <div class="mix-legend">
+            <span class="legend-item"><span class="swatch" style="background:var(--orange);"></span>GitHub: <strong id="mix-gh-lbl" style="color:var(--text);">--</strong></span>
+            <span class="legend-item"><span class="swatch" style="background:var(--facer);"></span>Facer: <strong id="mix-facer-lbl" style="color:var(--text);">--</strong></span>
+            <span class="legend-item"><span class="swatch" style="background:var(--garmin);"></span>Garmin: <strong id="mix-garmin-lbl" style="color:var(--text);">--</strong></span>
+          </div>
+        </div>
+        <div class="mix-bar">
+          <div class="mix-seg" id="mix-gh" style="background:linear-gradient(90deg,var(--orange),var(--orange-bright)); width:50%;"></div>
+          <div class="mix-seg" id="mix-facer" style="background:linear-gradient(90deg,#db2777,#f472b6); width:48%;"></div>
+          <div class="mix-seg" id="mix-garmin" style="background:linear-gradient(90deg,#0284c7,#38bdf8); width:2%;"></div>
+        </div>
+      </section>
+
+      <!-- FACER SECTION -->
+      <div class="sec-hdr">
+        <h2>Facer Creator Syncs <span class="badge badge-facer" id="facer-total-badge">-- Syncs</span></h2>
+        <div class="sec-actions">
+          <a class="btn btn-sm" href="https://beta.facer.io/creator" target="_blank" rel="noopener">Open Facer Creator</a>
+          <a class="btn btn-sm" href="https://www.facer.io/user/4PRgFU5T2z" target="_blank" rel="noopener">Public Profile</a>
+          <button class="btn btn-sm" id="btn-copy-facer" type="button">Copy Updated JSON</button>
+          <button class="btn btn-sm" id="btn-reset-facer" type="button">Reset Edits</button>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:-0.45rem; margin-bottom:0.85rem;">
+        Seeded with verified Facer Creator sync counts. Tap <strong>+ / &minus;</strong> or type a new number anytime to keep live totals updated in your browser (saved automatically).
+      </p>
+      <section class="grid-3" id="facer-grid"></section>
+
+      <!-- GARMIN SECTION -->
+      <div class="sec-hdr">
+        <h2>Garmin Connect IQ Downloads <span class="badge badge-garmin" id="garmin-total-badge">-- DLs</span></h2>
+        <div class="sec-actions">
+          <a class="btn btn-sm" href="https://apps.garmin.com/developer/dashboard" target="_blank" rel="noopener">Garmin Dev Dashboard</a>
+          <a class="btn btn-sm" href="https://apps.garmin.com/developer/0508ce1f-7d4d-4207-9553-fd43ee63f742/apps" target="_blank" rel="noopener">Public Store Page</a>
+          <button class="btn btn-sm" id="btn-copy-garmin" type="button">Copy Updated JSON</button>
+          <button class="btn btn-sm" id="btn-reset-garmin" type="button">Reset Edits</button>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:-0.45rem; margin-bottom:0.85rem;">
+        Auto-pulled from Garmin Connect IQ's public Store API whenever <code>refresh-stats.ps1</code> runs. Pending apps automatically flip to <strong>LIVE</strong> once approved by Garmin.
+      </p>
+      <section class="grid-3" id="garmin-grid"></section>
+
+      <!-- GITHUB RELEASES SECTION -->
+      <div class="sec-hdr">
+        <h2>GitHub Downloads by Release (Live API)</h2>
+      </div>
       <section class="grid-2" id="products-grid"></section>
 
-      <h2>Reddit Posts &amp; Comments Hub</h2>
-      <p class="muted" style="margin-top:-0.4rem; margin-bottom:0.9rem;">
-        Jump straight to any thread or your Reddit Inbox to reply to comments. You can also log quick upvote/comment snapshots locally below.
+      <!-- REDDIT SECTION -->
+      <div class="sec-hdr">
+        <h2>Reddit Posts &amp; Comments Hub</h2>
+      </div>
+      <p class="muted" style="margin-top:-0.45rem; margin-bottom:0.85rem;">
+        Jump straight to any thread or your Reddit Inbox to reply to comments. Quick upvote/comment snapshots save locally in your browser.
       </p>
       <section class="grid-2" id="reddit-grid"></section>
 
-      <h2>GitHub Issues &amp; Feedback Feed</h2>
+      <!-- ISSUES SECTION -->
+      <div class="sec-hdr">
+        <h2>GitHub Issues &amp; Feedback Feed</h2>
+      </div>
       <section class="issue-list" id="issues-list"></section>
     </main>
 
+    <div class="toast" id="toast"></div>
+
     <script src="stats-data.js" onerror="void 0"></script>
     <script>
-      const DEFAULT_CONFIG = {
-        repos: [
-          {
-            owner: "jsd2472-prog",
-            repo: "WristwatchTV-WearOS6",
-            name: "Wristwatch TV",
-            type: "Wear OS App",
-            driveUrl: "https://drive.google.com/file/d/1sogX07Dx83cqZF-ck4wAmA-hYMmWmpo7/view?usp=drivesdk"
-          },
-          {
-            owner: "jsd2472-prog",
-            repo: "JsdApex-WearOS6",
-            name: "JSD Apex",
-            type: "Wear OS 6 Watch Face",
-            driveUrl: "https://drive.google.com/file/d/15_2FB4_8xlMctZ92s1Yrp0oY2mg7nxa_/view?usp=drivesdk"
-          }
-        ],
-        redditPosts: [
-          {
-            id: "wearos",
-            subreddit: "r/WearOS",
-            title: "Wristwatch TV + JSD Apex Showcase",
-            url: "https://www.reddit.com/r/WearOS/comments/1yej7x2/i_built_a_free_standalone_live_tv_app_wristwatch/",
-            products: "Wristwatch TV, JSD Apex"
-          },
-          {
-            id: "galaxywatch",
-            subreddit: "r/GalaxyWatch",
-            title: "Galaxy Watch 5 Pro Showcase (Wristwatch TV & JSD Apex)",
-            url: "https://www.reddit.com/user/Hefty_Proposal_4341/submitted/",
-            products: "Wristwatch TV, JSD Apex"
-          },
-          {
-            id: "androidwatchfaces",
-            subreddit: "r/androidwatchfaces",
-            title: "[Free] JSD Apex — Customizable Wear OS 6 Hybrid Watch Face",
-            url: "https://www.reddit.com/r/androidwatchfaces/comments/1yejlmo/free_jsd_apex_customizable_wear_os_6_hybrid_watch/",
-            products: "JSD Apex"
-          }
-        ]
-      };
+      const DEFAULT_REPOS = [
+        {
+          owner: "jsd2472-prog",
+          repo: "WristwatchTV-WearOS6",
+          name: "Wristwatch TV",
+          type: "Wear OS App",
+          driveUrl: "https://drive.google.com/file/d/1sogX07Dx83cqZF-ck4wAmA-hYMmWmpo7/view?usp=drivesdk"
+        },
+        {
+          owner: "jsd2472-prog",
+          repo: "JsdApex-WearOS6",
+          name: "JSD Apex",
+          type: "Wear OS 6 Watch Face",
+          driveUrl: "https://drive.google.com/file/d/15_2FB4_8xlMctZ92s1Yrp0oY2mg7nxa_/view?usp=drivesdk"
+        },
+        {
+          owner: "jsd2472-prog",
+          repo: "JsdTacticalHud-WearOS6",
+          name: "JSD Tactical HUD",
+          type: "Wear OS 6 Watch Face",
+          driveUrl: "https://drive.google.com/file/d/1BKu9If_Qpabba8mT2az4sEiPb4LHoX9y/view?usp=drivesdk"
+        },
+        {
+          owner: "jsd2472-prog",
+          repo: "JsdCyberPod-WearOS6",
+          name: "JSD CyberPod",
+          type: "Wear OS 6 Watch Face",
+          driveUrl: "https://drive.google.com/file/d/1_E2xdteH1L0LPmVvH38HJR3cu3A9iVk5/view?usp=drivesdk"
+        },
+        {
+          owner: "jsd2472-prog",
+          repo: "JsdStormCast-WearOS6",
+          name: "JSD StormCast",
+          type: "Wear OS 6 Watch Face",
+          driveUrl: "https://drive.google.com/file/d/1uYEysSXSCpD5pQjs9nJ1IITW7uk7Mixg/view?usp=drivesdk"
+        }
+      ];
+
+      const DEFAULT_REDDIT = [
+        {
+          id: "wearos",
+          subreddit: "r/WearOS",
+          title: "Wristwatch TV + JSD Apex Showcase",
+          url: "https://www.reddit.com/r/WearOS/comments/1yej7x2/i_built_a_free_standalone_live_tv_app_wristwatch/",
+          products: "Wristwatch TV, JSD Apex"
+        },
+        {
+          id: "galaxywatch",
+          subreddit: "r/GalaxyWatch",
+          title: "Galaxy Watch 5 Pro Showcase (Wristwatch TV & JSD Apex)",
+          url: "https://www.reddit.com/user/Hefty_Proposal_4341/submitted/",
+          products: "Wristwatch TV, JSD Apex"
+        },
+        {
+          id: "androidwatchfaces_apex",
+          subreddit: "r/androidwatchfaces",
+          title: "[Free] JSD Apex — Customizable Wear OS 6 Hybrid Watch Face",
+          url: "https://www.reddit.com/r/androidwatchfaces/comments/1yejlmo/free_jsd_apex_customizable_wear_os_6_hybrid_watch/",
+          products: "JSD Apex"
+        },
+        {
+          id: "androidwatchfaces_cyber_hud",
+          subreddit: "r/androidwatchfaces",
+          title: "[Free] JSD CyberPod & JSD Tactical HUD — Updated Free Wear OS 5/6 Watch Faces (Watch Face Format v2)",
+          url: "https://www.reddit.com/r/androidwatchfaces/comments/1yhwpl8/free_jsd_cyberpod_jsd_tactical_hud_updated_free/",
+          products: "JSD CyberPod, JSD Tactical HUD, JSD Apex"
+        },
+        {
+          id: "wearosfaces_cyber_hud",
+          subreddit: "r/wearosfaces",
+          title: "[Free] JSD CyberPod (Apex Orange) & JSD Tactical HUD — Free Wear OS 5/6 Watch Faces (WFF v2)",
+          url: "https://www.reddit.com/r/wearosfaces/comments/1yhx19m/free_jsd_cyberpod_apex_orange_jsd_tactical_hud/",
+          products: "JSD CyberPod, JSD Tactical HUD, JSD Apex"
+        },
+        {
+          id: "galaxywatchface_cyber_hud",
+          subreddit: "r/GalaxyWatchFace",
+          title: "[Free] JSD CyberPod (Apex Orange) & JSD Tactical HUD — Free Galaxy Watch / Wear OS 5–6 Watch Faces",
+          url: "https://www.reddit.com/r/GalaxyWatchFace/comments/1yhx5k1/free_jsd_cyberpod_apex_orange_jsd_tactical_hud/",
+          products: "JSD CyberPod, JSD Tactical HUD, JSD Apex"
+        }
+      ];
+
+      let currentData = null;
+      let currentSourceLabel = "Local Snapshot";
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
 
       function fmtDate(iso) {
         if (!iso) return "";
         try { return new Date(iso).toLocaleString(); } catch { return iso; }
       }
 
-      function renderData(data, sourceLabel) {
-        document.getElementById("kpi-downloads").textContent = data.totalDownloads ?? 0;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(window._toastT);
+        window._toastT = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function getOverrides(key) {
+        try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch { return {}; }
+      }
+
+      function setOverride(key, itemKey, val) {
+        const cur = getOverrides(key);
+        const n = Math.max(0, parseInt(val, 10) || 0);
+        cur[itemKey] = n;
+        localStorage.setItem(key, JSON.stringify(cur));
+      }
+
+      function getEffectiveFacerFaces(data) {
+        const overrides = getOverrides("jsd_facer_overrides");
+        const faces = (data.facer && Array.isArray(data.facer.faces)) ? data.facer.faces : [];
+        return faces.map((f) => {
+          const hasOv = Object.prototype.hasOwnProperty.call(overrides, f.id);
+          return Object.assign({}, f, {
+            syncs: hasOv ? Number(overrides[f.id]) : Number(f.syncs || 0),
+            edited: hasOv
+          });
+        });
+      }
+
+      function getEffectiveGarminApps(data) {
+        const overrides = getOverrides("jsd_garmin_overrides");
+        const apps = (data.garmin && Array.isArray(data.garmin.apps)) ? data.garmin.apps : [];
+        return apps.map((g) => {
+          const k = g.key || g.id || g.name;
+          const hasOv = Object.prototype.hasOwnProperty.call(overrides, k);
+          return Object.assign({}, g, {
+            _key: k,
+            downloads: hasOv ? Number(overrides[k]) : Number(g.downloads || 0),
+            edited: hasOv
+          });
+        });
+      }
+
+      function updateKPIsAndMix(data) {
+        const ghTotal = Number(data.totalDownloads || 0);
+        const facerFaces = getEffectiveFacerFaces(data);
+        const garminApps = getEffectiveGarminApps(data);
+
+        const facerTotal = facerFaces.reduce((s, f) => s + f.syncs, 0);
+        const garminTotal = garminApps.reduce((s, g) => s + g.downloads, 0);
+        const grand = ghTotal + facerTotal + garminTotal;
+
+        const followers = (data.facer && data.facer.followers != null) ? data.facer.followers : 0;
+        const gLive = garminApps.filter((g) => g.live || g.status === "APPROVED").length;
+        const gPending = garminApps.filter((g) => g.status === "PENDING_REVIEW").length;
+        const gPrepped = garminApps.filter((g) => g.status === "PREPPED").length;
         const relCount = (data.products || []).reduce((acc, p) => acc + (p.releases?.length || 0), 0);
-        document.getElementById("kpi-releases").textContent = relCount;
-        document.getElementById("kpi-stars").textContent = data.totalStars ?? 0;
-        document.getElementById("kpi-issues").textContent = (data.issues || []).length;
+        const repoCount = (data.products || []).length;
+        const stars = Number(data.totalStars || 0);
+        const issCount = (data.issues || []).length;
+
+        document.getElementById("kpi-grand").textContent = grand.toLocaleString();
+        document.getElementById("kpi-facer").textContent = facerTotal.toLocaleString();
+        document.getElementById("kpi-facer-sub").textContent = `${facerFaces.length} live faces • ${followers} followers`;
+        document.getElementById("facer-total-badge").textContent = `${facerTotal.toLocaleString()} Syncs`;
+
+        document.getElementById("kpi-garmin").textContent = garminTotal.toLocaleString();
+        const gParts = [`${gLive} Live`];
+        if (gPending) gParts.push(`${gPending} In Review`);
+        if (gPrepped) gParts.push(`${gPrepped} Prepped`);
+        document.getElementById("kpi-garmin-sub").textContent = gParts.join(" • ");
+        document.getElementById("garmin-total-badge").textContent = `${garminTotal.toLocaleString()} DLs`;
+
+        document.getElementById("kpi-downloads").textContent = ghTotal.toLocaleString();
+        document.getElementById("kpi-releases-sub").textContent = `${relCount} releases across ${repoCount} repos`;
+        document.getElementById("kpi-stars-issues").textContent = `${stars} ★ / ${issCount}`;
+        document.getElementById("kpi-stars-sub").textContent = issCount === 0 ? "0 open issues • All clear" : `${issCount} total GitHub issues`;
+
+        const denom = Math.max(1, grand);
+        const pGh = (ghTotal / denom) * 100;
+        const pFa = (facerTotal / denom) * 100;
+        const pGa = (garminTotal / denom) * 100;
+        document.getElementById("mix-gh").style.width = `${pGh.toFixed(1)}%`;
+        document.getElementById("mix-facer").style.width = `${pFa.toFixed(1)}%`;
+        document.getElementById("mix-garmin").style.width = `${pGa.toFixed(1)}%`;
+        document.getElementById("mix-gh-lbl").textContent = `${ghTotal} (${Math.round(pGh)}%)`;
+        document.getElementById("mix-facer-lbl").textContent = `${facerTotal} (${Math.round(pFa)}%)`;
+        document.getElementById("mix-garmin-lbl").textContent = `${garminTotal} (${Math.round(pGa)}%)`;
+      }
+
+      function renderFacerSection(data) {
+        const grid = document.getElementById("facer-grid");
+        const faces = getEffectiveFacerFaces(data).sort((a, b) => b.syncs - a.syncs);
+        if (faces.length === 0) {
+          grid.innerHTML = `<div class="empty-box">No Facer watch faces configured yet in <code>sources.json</code>.</div>`;
+          return;
+        }
+        const maxSync = Math.max(1, ...faces.map((f) => f.syncs));
+        grid.innerHTML = faces
+          .map((f) => {
+            const pct = Math.round((f.syncs / maxSync) * 100);
+            return `
+              <article class="card">
+                <div>
+                  <div class="card-top">
+                    <div>
+                      <h3>${esc(f.name)}</h3>
+                      <div style="display:flex; gap:0.35rem; flex-wrap:wrap; margin-top:0.35rem;">
+                        <span class="badge badge-live">${esc(f.status || "Live")}</span>
+                        <span class="badge badge-facer">${esc(f.platform || "WFF")}</span>
+                      </div>
+                    </div>
+                    <div class="dl-count facer-num" data-facer-val="${esc(f.id)}">${f.syncs.toLocaleString()} <span class="muted" style="font-size:0.73rem;">syncs</span></div>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill facer-bar" data-facer-bar="${esc(f.id)}" style="width:${pct}%"></div></div>
+                </div>
+                <div>
+                  <div class="quick-log">
+                    <span>Update Syncs ${f.edited ? '<strong style="color:var(--orange-bright);">(edited)</strong>' : ""}</span>
+                    <div class="stepper">
+                      <button type="button" data-fstep="-1" data-fid="${esc(f.id)}" aria-label="Decrease">&minus;</button>
+                      <input type="number" min="0" data-finp="${esc(f.id)}" value="${f.syncs}" />
+                      <button type="button" data-fstep="1" data-fid="${esc(f.id)}" aria-label="Increase">+</button>
+                    </div>
+                  </div>
+                  <div class="links-row">
+                    <a class="btn btn-sm btn-primary" href="${esc(f.url)}" target="_blank" rel="noopener">Open on Facer</a>
+                    <span class="muted" style="align-self:center; font-size:0.76rem;">ID: ${esc(f.id)}</span>
+                  </div>
+                </div>
+              </article>`;
+          })
+          .join("");
+
+        grid.querySelectorAll("input[data-finp]").forEach((inp) => {
+          inp.addEventListener("change", () => {
+            const id = inp.getAttribute("data-finp");
+            setOverride("jsd_facer_overrides", id, inp.value);
+            updateKPIsAndMix(currentData);
+            renderFacerSection(currentData);
+          });
+        });
+
+        grid.querySelectorAll("button[data-fstep]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-fid");
+            const delta = parseInt(btn.getAttribute("data-fstep"), 10);
+            const inp = grid.querySelector(`input[data-finp="${id}"]`);
+            const next = Math.max(0, (parseInt(inp.value, 10) || 0) + delta);
+            setOverride("jsd_facer_overrides", id, next);
+            updateKPIsAndMix(currentData);
+            renderFacerSection(currentData);
+          });
+        });
+      }
+
+      function renderGarminSection(data) {
+        const grid = document.getElementById("garmin-grid");
+        const apps = getEffectiveGarminApps(data).sort((a, b) => {
+          if (b.downloads !== a.downloads) return b.downloads - a.downloads;
+          const rank = (s) => (s === "APPROVED" ? 2 : s === "PENDING_REVIEW" ? 1 : 0);
+          return rank(b.status) - rank(a.status);
+        });
+        if (apps.length === 0) {
+          grid.innerHTML = `<div class="empty-box">No Garmin Connect IQ apps configured yet in <code>sources.json</code>.</div>`;
+          return;
+        }
+        const maxDl = Math.max(1, ...apps.map((g) => g.downloads));
+        grid.innerHTML = apps
+          .map((g) => {
+            const pct = g.downloads > 0 ? Math.max(6, Math.round((g.downloads / maxDl) * 100)) : 0;
+            const statusClass = g.status === "APPROVED" ? "badge-live" : (g.status === "PENDING_REVIEW" ? "badge-pending" : "badge-prepped");
+            const statusLabel = g.status === "APPROVED" ? "Live on Store" : (g.status === "PENDING_REVIEW" ? "Pending Review" : "Prepped");
+            const ratingMeta = g.live
+              ? `★ ${Number(g.averageRating || 0).toFixed(1)} (${g.reviewCount || 0} reviews)`
+              : (g.status === "PREPPED" ? "Ready in Garmin_Store_Kit" : "Auto-tracks once approved");
+            return `
+              <article class="card">
+                <div>
+                  <div class="card-top">
+                    <div>
+                      <h3>${esc(g.name)}</h3>
+                      <div style="display:flex; gap:0.35rem; flex-wrap:wrap; margin-top:0.35rem;">
+                        <span class="badge ${statusClass}">${statusLabel}</span>
+                      </div>
+                      <div class="muted" style="margin-top:0.35rem; font-size:0.78rem;">${ratingMeta}</div>
+                    </div>
+                    <div class="dl-count garmin-num">${g.downloads.toLocaleString()} <span class="muted" style="font-size:0.73rem;">DLs</span></div>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill garmin-bar" style="width:${pct}%"></div></div>
+                </div>
+                <div>
+                  <div class="quick-log">
+                    <span>Update DLs ${g.edited ? '<strong style="color:var(--orange-bright);">(edited)</strong>' : ""}</span>
+                    <div class="stepper">
+                      <button type="button" data-gstep="-1" data-gid="${esc(g._key)}" aria-label="Decrease">&minus;</button>
+                      <input type="number" min="0" data-ginp="${esc(g._key)}" value="${g.downloads}" />
+                      <button type="button" data-gstep="1" data-gid="${esc(g._key)}" aria-label="Increase">+</button>
+                    </div>
+                  </div>
+                  <div class="links-row">
+                    ${g.live ? `<a class="btn btn-sm btn-primary" href="${esc(g.storeUrl)}" target="_blank" rel="noopener">Connect IQ Store</a>` : ""}
+                    <a class="btn btn-sm" href="${esc((data.garmin && data.garmin.dashboardUrl) || "https://apps.garmin.com/developer/dashboard")}" target="_blank" rel="noopener">Dev Dashboard</a>
+                  </div>
+                </div>
+              </article>`;
+          })
+          .join("");
+
+        grid.querySelectorAll("input[data-ginp]").forEach((inp) => {
+          inp.addEventListener("change", () => {
+            const id = inp.getAttribute("data-ginp");
+            setOverride("jsd_garmin_overrides", id, inp.value);
+            updateKPIsAndMix(currentData);
+            renderGarminSection(currentData);
+          });
+        });
+
+        grid.querySelectorAll("button[data-gstep]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-gid");
+            const delta = parseInt(btn.getAttribute("data-gstep"), 10);
+            const inp = grid.querySelector(`input[data-ginp="${id}"]`);
+            const next = Math.max(0, (parseInt(inp.value, 10) || 0) + delta);
+            setOverride("jsd_garmin_overrides", id, next);
+            updateKPIsAndMix(currentData);
+            renderGarminSection(currentData);
+          });
+        });
+      }
+
+      function renderData(data, sourceLabel) {
+        currentData = data;
+        currentSourceLabel = sourceLabel;
         document.getElementById("last-updated").textContent = `Updated (${sourceLabel}): ${fmtDate(data.generatedAt)}`;
 
-        const maxDl = Math.max(1, ...(data.products || []).map((p) => p.totalDownloads || 0));
+        updateKPIsAndMix(data);
+        renderFacerSection(data);
+        renderGarminSection(data);
+
+        // GitHub products
+        const products = (data.products || []).slice().sort((a, b) => (b.totalDownloads || 0) - (a.totalDownloads || 0));
+        const maxDl = Math.max(1, ...products.map((p) => p.totalDownloads || 0));
         const prodGrid = document.getElementById("products-grid");
-        prodGrid.innerHTML = (data.products || [])
+        prodGrid.innerHTML = products
           .map((p) => {
             const pct = Math.round(((p.totalDownloads || 0) / maxDl) * 100);
             const assetHtml = (p.releases || [])
@@ -245,10 +683,10 @@
                   (a) => `
                   <div class="asset-row">
                     <div>
-                      <div style="font-weight:600; font-size:0.9rem;">${a.name}</div>
-                      <div class="muted">${rel.tag} • ${(a.sizeBytes / 1024 / 1024 >= 1 ? (a.sizeBytes / 1024 / 1024).toFixed(2) + " MB" : (a.sizeBytes / 1024).toFixed(1) + " KB")}</div>
+                      <div style="font-weight:600; font-size:0.88rem;">${esc(a.name)}</div>
+                      <div class="muted">${esc(rel.tag)} • ${(a.sizeBytes / 1024 / 1024 >= 1 ? (a.sizeBytes / 1024 / 1024).toFixed(2) + " MB" : (a.sizeBytes / 1024).toFixed(1) + " KB")}</div>
                     </div>
-                    <div class="dl-count">${a.downloadCount} <span class="muted" style="font-size:0.75rem;">DLs</span></div>
+                    <div class="dl-count">${a.downloadCount} <span class="muted" style="font-size:0.74rem;">DLs</span></div>
                   </div>`
                 )
               )
@@ -256,48 +694,52 @@
 
             return `
               <article class="card">
-                <div class="card-top">
-                  <div>
-                    <h3>${p.name}</h3>
-                    <div class="muted">${p.type} • ★ ${p.stars}</div>
+                <div>
+                  <div class="card-top">
+                    <div>
+                      <h3>${esc(p.name)}</h3>
+                      <div class="muted">${esc(p.type)} • ★ ${p.stars}</div>
+                    </div>
+                    <div class="dl-count">${p.totalDownloads}</div>
                   </div>
-                  <div class="dl-count">${p.totalDownloads}</div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+                  ${assetHtml || '<div class="muted">No release assets yet.</div>'}
                 </div>
-                <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-                ${assetHtml || '<div class="muted">No release assets yet.</div>'}
                 <div class="links-row">
-                  <a class="btn" href="${p.repoUrl}/releases" target="_blank" rel="noopener">GitHub Releases</a>
-                  <a class="btn" href="${p.repoUrl}/issues" target="_blank" rel="noopener">Issues</a>
-                  ${p.driveUrl ? `<a class="btn" href="${p.driveUrl}" target="_blank" rel="noopener">Google Drive</a>` : ""}
+                  <a class="btn btn-sm" href="${esc(p.repoUrl)}/releases" target="_blank" rel="noopener">GitHub Releases</a>
+                  <a class="btn btn-sm" href="${esc(p.repoUrl)}/issues" target="_blank" rel="noopener">Issues</a>
+                  ${p.driveUrl ? `<a class="btn btn-sm" href="${esc(p.driveUrl)}" target="_blank" rel="noopener">Google Drive</a>` : ""}
                 </div>
               </article>`;
           })
           .join("");
 
-        // Reddit cards with localStorage quick counters
-        const savedNotes = JSON.parse(localStorage.getItem("jsd_reddit_notes") || "{}");
+        // Reddit cards
+        const redditPosts = (Array.isArray(data.redditPosts) && data.redditPosts.length > 0) ? data.redditPosts : DEFAULT_REDDIT;
+        const savedNotes = getOverrides("jsd_reddit_notes");
         const rGrid = document.getElementById("reddit-grid");
-        rGrid.innerHTML = (DEFAULT_CONFIG.redditPosts)
-          .map((post) => {
-            const n = savedNotes[post.id] || { upvotes: "", comments: "" };
+        rGrid.innerHTML = redditPosts
+          .map((post, idx) => {
+            const rid = post.id || `reddit_${idx}`;
+            const n = savedNotes[rid] || { upvotes: "", comments: "" };
             return `
               <article class="card reddit-card">
                 <div>
-                  <span class="sub-tag">${post.subreddit}</span>
-                  <h3 style="margin-top:0.55rem;">${post.title}</h3>
-                  <div class="muted" style="margin-top:0.25rem;">Products: ${post.products}</div>
+                  <span class="sub-tag">${esc(post.subreddit)}</span>
+                  <h3 style="margin-top:0.55rem;">${esc(post.title)}</h3>
+                  <div class="muted" style="margin-top:0.25rem;">Products: ${esc(post.products)}</div>
                 </div>
                 <div class="note-inputs">
                   <label>Upvotes (log)
-                    <input type="number" min="0" data-rid="${post.id}" data-field="upvotes" value="${n.upvotes}" placeholder="0" />
+                    <input type="number" min="0" data-rid="${esc(rid)}" data-field="upvotes" value="${esc(n.upvotes)}" placeholder="0" />
                   </label>
                   <label>Comments (log)
-                    <input type="number" min="0" data-rid="${post.id}" data-field="comments" value="${n.comments}" placeholder="0" />
+                    <input type="number" min="0" data-rid="${esc(rid)}" data-field="comments" value="${esc(n.comments)}" placeholder="0" />
                   </label>
                 </div>
                 <div class="links-row">
-                  <a class="btn btn-primary" href="${post.url}" target="_blank" rel="noopener">Open Thread</a>
-                  <a class="btn" href="https://www.reddit.com/notifications" target="_blank" rel="noopener">Replies</a>
+                  <a class="btn btn-sm btn-primary" href="${esc(post.url)}" target="_blank" rel="noopener">Open Thread</a>
+                  <a class="btn btn-sm" href="https://www.reddit.com/notifications" target="_blank" rel="noopener">Replies</a>
                 </div>
               </article>`;
           })
@@ -305,7 +747,7 @@
 
         rGrid.querySelectorAll("input[data-rid]").forEach((inp) => {
           inp.addEventListener("input", () => {
-            const cur = JSON.parse(localStorage.getItem("jsd_reddit_notes") || "{}");
+            const cur = getOverrides("jsd_reddit_notes");
             const id = inp.getAttribute("data-rid");
             const field = inp.getAttribute("data-field");
             cur[id] = cur[id] || {};
@@ -318,21 +760,37 @@
         const issBox = document.getElementById("issues-list");
         const issues = data.issues || [];
         if (issues.length === 0) {
-          issBox.innerHTML = `<div class="empty-box">No GitHub issues or bug reports yet across Wristwatch TV or JSD Apex — everything is running smoothly!</div>`;
+          issBox.innerHTML = `<div class="empty-box">No GitHub issues or bug reports across your JSD CONCEPTS repos — everything is running smoothly!</div>`;
         } else {
           issBox.innerHTML = issues
             .map(
               (i) => `
               <div class="issue-item">
                 <div>
-                  <div style="font-weight:600;">[${i.product}] #${i.number}: ${i.title}</div>
-                  <div class="muted">${i.state.toUpperCase()} • by @${i.author} • ${i.comments} comments • ${fmtDate(i.updatedAt)}</div>
+                  <div style="font-weight:600;">[${esc(i.product)}] #${i.number}: ${esc(i.title)}</div>
+                  <div class="muted">${esc((i.state || "").toUpperCase())} • by @${esc(i.author)} • ${i.comments} comments • ${fmtDate(i.updatedAt)}</div>
                 </div>
-                <a class="btn" href="${i.url}" target="_blank" rel="noopener">Open &amp; Reply</a>
+                <a class="btn btn-sm" href="${esc(i.url)}" target="_blank" rel="noopener">Open &amp; Reply</a>
               </div>`
             )
             .join("");
         }
+      }
+
+      function getRepoConfigs() {
+        if (window.JSD_SNAPSHOT && Array.isArray(window.JSD_SNAPSHOT.products) && window.JSD_SNAPSHOT.products.length > 0) {
+          return window.JSD_SNAPSHOT.products.map((p) => {
+            const parts = String(p.repo || "").split("/");
+            return {
+              owner: parts[0] || "jsd2472-prog",
+              repo: parts[1] || p.name,
+              name: p.name,
+              type: p.type,
+              driveUrl: p.driveUrl || ""
+            };
+          });
+        }
+        return DEFAULT_REPOS;
       }
 
       async function fetchLiveFromGitHub() {
@@ -345,7 +803,7 @@
           let totalDownloads = 0;
           let totalStars = 0;
 
-          for (const r of DEFAULT_CONFIG.repos) {
+          for (const r of getRepoConfigs()) {
             const base = `https://api.github.com/repos/${r.owner}/${r.repo}`;
             const [repoRes, relRes, issRes] = await Promise.all([
               fetch(base),
@@ -402,9 +860,19 @@
               });
           }
 
+          const baseSnap = window.JSD_SNAPSHOT || currentData || {};
           renderData(
-            { generatedAt: new Date().toISOString(), totalDownloads, totalStars, products, issues },
-            "Live GitHub API"
+            {
+              generatedAt: new Date().toISOString(),
+              totalDownloads,
+              totalStars,
+              products,
+              facer: baseSnap.facer || null,
+              garmin: baseSnap.garmin || null,
+              redditPosts: baseSnap.redditPosts || DEFAULT_REDDIT,
+              issues
+            },
+            "Live GitHub + Facer/Garmin Snapshot"
           );
         } catch (err) {
           if (window.JSD_SNAPSHOT) {
@@ -417,6 +885,46 @@
       }
 
       document.getElementById("btn-refresh").addEventListener("click", fetchLiveFromGitHub);
+
+      document.getElementById("btn-reset-facer").addEventListener("click", () => {
+        localStorage.removeItem("jsd_facer_overrides");
+        if (currentData) renderData(currentData, currentSourceLabel);
+        showToast("Facer counts reset to snapshot");
+      });
+
+      document.getElementById("btn-reset-garmin").addEventListener("click", () => {
+        localStorage.removeItem("jsd_garmin_overrides");
+        if (currentData) renderData(currentData, currentSourceLabel);
+        showToast("Garmin counts reset to snapshot");
+      });
+
+      document.getElementById("btn-copy-facer").addEventListener("click", async () => {
+        if (!currentData || !currentData.facer) return;
+        const payload = Object.assign({}, currentData.facer, {
+          snapshotUpdatedAt: new Date().toISOString(),
+          faces: getEffectiveFacerFaces(currentData).map(({ edited, ...rest }) => rest)
+        });
+        try {
+          await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
+          showToast("Copied updated Facer JSON to clipboard");
+        } catch {
+          showToast("Copy failed — open console to view JSON");
+          console.log(JSON.stringify(payload, null, 2));
+        }
+      });
+
+      document.getElementById("btn-copy-garmin").addEventListener("click", async () => {
+        if (!currentData || !currentData.garmin) return;
+        const payload = getEffectiveGarminApps(currentData).map(({ _key, edited, ...rest }) => rest);
+        try {
+          await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
+          showToast("Copied updated Garmin JSON to clipboard");
+        } catch {
+          showToast("Copy failed — open console to view JSON");
+          console.log(JSON.stringify(payload, null, 2));
+        }
+      });
+
       if (window.JSD_SNAPSHOT) {
         renderData(window.JSD_SNAPSHOT, "Local Snapshot");
       }

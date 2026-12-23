@@ -1,9 +1,9 @@
 window.JSD_SNAPSHOT = {
-  "generatedAt": "2026-12-22T22:17:00-06:00",
-  "grandTotalInstalls": 164,
+  "generatedAt": "2026-12-23T08:04:00-06:00",
+  "grandTotalInstalls": 187,
   "totalDownloads": 64,
-  "totalFacerSyncs": 97,
-  "totalGarminDownloads": 3,
+  "totalFacerSyncs": 100,
+  "totalGarminDownloads": 23,
   "totalStars": 0,
   "products": [
     {
@@ -157,14 +157,14 @@ window.JSD_SNAPSHOT = {
     "collectionUrl": "https://beta.facer.io/collection/jsd-apex-orange-series-1b13b1ace5",
     "followers": 14,
     "following": 10,
-    "snapshotUpdatedAt": "2026-12-22T22:17:00-06:00",
-    "totalSyncs": 97,
+    "snapshotUpdatedAt": "2026-12-23T08:04:00-06:00",
+    "totalSyncs": 100,
     "totalFaces": 8,
     "faces": [
       {
         "id": "HHSjwXweU4",
         "name": "JSD CyberPod - Motorsport",
-        "syncs": 18,
+        "syncs": 19,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -182,7 +182,7 @@ window.JSD_SNAPSHOT = {
       {
         "id": "DPrD8e6S84",
         "name": "JSD Chrono Pulse - Yin Yang",
-        "syncs": 38,
+        "syncs": 39,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -227,7 +227,7 @@ window.JSD_SNAPSHOT = {
       {
         "id": "rZ5ZfAbg29",
         "name": "JSD Sovereign Amber - Jewel",
-        "syncs": 0,
+        "syncs": 1,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -240,7 +240,7 @@ window.JSD_SNAPSHOT = {
     "developerName": "JSD-CONCEPTS",
     "developerUrl": "https://apps.garmin.com/developer/0508ce1f-7d4d-4207-9553-fd43ee63f742/apps",
     "dashboardUrl": "https://apps.garmin.com/developer/dashboard",
-    "totalDownloads": 3,
+    "totalDownloads": 23,
     "liveApps": 6,
     "totalApps": 6,
     "apps": [
@@ -250,7 +250,7 @@ window.JSD_SNAPSHOT = {
         "id": "fe986eb2-fd3a-4105-ad00-0f550706e658",
         "status": "APPROVED",
         "live": true,
-        "downloads": 1,
+        "downloads": 10,
         "averageRating": 0,
         "reviewCount": 0,
         "version": "1.0.0",
@@ -274,7 +274,7 @@ window.JSD_SNAPSHOT = {
         "id": "503c1eb7-86f8-4f03-806d-5fdcdede7223",
         "status": "APPROVED",
         "live": true,
-        "downloads": 0,
+        "downloads": 1,
         "averageRating": 0,
         "reviewCount": 0,
         "version": "",
@@ -286,7 +286,7 @@ window.JSD_SNAPSHOT = {
         "id": "af4c6f04-b79e-4751-9cfb-b34402f4b21a",
         "status": "APPROVED",
         "live": true,
-        "downloads": 0,
+        "downloads": 1,
         "averageRating": 0,
         "reviewCount": 0,
         "version": "",
@@ -310,7 +310,7 @@ window.JSD_SNAPSHOT = {
         "id": "081f5b30-3687-457d-aac2-592353e08fe8",
         "status": "APPROVED",
         "live": true,
-        "downloads": 1,
+        "downloads": 10,
         "averageRating": 0,
         "reviewCount": 0,
         "version": "",
@@ -363,4 +363,4 @@ window.JSD_SNAPSHOT = {
       "products": "JSD CyberPod, JSD Tactical HUD, JSD Apex"
     }
   ]
-}
+};

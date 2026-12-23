@@ -209,7 +209,7 @@
   <body>
     <header>
       <div class="hdr-in">
-        <a class="brand" href="https://jsd2472-prog.github.io/">
+        <a class="brand" href="https://jsdconcepts.com/">
           <img src="jsd-circular.jpg" alt="JSD CONCEPTS" />
           <span>JSD <span class="accent">CONCEPTS</span> &nbsp;Dashboard</span>
         </a>
@@ -218,7 +218,8 @@
           <a class="btn" href="https://beta.facer.io/creator" target="_blank" rel="noopener">Facer Creator</a>
           <a class="btn" href="https://apps.garmin.com/developer/dashboard" target="_blank" rel="noopener">Garmin Dev</a>
           <a class="btn" href="https://www.reddit.com/notifications" target="_blank" rel="noopener">Reddit Inbox</a>
-          <a class="btn" href="https://jsd2472-prog.github.io/" target="_blank" rel="noopener">Live Site</a>
+          <a class="btn" href="apps.html">APKs</a>
+          <a class="btn" href="https://jsdconcepts.com/" target="_blank" rel="noopener">Live Site</a>
         </div>
       </div>
     </header>
@@ -810,6 +811,16 @@
         return DEFAULT_REPOS;
       }
 
+      async function fetchWithTimeout(url, ms = 8000) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), ms);
+        try {
+          return await fetch(url, { signal: ctrl.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
       async function fetchLiveFromGitHub() {
         const btn = document.getElementById("btn-refresh");
         btn.textContent = "Refreshing...";
@@ -820,55 +831,36 @@
             renderData(baseSnap, "Latest Snapshot");
           }
 
-          const products = [];
-          const issues = [];
-          let totalDownloads = 0;
-          let totalStars = 0;
+          const repoResults = await Promise.all(
+            getRepoConfigs(baseSnap).map(async (r) => {
+              const base = `https://api.github.com/repos/${r.owner}/${r.repo}`;
+              const [repoRes, relRes, issRes] = await Promise.all([
+                fetchWithTimeout(base).catch(() => ({ ok: false })),
+                fetchWithTimeout(`${base}/releases`).catch(() => ({ ok: false })),
+                fetchWithTimeout(`${base}/issues?state=all&per_page=20`).catch(() => ({ ok: false }))
+              ]);
+              const repoInfo = repoRes.ok ? await repoRes.json() : {};
+              const rels = relRes.ok ? await relRes.json() : [];
+              const iss = issRes.ok ? await issRes.json() : [];
 
-          for (const r of getRepoConfigs(baseSnap)) {
-            const base = `https://api.github.com/repos/${r.owner}/${r.repo}`;
-            const [repoRes, relRes, issRes] = await Promise.all([
-              fetch(base),
-              fetch(`${base}/releases`),
-              fetch(`${base}/issues?state=all&per_page=20`)
-            ]);
-            const repoInfo = repoRes.ok ? await repoRes.json() : {};
-            const rels = relRes.ok ? await relRes.json() : [];
-            const iss = issRes.ok ? await issRes.json() : [];
-
-            let repoDl = 0;
-            const releaseList = (Array.isArray(rels) ? rels : []).map((rel) => {
-              const assets = (rel.assets || []).map((a) => {
-                repoDl += Number(a.download_count || 0);
-                return {
-                  name: a.name,
-                  downloadCount: Number(a.download_count || 0),
-                  sizeBytes: Number(a.size || 0),
-                  downloadUrl: a.browser_download_url
-                };
+              let repoDl = 0;
+              const releaseList = (Array.isArray(rels) ? rels : []).map((rel) => {
+                const assets = (rel.assets || []).map((a) => {
+                  repoDl += Number(a.download_count || 0);
+                  return {
+                    name: a.name,
+                    downloadCount: Number(a.download_count || 0),
+                    sizeBytes: Number(a.size || 0),
+                    downloadUrl: a.browser_download_url
+                  };
+                });
+                return { tag: rel.tag_name, title: rel.name, publishedAt: rel.published_at, htmlUrl: rel.html_url, assets };
               });
-              return { tag: rel.tag_name, title: rel.name, publishedAt: rel.published_at, htmlUrl: rel.html_url, assets };
-            });
 
-            const stars = Number(repoInfo.stargazers_count || 0);
-            totalDownloads += repoDl;
-            totalStars += stars;
-
-            products.push({
-              name: r.name,
-              type: r.type,
-              repo: `${r.owner}/${r.repo}`,
-              repoUrl: `https://github.com/${r.owner}/${r.repo}`,
-              driveUrl: r.driveUrl,
-              stars,
-              totalDownloads: repoDl,
-              releases: releaseList
-            });
-
-            (Array.isArray(iss) ? iss : [])
-              .filter((x) => !x.pull_request)
-              .forEach((x) => {
-                issues.push({
+              const stars = Number(repoInfo.stargazers_count || 0);
+              const repoIssues = (Array.isArray(iss) ? iss : [])
+                .filter((x) => !x.pull_request)
+                .map((x) => ({
                   product: r.name,
                   repo: `${r.owner}/${r.repo}`,
                   number: x.number,
@@ -878,8 +870,35 @@
                   comments: Number(x.comments || 0),
                   updatedAt: x.updated_at,
                   url: x.html_url
-                });
-              });
+                }));
+
+              return {
+                product: {
+                  name: r.name,
+                  type: r.type,
+                  repo: `${r.owner}/${r.repo}`,
+                  repoUrl: `https://github.com/${r.owner}/${r.repo}`,
+                  driveUrl: r.driveUrl,
+                  stars,
+                  totalDownloads: repoDl,
+                  releases: releaseList
+                },
+                repoDl,
+                stars,
+                repoIssues
+              };
+            })
+          );
+
+          const products = [];
+          const issues = [];
+          let totalDownloads = 0;
+          let totalStars = 0;
+          for (const res of repoResults) {
+            products.push(res.product);
+            totalDownloads += res.repoDl;
+            totalStars += res.stars;
+            issues.push(...res.repoIssues);
           }
 
           renderData(

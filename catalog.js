@@ -1,5 +1,5 @@
-// Easy-to-edit catalog for JSD CONCEPTS apps and watch faces.
-// Add new entries to APPS or WATCH_FACES whenever you publish a new build!
+// Unified catalog for JSD CONCEPTS apps and all 8 released Wear OS 5/6 watch faces.
+// Every watch face uses the matching brushed-titanium studio watch render from assets/.
 
 const JSD_CATALOG = {
   apps: [
@@ -9,7 +9,7 @@ const JSD_CATALOG = {
       version: "v1.0.0",
       status: "Released",
       featured: true,
-      image: "jsd-emblem.jpg",
+      image: "assets/app-wristwatch-tv.png",
       tagline:
         "Standalone Live TV & IPTV player designed specifically for Galaxy Watch 5 Pro and Wear OS 6 (API 30–36).",
       compatibility: "Wear OS 3.5 – 6 • Standalone",
@@ -39,21 +39,109 @@ const JSD_CATALOG = {
 
   watchFaces: [
     {
+      name: "JSD Sovereign Amber",
+      version: "v1.0.0",
+      status: "New Release",
+      released: true,
+      image: "assets/watch-sovereign-amber.png",
+      size: "2.34 MB APK",
+      packageId: "jsd.watchface.sovereignamber",
+      sha256: "514E45A2C5E367D64303A5FEDBFB6831F4F8858E384FBFF1C3927E14820CB32C",
+      description:
+        "Luxury horological analog WFF v2 dial featuring a 24K golden-thread bezel, live wrist-tilt gyro 'Smoke-in-Glass' refraction across 4 faceted jewel finishes, split 6h Weather Carousel & T+1/T°/T-1 rotary temp drum, 6 accent colors, 3 hand styles, and Low-OPR OLED AOD.",
+      links: {
+        githubApk:
+          "https://github.com/jsd2472-prog/JsdSovereignAmber-WearOS6/releases/download/v1.0.0/JsdSovereignAmber_wear_os.apk",
+        companionApk:
+          "https://github.com/jsd2472-prog/JsdSovereignAmber-WearOS6/releases/download/v1.0.0/JsdSovereignAmber_phone_companion.apk",
+        facerUrl: "https://www.facer.io/watchface/rZ5ZfAbg29",
+        releasePage:
+          "https://github.com/jsd2472-prog/JsdSovereignAmber-WearOS6/releases/tag/v1.0.0"
+      }
+    },
+    {
+      name: "JSD Chrono Pulse",
+      version: "v1.0.0",
+      status: "Released",
+      released: true,
+      image: "assets/watch-chrono-pulse.png",
+      size: "1.05 MB APK",
+      packageId: "jsd.watchface.chronopulse",
+      sha256: "4FF43BBDA774B9A5309E5CF2217FBCE47CFEC6002ECA4ED167CA03CDA4092A15",
+      description:
+        "Yin-Yang hybrid analog-digital WFF v2 dial balancing porcelain ivory and deep obsidian halves with serif Roman numerals, symmetrical S-curve Battery & Steps meters, stacked 9h live weather, pulsing Apex Orange ECG heart rate, 4 dial finishes, 7 themes, and 4 hand styles.",
+      links: {
+        githubApk:
+          "https://github.com/jsd2472-prog/Chrono-pulse/releases/download/v1.0.0/JsdChronoPulse-1.0.0-release.apk",
+        companionApk:
+          "https://github.com/jsd2472-prog/Chrono-pulse/releases/download/v1.0.0/JsdChronoPulse_phone_companion.apk",
+        facerUrl: "https://www.facer.io/watchface/DPrD8e6S84",
+        garminUrl: "https://apps.garmin.com/apps/19a40ab0-8d4f-4440-87d8-b0d367b078bb",
+        releasePage:
+          "https://github.com/jsd2472-prog/Chrono-pulse/releases/tag/v1.0.0"
+      }
+    },
+    {
+      name: "JSD Monarch Apex",
+      version: "v1.0.0",
+      status: "Released",
+      released: true,
+      image: "assets/watch-monarch-apex.png",
+      size: "1.69 MB APK",
+      packageId: "jsd.watchface.monarchapex",
+      sha256: "C181ED6929C8EFFB28751530434AB377682D5766FE2CC512DB55A99C79CDE975",
+      description:
+        "Living botanical WFF v2 watch face pairing a purple-and-pink monarch butterfly over an Apex Orange sunflower with articulated hourly wing-flap animation, right-aligned 12/24h digital clock, live weather, Battery & Steps edge arcs, 4 botanical finishes, and 7 themes.",
+      links: {
+        githubApk:
+          "https://github.com/jsd2472-prog/JsdMonarchApex-WearOS6/releases/download/v1.0.0/JsdMonarchApex_wear_os.apk",
+        companionApk:
+          "https://github.com/jsd2472-prog/JsdMonarchApex-WearOS6/releases/download/v1.0.0/JsdMonarchApex_phone_companion.apk",
+        facerUrl: "https://www.facer.io/watchface/oADLHuKwmV",
+        releasePage:
+          "https://github.com/jsd2472-prog/JsdMonarchApex-WearOS6/releases/tag/v1.0.0"
+      }
+    },
+    {
+      name: "JSD Apex Compass",
+      version: "v1.2.0",
+      status: "Released",
+      released: true,
+      image: "assets/watch-apex-compass.png",
+      size: "660 KB APK",
+      packageId: "jsd.watchface.apexcompass",
+      sha256: "01F4DDDD8B7E68B4D00895CB64FE1772FC5A52E7415F94AD2E76DEA1EC38FC55",
+      description:
+        "High-contrast tactical HUD WFF v2 dial with live 60fps wrist-tilt gyro compass bezel (3 layouts), orbiting seconds indicator dot, 4 curved corner telemetry arcs (Alerts, Steps, Battery, Rain), live weather & heart rate, 8 accent colors, and 5 bold military time fonts.",
+      links: {
+        githubApk:
+          "https://github.com/jsd2472-prog/JsdApexCompass-WearOS6/releases/download/v1.2.0/JsdApexCompass-1.2.0-release.apk",
+        companionApk:
+          "https://github.com/jsd2472-prog/JsdApexCompass-WearOS6/releases/download/v1.2.0/JsdApexCompass_phone_companion.apk",
+        facerUrl: "https://www.facer.io/watchface/0FD76B8Efl",
+        garminUrl: "https://apps.garmin.com/apps/503c1eb7-86f8-4f03-806d-5fdcdede7223",
+        releasePage:
+          "https://github.com/jsd2472-prog/JsdApexCompass-WearOS6/releases/tag/v1.2.0"
+      }
+    },
+    {
       name: "JSD StormCast",
       version: "v1.0.0",
       status: "Released",
       released: true,
-      image: "jsd-stormcast-preview.png",
+      image: "assets/watch-stormcast.png",
       size: "354 KB APK",
       packageId: "jsd.watchface.stormcast",
       sha256: "E4B5709F21C92EAA5222CAFCDC4130E370C4713D06629E31715D40C9F9608AF3",
       description:
-        "Watch Face Format v2 pure-OLED live weather & app-shortcut watch face with 9 vibrant full-color hero weather illustrations, 4 circular app shortcut rings + top calendar slot, toggleable bottom battery progress arc & percentage, 8 accent colors (Apex Orange default), 5 time fonts, and 3 dial styles.",
+        "Pure-OLED live weather & app-shortcut WFF v2 dial with 15 vibrant weather condition illustrations, daily Hi/Lo forecast range, 4 perimeter shortcut rings + top calendar slot, toggleable bottom battery arc, 8 accent colors (Apex Orange default), and 5 time fonts.",
       links: {
         githubApk:
           "https://github.com/jsd2472-prog/JsdStormCast-WearOS6/releases/download/v1.0.0/JsdStormCast-1.0.0-release.apk",
         driveApk:
           "https://drive.google.com/file/d/1uYEysSXSCpD5pQjs9nJ1IITW7uk7Mixg/view?usp=drivesdk",
+        facerUrl: "https://www.facer.io/watchface/Nyxw9ZQDK7",
+        garminUrl: "https://apps.garmin.com/apps/a8c21ba7-d1b2-4e58-a002-3e453ec47b7e",
         releasePage:
           "https://github.com/jsd2472-prog/JsdStormCast-WearOS6/releases/tag/v1.0.0"
       }
@@ -63,17 +151,19 @@ const JSD_CATALOG = {
       version: "v1.0.0",
       status: "Released",
       released: true,
-      image: "jsd-cyberpod-preview.png",
+      image: "assets/watch-cyberpod.png",
       size: "725 KB APK",
       packageId: "jsd.watchface.cyberpod",
       sha256: "AF2BDB0F027060F56FC736ADD269DC2E2619A2747E9C1A52958DB5EFBEFF8C61",
       description:
-        "Watch Face Format v2 sculpted multi-pod digital dial with native live Weather, frosted silver time capsule, day & seconds sub-dials, all 4 telemetry pods customizable, 8 accent colors, 7 selectable time fonts, 3 pod textures, 4 capsule finishes, and ultra-low-OPR wireframe AOD.",
+        "Motorsport 4-pod digital WFF v2 dial with oversized metallic time capsule, day & live seconds sub-dials, 4 customizable fairing telemetry pods (Weather, Battery, Steps, Heart Rate), 8 accent colors, 7 display fonts, 3 pod textures, and 4 capsule finishes.",
       links: {
         githubApk:
           "https://github.com/jsd2472-prog/JsdCyberPod-WearOS6/releases/download/v1.0.0/JsdCyberPod-1.0.0-release.apk",
         driveApk:
           "https://drive.google.com/file/d/1_E2xdteH1L0LPmVvH38HJR3cu3A9iVk5/view?usp=drivesdk",
+        facerUrl: "https://www.facer.io/watchface/HHSjwXweU4",
+        garminUrl: "https://apps.garmin.com/apps/fe986eb2-fd3a-4105-ad00-0f550706e658",
         releasePage:
           "https://github.com/jsd2472-prog/JsdCyberPod-WearOS6/releases/tag/v1.0.0"
       }
@@ -83,56 +173,44 @@ const JSD_CATALOG = {
       version: "v1.0.0",
       status: "Released",
       released: true,
-      image: "jsd-tactical-hud-preview.png",
+      image: "assets/watch-tactical-hud.png",
       size: "769 KB APK",
       packageId: "jsd.watchface.tacticalhud",
       sha256: "F971C04FA425D16C28ECF3A4B8663D6BB56A961EC55818527DDEC6AAD3542323",
       description:
-        "Watch Face Format v2 machined mechanical hybrid dial with full 360° tactical numerals, mirrored dual curved bolted HUD panels (Heart Rate, Steps, Weather on left; Date, Digital Time, Battery on right — all 6 slots customizable), 8 accent colors, 4 chassis finishes, 4 panel styles, and 4 hand styles.",
+        "Machined mechanical hybrid WFF v2 dial with 360° metallic Arabic numerals, mirrored dual bolted HUD panels (Heart Rate, Steps, Weather on left; Date, Digital Time, Battery on right — all 6 slots customizable), 8 accent colors, 4 chassis textures, and 4 hand styles.",
       links: {
         githubApk:
           "https://github.com/jsd2472-prog/JsdTacticalHud-WearOS6/releases/download/v1.0.0/JsdTacticalHud-1.0.0-release.apk",
         driveApk:
           "https://drive.google.com/file/d/1BKu9If_Qpabba8mT2az4sEiPb4LHoX9y/view?usp=drivesdk",
+        facerUrl: "https://www.facer.io/watchface/7fCBr8OxF8",
+        garminUrl: "https://apps.garmin.com/apps/081f5b30-3687-457d-aac2-592353e08fe8",
         releasePage:
           "https://github.com/jsd2472-prog/JsdTacticalHud-WearOS6/releases/tag/v1.0.0"
       }
     },
     {
-      name: "JSD Apex",
+      name: "JSD Apex Orange",
       version: "v1.0.0",
       status: "Released",
       released: true,
-      image: "jsd-apex-preview.png",
+      image: "assets/watch-apex-orange.png",
       size: "262 KB APK",
       packageId: "jsd.watchface.apexorange",
       sha256: "F0B3D1D8159CF1C74579098E39DD24B77BD059EAB8B4577C161595B63BBF241F",
       description:
-        "Watch Face Format v2 hybrid analog + digital OLED dial with 7 color themes, 4 backgrounds, 4 bezel styles, 5 hand styles, and 5 customizable complications (Steps top arc, Battery bottom arc, Weather, Heart Rate, Notifications).",
+        "The flagship JSD CONCEPTS hybrid analog + digital WFF v2 dial with signature Apex Orange (#FF6B00) default theme + 6 colors, 4 dial backgrounds, 4 bezel styles, 5 hand styles, and 5 customizable complications (Steps arc, Battery arc, Weather, Heart Rate, Alerts).",
       links: {
         githubApk:
           "https://github.com/jsd2472-prog/JsdApex-WearOS6/releases/download/v1.0.0/JsdApex-1.0.0-release.apk",
         driveApk:
           "https://drive.google.com/file/d/15_2FB4_8xlMctZ92s1Yrp0oY2mg7nxa_/view?usp=drivesdk",
+        facerUrl: "https://www.facer.io/watchface/l2IF2kImSU",
+        garminUrl: "https://apps.garmin.com/apps/af4c6f04-b79e-4751-9cfb-b34402f4b21a",
         releasePage:
           "https://github.com/jsd2472-prog/JsdApex-WearOS6/releases/tag/v1.0.0"
       }
-    },
-    {
-      name: "Telemetry Pulse",
-      status: "Coming Soon",
-      previewTime: "22:45",
-      previewSub: "72 BPM • 8.4K",
-      description:
-        "Clean fitness & media telemetry watch face engineered for ultra-low ambient power draw on Galaxy Watch displays."
-    },
-    {
-      name: "Minimal Chrono",
-      status: "Coming Soon",
-      previewTime: "08:30",
-      previewSub: "JSD CONCEPTS",
-      description:
-        "Sleek minimalist chronograph inspired by our circular orange monogram with smooth always-on ambient styling."
     }
   ]
 };
@@ -146,7 +224,7 @@ function renderApps() {
       (app) => `
       <article class="app-card ${app.featured ? "featured" : ""}">
         <div class="app-art">
-          <img src="${app.image}" alt="${app.name} artwork" />
+          <img src="${app.image}" alt="${app.name} Wear OS watch preview" />
           <span class="badge">${app.size}</span>
         </div>
         <div class="app-body">
@@ -180,31 +258,33 @@ function renderWatchFaces() {
 
   container.innerHTML = JSD_CATALOG.watchFaces
     .map((face) => {
-      if (face.released) {
-        return `
-          <article class="face-card released">
-            <img class="face-preview-img" src="${face.image}" alt="${face.name} preview" />
-            <span class="badge live">${face.status} • ${face.version} • ${face.size}</span>
-            <h3>${face.name}</h3>
-            <p>${face.description}</p>
-            <div class="face-actions">
-              <a class="btn btn-primary" href="${face.links.githubApk}">Download APK</a>
-              <a class="btn btn-secondary" href="${face.links.driveApk}" target="_blank" rel="noopener">Drive Mirror</a>
-              <a class="btn btn-secondary" href="${face.links.releasePage}" target="_blank" rel="noopener">Notes</a>
-            </div>
-            <div class="meta-line">${face.packageId}</div>
-          </article>
-        `;
+      const actions = [
+        `<a class="btn btn-primary" href="${face.links.githubApk}">Watch APK</a>`
+      ];
+      if (face.links.companionApk) {
+        actions.push(`<a class="btn btn-secondary" href="${face.links.companionApk}">Phone APK</a>`);
       }
+      if (face.links.driveApk) {
+        actions.push(`<a class="btn btn-secondary" href="${face.links.driveApk}" target="_blank" rel="noopener">Drive</a>`);
+      }
+      if (face.links.facerUrl) {
+        actions.push(`<a class="btn btn-secondary" href="${face.links.facerUrl}" target="_blank" rel="noopener">Facer ↗</a>`);
+      }
+      if (face.links.garminUrl) {
+        actions.push(`<a class="btn btn-secondary" href="${face.links.garminUrl}" target="_blank" rel="noopener">Garmin ↗</a>`);
+      }
+      actions.push(`<a class="btn btn-secondary" href="${face.links.releasePage}" target="_blank" rel="noopener">Notes</a>`);
+
       return `
-        <article class="face-card">
-          <div class="watch-dial" aria-hidden="true">
-            <span class="dial-time">${face.previewTime}</span>
-            <span class="dial-sub">${face.previewSub}</span>
-          </div>
-          <span class="badge soon">${face.status}</span>
+        <article class="face-card released">
+          <img class="face-preview-img" src="${face.image}" alt="${face.name} Wear OS watch preview" />
+          <span class="badge live">${face.status} • ${face.version} • ${face.size}</span>
           <h3>${face.name}</h3>
           <p>${face.description}</p>
+          <div class="face-actions">
+            ${actions.join("")}
+          </div>
+          <div class="meta-line">${face.packageId}</div>
         </article>
       `;
     })

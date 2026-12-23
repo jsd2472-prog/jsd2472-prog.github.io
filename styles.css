@@ -329,10 +329,10 @@ a {
 }
 
 .app-art img {
-  width: 156px;
-  height: 156px;
-  border-radius: 22px;
-  object-fit: cover;
+  width: 184px;
+  height: 184px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.65));
 }
 
 .badge-row {
@@ -405,7 +405,7 @@ a {
 /* Watch Faces Grid */
 .faces-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
   gap: 1.35rem;
 }
 
@@ -432,26 +432,69 @@ a {
 }
 
 .face-preview-img {
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid var(--border-accent);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 24px var(--orange-glow);
-  margin-bottom: 1.05rem;
+  width: 196px;
+  height: 196px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.65));
+  margin-bottom: 0.9rem;
 }
 
 .face-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.55rem;
-  margin-top: 0.35rem;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
 }
 
 .face-actions .btn {
-  padding: 0.55rem 0.9rem;
-  font-size: 0.84rem;
+  padding: 0.52rem 0.85rem;
+  font-size: 0.82rem;
+}
+
+.garmin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.35rem;
+}
+
+.garmin-card {
+  background: linear-gradient(170deg, var(--bg-card), var(--bg-elevated));
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.45);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.garmin-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--orange-bright);
+}
+
+.garmin-card img {
+  width: 214px;
+  height: 214px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.72));
+  margin-bottom: 0.9rem;
+}
+
+.garmin-card h3 {
+  font-family: "Space Grotesk", sans-serif;
+  margin: 0.45rem 0 0.3rem;
+  font-size: 1.18rem;
+}
+
+.garmin-card p {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
 }
 
 .watch-dial {

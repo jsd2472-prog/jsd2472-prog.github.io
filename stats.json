@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-24T20:28:00-06:00",
- "grandTotalInstalls": 220,
+ "generatedAt": "2026-12-25T09:29:00-06:00",
+ "grandTotalInstalls": 239,
  "totalDownloads": 83,
- "totalFacerSyncs": 114,
- "totalGarminDownloads": 23,
+ "totalFacerSyncs": 115,
+ "totalGarminDownloads": 41,
  "totalStars": 0,
  "products": [
   {
@@ -352,8 +352,8 @@
   "collectionUrl": "https://beta.facer.io/collection/jsd-apex-orange-series-1b13b1ace5",
   "followers": 16,
   "following": 10,
-  "snapshotUpdatedAt": "2026-12-24T20:28:00-06:00",
-  "totalSyncs": 114,
+  "snapshotUpdatedAt": "2026-12-25T09:29:00-06:00",
+  "totalSyncs": 115,
   "totalFaces": 9,
   "faces": [
    {
@@ -395,7 +395,7 @@
    {
     "id": "7fCBr8OxF8",
     "name": "JSD Tactical HUD - Twin Panel",
-    "syncs": 9,
+    "syncs": 10,
     "comments": 0,
     "status": "Live",
     "platform": "Wear OS (WFF)",
@@ -429,23 +429,23 @@
     "url": "https://www.facer.io/watchface/rZ5ZfAbg29"
    },
    {
-    "id": "apex-carbon",
-    "name": "JSD Apex Carbon",
+    "id": "ArEAxJhpaN",
+    "name": "JSD Apex Carbon - 3K Weave",
     "syncs": 4,
     "comments": 0,
     "status": "Live",
     "platform": "Wear OS (WFF)",
-    "url": "https://www.facer.io/user/4PRgFU5T2z"
+    "url": "https://www.facer.io/watchface/ArEAxJhpaN"
    }
   ],
-  "snapshotNote": "Facer counts from Jason's dashboard screenshot Dec 24, 2026 20:28 CST: 114 total syncs across 9 live faces (Chrono Pulse 46, CyberPod 20, Apex Compass 12, StormCast 10, Tactical HUD 9, Apex Orange 6, Monarch Apex 4, Apex Carbon 4, Sovereign Amber 3; Lakeside Weather draft excluded). Followers 16 as of Dec 24."
+  "snapshotNote": "Facer floor Dec 25, 2026 morning: at least 115 total syncs across 9 live faces. Dec 24 dashboard was 114 (Chrono Pulse 46, CyberPod 20, Apex Compass 12, StormCast 10, Tactical HUD 9, Apex Orange 6, Monarch Apex 4, Apex Carbon 4, Sovereign Amber 3); Facer emailed Dec 24 11:57 PM CST that Tactical HUD hit 10 syncs. Other faces may have moved without a milestone email, so 115 is a minimum pending Jason's fresh dashboard screenshot. Followers 16 verified on public profile Dec 25. Apex Carbon exact Facer link verified Dec 25: https://www.facer.io/watchface/ArEAxJhpaN (published Dec 24, 3 likes)."
  },
  "garmin": {
   "developerId": "0508ce1f-7d4d-4207-9553-fd43ee63f742",
   "developerName": "JSD-CONCEPTS",
   "developerUrl": "https://apps.garmin.com/developer/0508ce1f-7d4d-4207-9553-fd43ee63f742/apps",
   "dashboardUrl": "https://apps.garmin.com/developer/dashboard",
-  "totalDownloads": 23,
+  "totalDownloads": 41,
   "liveApps": 6,
   "totalApps": 6,
   "apps": [
@@ -467,7 +467,7 @@
     "id": "19a40ab0-8d4f-4440-87d8-b0d367b078bb",
     "status": "APPROVED",
     "live": true,
-    "downloads": 1,
+    "downloads": 10,
     "averageRating": 0,
     "reviewCount": 0,
     "version": "",
@@ -479,7 +479,7 @@
     "id": "503c1eb7-86f8-4f03-806d-5fdcdede7223",
     "status": "APPROVED",
     "live": true,
-    "downloads": 1,
+    "downloads": 10,
     "averageRating": 0,
     "reviewCount": 0,
     "version": "",
@@ -522,7 +522,7 @@
     "storeUrl": "https://apps.garmin.com/apps/081f5b30-3687-457d-aac2-592353e08fe8"
    }
   ],
-  "snapshotNote": "Garmin counts verified live Dec 24, 2026 evening (23 total, 0 reviews, 6 live apps); no Apex Carbon Garmin listing yet."
+  "snapshotNote": "Garmin counts verified live Dec 25, 2026 ~4:51 AM CST check (41 total, 0 reviews, 6 live apps): CyberPod 10, Chrono Pulse 10 (was 1), Apex Compass 10 (was 1), Tactical HUD 10, Apex Orange 1, StormCast 0; no Apex Carbon Garmin listing yet."
  },
  "issues": [],
  "redditPosts": [

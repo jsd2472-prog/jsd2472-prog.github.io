@@ -1,4 +1,4 @@
-// Unified catalog for JSD CONCEPTS apps and all 8 released Wear OS 5/6 watch faces.
+// Unified catalog for JSD CONCEPTS apps and all 9 released Wear OS 5/6 watch faces.
 // Every watch face uses the matching brushed-titanium studio watch render from assets/.
 
 const JSD_CATALOG = {
@@ -39,9 +39,31 @@ const JSD_CATALOG = {
 
   watchFaces: [
     {
+      name: "JSD Apex Carbon",
+      version: "v1.0.1",
+      status: "New Release",
+      released: true,
+      image: "assets/watch-apex-carbon.png",
+      size: "1.55 MB APK",
+      packageId: "jsd.watchface.apexcarbon",
+      sha256: "5B22844549A5D717018EAF85D8DF003EF6C9573CF4134A47D1CFC731ABB57BF8",
+      description:
+        "3K 2×2 diagonal twill carbon fiber WFF v2 dial woven with subtle Apex Orange (#FF6B00) micro-highlights, live fading luminous seconds comet trail (Smooth/1Hz/Off), 6 curated time fonts (Velocity Italic default + 5 more), white live weather icon + Hi/Lo, 4 transparent customizable telemetry slots over the carbon weave, bottom battery %, 8 themes, and interactive Android Companion Studio.",
+      links: {
+        githubApk:
+          "https://github.com/jsd2472-prog/JsdApexCarbon-WearOS6/releases/download/v1.0.1/JsdApexCarbon_wear_os.apk",
+        companionApk:
+          "https://github.com/jsd2472-prog/JsdApexCarbon-WearOS6/releases/download/v1.0.1/JsdApexCarbon_phone_companion.apk",
+        facerUrl: "https://www.facer.io/watchface/ArEAxJhpaN",
+        garminUrl: "https://apps.garmin.com/apps/5439ddda-143a-461b-919b-bfa69ecb687a",
+        releasePage:
+          "https://github.com/jsd2472-prog/JsdApexCarbon-WearOS6/releases/tag/v1.0.1"
+      }
+    },
+    {
       name: "JSD Sovereign Amber",
       version: "v1.0.0",
-      status: "New Release",
+      status: "Released",
       released: true,
       image: "assets/watch-sovereign-amber.png",
       size: "2.34 MB APK",

@@ -706,7 +706,27 @@
         const refreshCounterBtn = document.getElementById("refresh-counter-btn");
 
         const CACHE_KEY = "chronodock_beta_gate_v1";
-        const CACHE_TTL_MS = 30 * 1000;
+        const FLOOR_KEY = "chronodock_beta_floor_v1";
+        const CACHE_TTL_MS = 20 * 1000;
+        const FLOOR_TTL_MS = 3 * 60 * 1000; // Prevent brief 2 -> 1 rollback during GitHub API edge propagation
+
+        function getLocalFloor() {
+          try {
+            const raw = localStorage.getItem(FLOOR_KEY);
+            if (!raw) return 0;
+            const parsed = JSON.parse(raw);
+            if (parsed && Date.now() - parsed.ts < FLOOR_TTL_MS && typeof parsed.minCount === "number") {
+              return parsed.minCount;
+            }
+          } catch (_) {}
+          return 0;
+        }
+
+        function setLocalFloor(minCount) {
+          try {
+            localStorage.setItem(FLOOR_KEY, JSON.stringify({ minCount, ts: Date.now() }));
+          } catch (_) {}
+        }
 
         function setCounterNumbers(made, isClosed) {
           const safeCount = Math.min(Math.max(0, made), BETA_CONFIG.maxDownloads);
@@ -746,8 +766,10 @@
             try {
               sessionStorage.removeItem(CACHE_KEY);
             } catch (_) {}
+            const bumped = Math.min(BETA_CONFIG.maxDownloads, safeCount + 1);
+            setLocalFloor(bumped);
             postDlBanner.style.display = "block";
-            setCounterNumbers(safeCount + 1, safeCount + 1 >= BETA_CONFIG.maxDownloads);
+            setCounterNumbers(bumped, bumped >= BETA_CONFIG.maxDownloads);
           });
           actionArea.appendChild(btn);
         }
@@ -834,6 +856,7 @@
 
           try {
             const resp = await fetch(apiUrl, {
+              cache: "no-store",
               headers: { Accept: "application/vnd.github+json" },
             });
 
@@ -875,8 +898,9 @@
               return;
             }
 
-            const count = Number(asset.download_count || 0);
-            if (count >= BETA_CONFIG.maxDownloads) {
+            const apiCount = Number(asset.download_count || 0);
+            const count = Math.max(apiCount, getLocalFloor());
+            if (apiCount >= BETA_CONFIG.maxDownloads || count >= BETA_CONFIG.maxDownloads) {
               try {
                 sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), closed: true, count }));
               } catch (_) {}

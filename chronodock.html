@@ -3,19 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JSD ChronoDock — 3-in-1 Watch Face Studio &amp; Multi-Watch Deployer (Windows Beta)</title>
+    <title>JSD ChronoDock — 3-in-1 Watch Face Studio &amp; Multi-Watch Deployer (Windows &amp; Linux Beta)</title>
     <meta
       name="description"
-      content="Design once visually and compile native Wear OS 5/6 WFF v2, Garmin Connect IQ Monkey C, and Amazfit Zepp OS 3–5 watch faces — plus 1-click hardware deploy. Limited 50-download Wave 1 Windows Beta."
+      content="Design once visually and compile native Wear OS 5/6 WFF v2, Garmin Connect IQ Monkey C, and Amazfit Zepp OS 3–5 watch faces — now with 20 custom fonts, 16 complication icons, 13 sensors, 12 backgrounds &amp; Windows + Linux x64 builds."
     />
     <link rel="canonical" href="https://jsdconcepts.com/chronodock.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="JSD CONCEPTS" />
     <meta property="og:url" content="https://jsdconcepts.com/chronodock.html" />
-    <meta property="og:title" content="JSD ChronoDock — 3-in-1 Watch Face Studio (Limited 50-Seat Windows Beta)" />
+    <meta property="og:title" content="JSD ChronoDock — 3-in-1 Watch Face Studio (Windows &amp; Linux Beta)" />
     <meta
       property="og:description"
-      content="Design once visually and build native Wear OS, Garmin &amp; Amazfit watch faces + 1-click watch deploy. Wave 1 Windows Beta capped at 50 downloads."
+      content="Design once visually with 20 custom fonts, 16 complication icons, 13 sensors &amp; 12 backgrounds — compile native Wear OS, Garmin &amp; Amazfit watch faces on Windows or Linux."
     />
     <meta property="og:image" content="https://jsdconcepts.com/assets/chronodock-hero.png" />
     <meta property="og:image:type" content="image/png" />
@@ -254,10 +254,39 @@
 
       .dl-btn-full {
         width: 100%;
-        padding: 0.95rem 1.35rem;
-        font-size: 1rem;
+        padding: 0.92rem 1.25rem;
+        font-size: 0.96rem;
         border-radius: 14px;
         font-weight: 700;
+        text-align: center;
+      }
+      .dl-btn-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .dl-btn-linux {
+        width: 100%;
+        padding: 0.86rem 1.25rem;
+        font-size: 0.94rem;
+        border-radius: 14px;
+        font-weight: 700;
+        text-align: center;
+        background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(16, 185, 129, 0.16));
+        border: 1.5px solid rgba(56, 189, 248, 0.55);
+        color: #e0f2fe;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      }
+      .dl-btn-linux:hover {
+        transform: translateY(-1px);
+        border-color: #7dd3fc;
+        background: linear-gradient(135deg, rgba(14, 165, 233, 0.34), rgba(16, 185, 129, 0.24));
+        color: #ffffff;
       }
       .dl-btn-disabled {
         width: 100%;
@@ -423,28 +452,31 @@
         <div class="container cd-hero-grid">
           <!-- Left Pitch -->
           <div>
-            <span class="eyebrow"><span class="dot"></span> Limited Wave 1 Windows Beta · 50 Downloads Cap</span>
+            <span class="eyebrow"><span class="dot"></span> Beta 2 Live · Windows &amp; Linux x64 · 50 Downloads Cap</span>
             <h1 style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.15rem, 4.4vw, 3.35rem); line-height: 1.08; margin: 1.05rem 0 0.95rem">
               <span class="gradient-text">JSD ChronoDock</span><br />
               3-in-1 Watch Face Studio &amp; Deployer
             </h1>
             <p class="hero-lead" style="margin-bottom: 1.2rem">
-              Design watch faces once on an interactive desktop canvas, compile
-              <strong>1, 2, or all 3 native watch platforms</strong> (zero runtime wrapper bloat),
-              and push directly to real <strong>Wear OS</strong>, <strong>Garmin</strong>, and
-              <strong>Amazfit</strong> watches from one Windows app.
+              Design watch faces once on an interactive desktop canvas — with
+              <strong>20 custom watch fonts</strong>, <strong>16 complication icons</strong>,
+              <strong>13 live sensors</strong>, and <strong>12 dial backgrounds</strong> — compile
+              <strong>1, 2, or all 3 native watch platforms</strong>, and push directly to real
+              <strong>Wear OS</strong>, <strong>Garmin</strong>, and <strong>Amazfit</strong> watches on
+              <strong>Windows</strong> or <strong>Linux</strong>.
             </p>
 
             <div class="cd-pills">
               <span class="cd-pill wear">Wear OS 5 &amp; 6 · WFF v2</span>
               <span class="cd-pill garmin">Garmin Connect IQ · Monkey C</span>
               <span class="cd-pill amazfit">Amazfit · Zepp OS 3–5</span>
+              <span class="cd-pill">Windows x64 &amp; Linux x64</span>
             </div>
 
             <div class="hero-stats" style="margin-top: 1.4rem">
               <div class="stat-item">
-                <strong>100% Native Output</strong>
-                <span>Real .apk/.aab, .prg/.iq &amp; .zab</span>
+                <strong>20 Fonts · 16 Icons</strong>
+                <span>13 live sensors &amp; 12 dial styles</span>
               </div>
               <div class="stat-item">
                 <strong>1-Click Watch Deploy</strong>
@@ -452,7 +484,7 @@
               </div>
               <div class="stat-item">
                 <strong id="hero-live-counter">— / 50 Claimed</strong>
-                <span>Live Wave 1 download counter</span>
+                <span>Live beta download counter</span>
               </div>
             </div>
           </div>
@@ -464,7 +496,7 @@
                 <span class="gate-status-dot"></span>
                 <span id="gate-badge-text">Checking Live Beta Slots…</span>
               </span>
-              <span class="gate-version" id="gate-version">v1.0.0-beta.1 · Win64</span>
+              <span class="gate-version" id="gate-version">v1.0.0-beta.2 · Win64 &amp; Linux</span>
             </div>
 
             <div class="quota-box">
@@ -529,15 +561,24 @@
               </a>
             </div>
 
-            <div class="gate-meta">
-              <div><strong>Package:</strong> <code>JSD-ChronoDock-Setup-1.0.0-beta.1-x64.exe</code> · 87.08 MB</div>
+            <div class="gate-meta" id="gate-meta-box">
+              <div id="pkg-win-line"><strong>Windows:</strong> <code>JSD-ChronoDock-Setup-1.0.0-beta.2-x64.exe</code> · 88.66 MB</div>
               <div class="sha-box">
-                <span style="font-size: 0.7rem; font-weight: 700; color: var(--orange-bright)">SHA-256</span>
-                <code id="sha256-value">650924DD0D346BD6A51716A0C6F9C46C6F4B066CCCBED0C4A6A9BD66DC106084</code>
+                <span style="font-size: 0.7rem; font-weight: 700; color: var(--orange-bright)">WIN SHA-256</span>
+                <code id="sha256-value">FF6194C7F4B957845DB7AFB3B9610B38AA81448C7B8C0EFD67CCEA859919B6CC</code>
                 <button class="copy-btn" type="button" id="copy-sha-btn">Copy</button>
               </div>
-              <div style="margin-top: 0.6rem; line-height: 1.45">
-                <strong>Windows SmartScreen note:</strong> Because Wave 1 is an early unsigned indie beta, Windows may show <em>"Windows protected your PC"</em> — click <strong>More info → Run anyway</strong> (verify the SHA-256 above anytime).
+              <div id="pkg-linux-wrap" style="margin-top: 0.65rem">
+                <div><strong>Linux x64:</strong> <code>JSD-ChronoDock-1.0.0-beta.2-linux-x64.tar.gz</code> · 110.34 MB</div>
+                <div class="sha-box">
+                  <span style="font-size: 0.7rem; font-weight: 700; color: #7dd3fc">LNX SHA-256</span>
+                  <code id="sha256-linux-value">2C29876918B1600F5F287A2809224F5C784702C86D76BE74B73CE66748CA0E70</code>
+                  <button class="copy-btn" type="button" id="copy-sha-linux-btn">Copy</button>
+                </div>
+              </div>
+              <div style="margin-top: 0.65rem; line-height: 1.45">
+                <strong>Windows SmartScreen:</strong> Early unsigned indie beta — click <strong>More info → Run anyway</strong>.<br />
+                <strong>Linux quick start:</strong> Extract and run <code>./run-chronodock.sh</code> (optional desktop shortcut: <code>./install-desktop-shortcut.sh</code>).
               </div>
             </div>
           </div>
@@ -555,19 +596,22 @@
           </div>
 
           <div class="gallery-tabs" role="tablist" aria-label="ChronoDock preview slides">
-            <button class="gallery-tab active" type="button" data-slide="studio">
-              1. 3-in-1 Visual WatchFace Studio &amp; Builder
+            <button class="gallery-tab active" type="button" data-slide="beta2">
+              1. New in Beta 2: 20 Fonts, 16 Icons &amp; 13 Sensors
+            </button>
+            <button class="gallery-tab" type="button" data-slide="studio">
+              2. 3-in-1 Visual WatchFace Studio &amp; Builder
             </button>
             <button class="gallery-tab" type="button" data-slide="hub">
-              2. Watch Face Library &amp; Hardware Deploy Dock
+              3. Watch Face Library &amp; Hardware Deploy Dock
             </button>
           </div>
 
           <div class="gallery-frame">
             <img
               id="gallery-img"
-              src="assets/chronodock-studio.png"
-              alt="JSD ChronoDock 3-in-1 Visual WatchFace Studio and Multi-Platform Builder Modal"
+              src="assets/chronodock-beta2-fonts.png"
+              alt="JSD ChronoDock Beta 2 WatchFace Studio with 20 Custom Fonts, 16 Complication Icons, 13 Sensors, and Topographic Background"
             />
           </div>
         </div>
@@ -588,29 +632,29 @@
               <h3>Wear OS 5 &amp; 6</h3>
               <ul>
                 <li>Pure declarative <strong>Watch Face Format v2</strong> (<code>hasCode="false"</code>)</li>
-                <li>Compile Debug <code>.apk</code>, Release <code>.apk</code>, or Play Store <code>.aab</code></li>
-                <li>Optional Android Phone Companion module (<code>:mobile</code>)</li>
-                <li>Built-in Wireless ADB pair/connect, 1-click install &amp; live watch screenshots</li>
+                <li>Auto-bundles any of the <strong>20 custom TTF fonts</strong> into <code>res/font/</code> + baked PNG complication icons</li>
+                <li>Compile Debug <code>.apk</code>, Release <code>.apk</code>, Play Store <code>.aab</code> &amp; optional <code>:mobile</code> companion</li>
+                <li>Built-in Wireless ADB pair/connect, 1-click install &amp; live watch screenshots (Windows &amp; Linux)</li>
               </ul>
             </div>
 
             <div class="cd-spec-card garmin">
               <h3>Garmin Connect IQ</h3>
               <ul>
-                <li>Strict type-checked <strong>Monkey C</strong> (<code>-l 2</code>) across MIP &amp; AMOLED SKUs</li>
-                <li>Compile device <code>.prg</code> files or Connect IQ Store <code>.iq</code> packages</li>
-                <li>1-click Windows USB MTP sideload directly into <code>GARMIN\Apps\</code></li>
-                <li>Connect IQ Simulator launcher + 1-click Garmin Express unlock</li>
+                <li>Strict type-checked <strong>Monkey C</strong> (<code>-l 2</code>) across MIP &amp; AMOLED SKUs with 13 live sensors</li>
+                <li>Vector <strong>16 complication icon</strong> renderer + Connect IQ Store <code>.iq</code> &amp; device <code>.prg</code> builds</li>
+                <li>1-click USB MTP sideload directly into <code>GARMIN/APPS</code> (Windows MTP + Linux GVFS/USB mounts)</li>
+                <li>Connect IQ Simulator launcher + 1-click Garmin Express unlock on Windows</li>
               </ul>
             </div>
 
             <div class="cd-spec-card amazfit">
               <h3>Amazfit Zepp OS 3–5</h3>
               <ul>
-                <li>Generates multi-device <strong>Zepp OS 3.5–5.0</strong> projects &amp; universal <code>.zab</code> bundles</li>
+                <li>Generates multi-device <strong>Zepp OS 3.5–5.0</strong> projects &amp; universal <code>.zab</code> bundles with scaled icon PNGs</li>
                 <li>Covers Balance 3/2/1, T-Rex 3 / Ultra 2, Active 3/2, Cheetah &amp; Bip 6</li>
                 <li>Built-in <strong>Amazfit Porting Studio</strong> to unpack existing Wear OS / Garmin faces</li>
-                <li>In-app scannable QR code deployer via <code>zeus preview</code> + Dev Bridge</li>
+                <li>In-app scannable QR code deployer via <code>zeus preview</code> + Dev Bridge (Windows &amp; Linux terminals)</li>
               </ul>
             </div>
           </div>
@@ -677,16 +721,33 @@
         "use strict";
 
         // ============================================================
-        // CHRONODOCK WAVE 1 BETA CONFIGURATION (50-DOWNLOAD AUTO-CAP)
+        // CHRONODOCK BETA CONFIGURATION (50-DOWNLOAD AUTO-CAP)
+        // Automatically serves v1.0.0-beta.2 (Windows + Linux) as soon
+        // as published on GitHub, and seamlessly falls back to beta.1
+        // while beta.2 is being drafted/uploaded.
         // ============================================================
         const BETA_CONFIG = {
           repoOwner: "jsd2472-prog",
           repoName: "ChronoDock-Beta",
-          releaseTag: "v1.0.0-beta.1",
-          assetName: "JSD-ChronoDock-Setup-1.0.0-beta.1-x64.exe",
+          primaryTag: "v1.0.0-beta.2",
+          fallbackTag: "v1.0.0-beta.1",
           maxDownloads: 50,
           manuallyPaused: false, // Flip to true anytime to immediately pause beta downloads
-          sha256: "650924DD0D346BD6A51716A0C6F9C46C6F4B066CCCBED0C4A6A9BD66DC106084",
+          checksums: {
+            "v1.0.0-beta.2": {
+              winName: "JSD-ChronoDock-Setup-1.0.0-beta.2-x64.exe",
+              winSize: "88.66 MB",
+              winSha: "FF6194C7F4B957845DB7AFB3B9610B38AA81448C7B8C0EFD67CCEA859919B6CC",
+              linuxName: "JSD-ChronoDock-1.0.0-beta.2-linux-x64.tar.gz",
+              linuxSize: "110.34 MB",
+              linuxSha: "2C29876918B1600F5F287A2809224F5C784702C86D76BE74B73CE66748CA0E70",
+            },
+            "v1.0.0-beta.1": {
+              winName: "JSD-ChronoDock-Setup-1.0.0-beta.1-x64.exe",
+              winSize: "87.08 MB",
+              winSha: "650924DD0D346BD6A51716A0C6F9C46C6F4B066CCCBED0C4A6A9BD66DC106084",
+            },
+          },
           feedbackUrl: "https://github.com/jsd2472-prog/ChronoDock-Beta/issues/new",
           releasesUrl: "https://github.com/jsd2472-prog/ChronoDock-Beta/releases",
         };
@@ -694,6 +755,7 @@
         const gateCard = document.getElementById("beta-gate-card");
         const gateBadge = document.getElementById("gate-badge");
         const gateBadgeText = document.getElementById("gate-badge-text");
+        const gateVersion = document.getElementById("gate-version");
         const counterMade = document.getElementById("counter-made");
         const counterLeft = document.getElementById("counter-left");
         const heroLiveCounter = document.getElementById("hero-live-counter");
@@ -704,15 +766,23 @@
         const actionArea = document.getElementById("gate-action-area");
         const postDlBanner = document.getElementById("post-dl-banner");
         const refreshCounterBtn = document.getElementById("refresh-counter-btn");
+        const pkgWinLine = document.getElementById("pkg-win-line");
+        const shaWinEl = document.getElementById("sha256-value");
+        const pkgLinuxWrap = document.getElementById("pkg-linux-wrap");
+        const shaLinuxEl = document.getElementById("sha256-linux-value");
 
-        const CACHE_KEY = "chronodock_beta_gate_v1";
-        const FLOOR_KEY = "chronodock_beta_floor_v1";
+        const CACHE_KEY = "chronodock_beta_gate_v2";
         const CACHE_TTL_MS = 20 * 1000;
-        const FLOOR_TTL_MS = 3 * 60 * 1000; // Prevent brief 2 -> 1 rollback during GitHub API edge propagation
+        const FLOOR_TTL_MS = 3 * 60 * 1000;
+        let activeTag = BETA_CONFIG.primaryTag;
 
-        function getLocalFloor() {
+        function floorKeyFor(tag) {
+          return "chronodock_beta_floor_" + tag;
+        }
+
+        function getLocalFloor(tag) {
           try {
-            const raw = localStorage.getItem(FLOOR_KEY);
+            const raw = localStorage.getItem(floorKeyFor(tag));
             if (!raw) return 0;
             const parsed = JSON.parse(raw);
             if (parsed && Date.now() - parsed.ts < FLOOR_TTL_MS && typeof parsed.minCount === "number") {
@@ -722,10 +792,30 @@
           return 0;
         }
 
-        function setLocalFloor(minCount) {
+        function setLocalFloor(tag, minCount) {
           try {
-            localStorage.setItem(FLOOR_KEY, JSON.stringify({ minCount, ts: Date.now() }));
+            localStorage.setItem(floorKeyFor(tag), JSON.stringify({ minCount, ts: Date.now() }));
           } catch (_) {}
+        }
+
+        function updateMetadataBox(tag, hasLinux) {
+          activeTag = tag;
+          const meta = BETA_CONFIG.checksums[tag] || BETA_CONFIG.checksums[BETA_CONFIG.primaryTag];
+          if (gateVersion) {
+            gateVersion.textContent = tag + (hasLinux ? " · Win64 & Linux" : " · Win64");
+          }
+          if (pkgWinLine && meta) {
+            pkgWinLine.innerHTML = "<strong>Windows:</strong> <code>" + meta.winName + "</code> · " + meta.winSize;
+          }
+          if (shaWinEl && meta) {
+            shaWinEl.textContent = meta.winSha;
+          }
+          if (pkgLinuxWrap) {
+            pkgLinuxWrap.style.display = hasLinux && meta && meta.linuxSha ? "block" : "none";
+          }
+          if (shaLinuxEl && meta && meta.linuxSha) {
+            shaLinuxEl.textContent = meta.linuxSha;
+          }
         }
 
         function setCounterNumbers(made, isClosed) {
@@ -745,48 +835,69 @@
           return { safeCount, left, pct };
         }
 
-        function renderOpen(count, downloadUrl) {
+        function renderOpen(tag, count, winUrl, linuxUrl) {
+          updateMetadataBox(tag, Boolean(linuxUrl));
           const { safeCount } = setCounterNumbers(count, false);
 
           gateCard.classList.remove("closed");
           gateBadge.className = "gate-status-badge open";
-          gateBadgeText.textContent = "Wave 1 Beta Open";
+          gateBadgeText.textContent = tag === BETA_CONFIG.primaryTag ? "Beta 2 Open · Win & Linux" : "Wave 1 Beta Open";
           quotaNote.innerHTML =
-            "Live counter — Wave 1 automatically locks at <strong>" +
+            "Live counter — automatically locks at <strong>" +
             BETA_CONFIG.maxDownloads +
-            " downloads</strong> so we can collect real maker feedback before opening Wave 2.";
+            " combined downloads</strong> so we can collect real maker feedback before the next wave.";
 
           actionArea.innerHTML = "";
-          const btn = document.createElement("a");
-          btn.className = "btn btn-primary dl-btn-full";
-          btn.href = downloadUrl;
-          btn.rel = "noopener";
-          btn.textContent = "Download Windows Beta (.exe — 87.1 MB)";
-          btn.addEventListener("click", function () {
+          const stack = document.createElement("div");
+          stack.className = "dl-btn-stack";
+
+          const onDownloadClick = function () {
             try {
               sessionStorage.removeItem(CACHE_KEY);
             } catch (_) {}
             const bumped = Math.min(BETA_CONFIG.maxDownloads, safeCount + 1);
-            setLocalFloor(bumped);
+            setLocalFloor(tag, bumped);
             postDlBanner.style.display = "block";
             setCounterNumbers(bumped, bumped >= BETA_CONFIG.maxDownloads);
-          });
-          actionArea.appendChild(btn);
+          };
+
+          const meta = BETA_CONFIG.checksums[tag] || BETA_CONFIG.checksums[BETA_CONFIG.primaryTag];
+          if (winUrl) {
+            const winBtn = document.createElement("a");
+            winBtn.className = "btn btn-primary dl-btn-full";
+            winBtn.href = winUrl;
+            winBtn.rel = "noopener";
+            winBtn.textContent = "Download for Windows (x64 .exe — " + (meta ? meta.winSize : "88.7 MB") + ")";
+            winBtn.addEventListener("click", onDownloadClick);
+            stack.appendChild(winBtn);
+          }
+
+          if (linuxUrl) {
+            const lnxBtn = document.createElement("a");
+            lnxBtn.className = "dl-btn-linux";
+            lnxBtn.href = linuxUrl;
+            lnxBtn.rel = "noopener";
+            lnxBtn.textContent = "Download for Linux (x64 .tar.gz — " + (meta && meta.linuxSize ? meta.linuxSize : "110.3 MB") + ")";
+            lnxBtn.addEventListener("click", onDownloadClick);
+            stack.appendChild(lnxBtn);
+          }
+
+          actionArea.appendChild(stack);
         }
 
         function renderClosed(count, reason) {
           const displayCount = typeof count === "number" ? Math.min(count, BETA_CONFIG.maxDownloads) : BETA_CONFIG.maxDownloads;
           gateCard.classList.add("closed");
           gateBadge.className = "gate-status-badge closed";
-          gateBadgeText.textContent = "Wave 1 Closed · Collecting Feedback";
+          gateBadgeText.textContent = "Beta Closed · Collecting Feedback";
           setCounterNumbers(displayCount, true);
           quotaNote.innerHTML =
             reason ||
-            "All <strong>50 Wave 1 beta downloads</strong> have been claimed! Downloads are paused while we review tester feedback and prepare Wave 2.";
+            "All <strong>50 beta downloads</strong> have been claimed! Downloads are paused while we review tester feedback and prepare the next wave.";
 
           actionArea.innerHTML =
             '<button class="dl-btn-disabled" type="button" disabled>' +
-            "Wave 1 Full (50 / 50 Claimed) — Paused for Feedback" +
+            "Beta Full (50 / 50 Claimed) — Paused for Feedback" +
             "</button>";
         }
 
@@ -797,24 +908,23 @@
           if (counterMade) counterMade.textContent = "—";
           if (counterLeft) counterLeft.textContent = "50 max";
           if (heroLiveCounter) heroLiveCounter.textContent = "50 Max Spots";
-          quotaCountLabel.innerHTML = "<span>50</span> max Wave 1 spots";
+          quotaCountLabel.innerHTML = "<span>50</span> max beta spots";
           quotaLeftLabel.textContent = "Check GitHub";
           quotaBar.style.width = "100%";
           quotaNote.innerHTML =
-            "GitHub's public API rate limit was temporarily reached from your network. Check the live Wave 1 status directly on GitHub Releases (automatically closes at 50 downloads).";
+            "GitHub's public API rate limit was temporarily reached from your network. Check the live release directly on GitHub Releases (automatically closes at 50 downloads).";
 
           actionArea.innerHTML =
             '<a class="btn btn-primary dl-btn-full" href="' +
             BETA_CONFIG.releasesUrl +
-            '" target="_blank" rel="noopener">Check Wave 1 Release on GitHub ↗</a>';
+            '" target="_blank" rel="noopener">Check Live Release on GitHub ↗</a>';
         }
 
         async function initBetaGate() {
-          // Optional local/author preview overrides: ?preview=open or ?preview=closed
           const params = new URLSearchParams(window.location.search);
           const preview = params.get("preview");
           if (preview === "open") {
-            renderOpen(14, "#preview-download");
+            renderOpen(BETA_CONFIG.primaryTag, 14, "#preview-win", "#preview-linux");
             return;
           }
           if (preview === "closed") {
@@ -825,12 +935,11 @@
           if (BETA_CONFIG.manuallyPaused) {
             renderClosed(
               50,
-              "Wave 1 downloads are currently paused while we review tester feedback and prepare the next ChronoDock build."
+              "Beta downloads are currently paused while we review tester feedback and prepare the next ChronoDock build."
             );
             return;
           }
 
-          // Check short session cache
           try {
             const cachedRaw = sessionStorage.getItem(CACHE_KEY);
             if (cachedRaw) {
@@ -839,37 +948,25 @@
                 if (cached.closed) {
                   renderClosed(cached.count, cached.reason);
                 } else {
-                  renderOpen(cached.count, cached.downloadUrl);
+                  renderOpen(cached.tag, cached.count, cached.winUrl, cached.linuxUrl);
                 }
                 return;
               }
             }
           } catch (_) {}
 
-          const apiUrl =
+          const listUrl =
             "https://api.github.com/repos/" +
             BETA_CONFIG.repoOwner +
             "/" +
             BETA_CONFIG.repoName +
-            "/releases/tags/" +
-            encodeURIComponent(BETA_CONFIG.releaseTag);
+            "/releases?per_page=10";
 
           try {
-            const resp = await fetch(apiUrl, {
+            const resp = await fetch(listUrl, {
               cache: "no-store",
               headers: { Accept: "application/vnd.github+json" },
             });
-
-            if (resp.status === 404) {
-              // Fail-closed: release is unpublished/draft (either pre-launch or auto-capped at 50 downloads!)
-              const reason =
-                "Wave 1 downloads are currently closed (either capped at 50 downloads or paused between beta waves while we review tester feedback).";
-              try {
-                sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), closed: true, count: 50, reason }));
-              } catch (_) {}
-              renderClosed(50, reason);
-              return;
-            }
 
             if (resp.status === 403 || resp.status === 429) {
               renderRateLimited();
@@ -879,27 +976,45 @@
             if (!resp.ok) {
               renderClosed(
                 50,
-                "Unable to verify Wave 1 slot availability right now. Downloads are paused safely until live count is confirmed."
+                "Unable to verify live beta slot availability right now. Downloads are paused safely until live count is confirmed."
               );
               return;
             }
 
-            const release = await resp.json();
-            const assets = Array.isArray(release.assets) ? release.assets : [];
-            const asset =
-              assets.find((a) => a.name === BETA_CONFIG.assetName) ||
-              assets.find((a) => /\.exe$/i.test(a.name || ""));
+            const releases = await resp.json();
+            const list = Array.isArray(releases) ? releases.filter((r) => !r.draft) : [];
+            const chosen =
+              list.find((r) => r.tag_name === BETA_CONFIG.primaryTag) ||
+              list.find((r) => r.tag_name === BETA_CONFIG.fallbackTag);
 
-            if (!asset || !asset.browser_download_url) {
+            if (!chosen) {
+              const reason =
+                "Beta downloads are currently closed (either capped at 50 downloads or paused between waves while we review tester feedback).";
+              try {
+                sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), closed: true, count: 50, reason }));
+              } catch (_) {}
+              renderClosed(50, reason);
+              return;
+            }
+
+            const assets = Array.isArray(chosen.assets) ? chosen.assets : [];
+            const winAsset = assets.find((a) => /\.exe$/i.test(a.name || ""));
+            const linuxAsset = assets.find((a) => /\.(tar\.gz|AppImage|deb)$/i.test(a.name || ""));
+
+            if (!winAsset && !linuxAsset) {
               renderClosed(
                 50,
-                "The Wave 1 Windows installer has been temporarily removed while we collect tester feedback."
+                "The beta installers are currently being uploaded or paused while we collect tester feedback."
               );
               return;
             }
 
-            const apiCount = Number(asset.download_count || 0);
-            const count = Math.max(apiCount, getLocalFloor());
+            const tag = chosen.tag_name;
+            const apiCount = assets
+              .filter((a) => /\.(exe|tar\.gz|AppImage|deb)$/i.test(a.name || ""))
+              .reduce((sum, a) => sum + Number(a.download_count || 0), 0);
+            const count = Math.max(apiCount, getLocalFloor(tag));
+
             if (apiCount >= BETA_CONFIG.maxDownloads || count >= BETA_CONFIG.maxDownloads) {
               try {
                 sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), closed: true, count }));
@@ -908,20 +1023,27 @@
               return;
             }
 
+            const winUrl = winAsset ? winAsset.browser_download_url : null;
+            const linuxUrl = linuxAsset ? linuxAsset.browser_download_url : null;
+
             try {
               sessionStorage.setItem(
                 CACHE_KEY,
-                JSON.stringify({ ts: Date.now(), closed: false, count, downloadUrl: asset.browser_download_url })
+                JSON.stringify({ ts: Date.now(), closed: false, tag, count, winUrl, linuxUrl })
               );
             } catch (_) {}
-            renderOpen(count, asset.browser_download_url);
+            renderOpen(tag, count, winUrl, linuxUrl);
           } catch (_) {
             renderRateLimited();
           }
         }
 
-        // 2-Slide Gallery Switcher
+        // 3-Slide Gallery Switcher
         const slides = {
+          beta2: {
+            src: "assets/chronodock-beta2-fonts.png",
+            alt: "JSD ChronoDock Beta 2 WatchFace Studio with 20 Custom Fonts, 16 Complication Icons, 13 Sensors, and Topographic Background",
+          },
           studio: {
             src: "assets/chronodock-studio.png",
             alt: "JSD ChronoDock 3-in-1 Visual WatchFace Studio and Multi-Platform Builder Modal",
@@ -943,14 +1065,24 @@
           });
         });
 
-        // Copy SHA-256 button
+        // Copy SHA-256 buttons (Windows + Linux)
         const copyBtn = document.getElementById("copy-sha-btn");
         if (copyBtn) {
           copyBtn.addEventListener("click", async function () {
             try {
-              await navigator.clipboard.writeText(BETA_CONFIG.sha256);
+              await navigator.clipboard.writeText(shaWinEl ? shaWinEl.textContent : "");
               copyBtn.textContent = "Copied!";
               setTimeout(() => (copyBtn.textContent = "Copy"), 1800);
+            } catch (_) {}
+          });
+        }
+        const copyLinuxBtn = document.getElementById("copy-sha-linux-btn");
+        if (copyLinuxBtn) {
+          copyLinuxBtn.addEventListener("click", async function () {
+            try {
+              await navigator.clipboard.writeText(shaLinuxEl ? shaLinuxEl.textContent : "");
+              copyLinuxBtn.textContent = "Copied!";
+              setTimeout(() => (copyLinuxBtn.textContent = "Copy"), 1800);
             } catch (_) {}
           });
         }

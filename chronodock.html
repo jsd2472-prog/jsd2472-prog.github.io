@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSD ChronoDock — 3-in-1 Watch Face Studio &amp; Multi-Watch Deployer (Windows Beta)</title>
+    <meta
+      name="description"
+      content="Design once visually and compile native Wear OS 5/6 WFF v2, Garmin Connect IQ Monkey C, and Amazfit Zepp OS 3–5 watch faces — plus 1-click hardware deploy. Limited 50-download Wave 1 Windows Beta."
+    />
+    <link rel="canonical" href="https://jsdconcepts.com/chronodock.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSD CONCEPTS" />
+    <meta property="og:url" content="https://jsdconcepts.com/chronodock.html" />
+    <meta property="og:title" content="JSD ChronoDock — 3-in-1 Watch Face Studio (Limited 50-Seat Windows Beta)" />
+    <meta
+      property="og:description"
+      content="Design once visually and build native Wear OS, Garmin &amp; Amazfit watch faces + 1-click watch deploy. Wave 1 Windows Beta capped at 50 downloads."
+    />
+    <meta property="og:image" content="https://jsdconcepts.com/assets/chronodock-hero.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JSD ChronoDock — 3-in-1 Watch Face Studio (50-Download Beta)" />
+    <meta
+      name="twitter:description"
+      content="Design once visually -> compile native Wear OS WFF v2, Garmin Monkey C, and Amazfit Zepp OS 3–5 + 1-click deploy to real watches."
+    />
+    <meta name="twitter:image" content="https://jsdconcepts.com/assets/chronodock-hero.png" />
+    <link rel="icon" type="image/jpeg" href="jsd-circular.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .cd-hero {
+        padding: 3.5rem 0 2.5rem;
+      }
+      .cd-hero-grid {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 2.25rem;
+        align-items: start;
+      }
+      @media (max-width: 920px) {
+        .cd-hero-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .cd-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin: 1.2rem 0 1.4rem;
+      }
+      .cd-pill {
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 0.34rem 0.72rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+      }
+      .cd-pill.wear {
+        color: #6ee7b7;
+        border-color: rgba(16, 185, 129, 0.45);
+        background: rgba(16, 185, 129, 0.1);
+      }
+      .cd-pill.garmin {
+        color: #7dd3fc;
+        border-color: rgba(14, 165, 233, 0.45);
+        background: rgba(14, 165, 233, 0.1);
+      }
+      .cd-pill.amazfit {
+        color: #ffb057;
+        border-color: rgba(255, 107, 0, 0.48);
+        background: rgba(255, 107, 0, 0.12);
+      }
+
+      /* Live 50-Download Beta Gate Card */
+      .beta-gate {
+        background: linear-gradient(155deg, #171b26 0%, #10131a 100%);
+        border: 1.5px solid var(--border-accent);
+        border-radius: 20px;
+        padding: 1.65rem;
+        box-shadow:
+          0 24px 64px rgba(0, 0, 0, 0.62),
+          0 0 42px rgba(255, 107, 0, 0.14);
+        position: relative;
+        overflow: hidden;
+      }
+      .beta-gate.closed {
+        border-color: rgba(148, 163, 184, 0.35);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.62);
+      }
+      .gate-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+      }
+      .gate-status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.32rem 0.78rem;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .gate-status-badge.open {
+        background: rgba(16, 185, 129, 0.14);
+        color: #6ee7b7;
+        border: 1px solid rgba(16, 185, 129, 0.45);
+      }
+      .gate-status-badge.closed {
+        background: rgba(244, 63, 94, 0.14);
+        color: #fda4af;
+        border: 1px solid rgba(244, 63, 94, 0.45);
+      }
+      .gate-status-badge.loading {
+        background: rgba(255, 107, 0, 0.14);
+        color: #ffb057;
+        border: 1px solid rgba(255, 107, 0, 0.45);
+      }
+      .gate-status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+        box-shadow: 0 0 10px currentColor;
+      }
+      .gate-version {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+
+      /* Progress Bar & Big Live Counter */
+      .quota-box {
+        background: rgba(8, 10, 14, 0.78);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.05rem 1.15rem;
+        margin-bottom: 1.15rem;
+      }
+      .counter-tiles {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.7rem;
+        margin-bottom: 0.85rem;
+      }
+      .counter-tile {
+        background: rgba(22, 26, 36, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 0.65rem 0.8rem;
+      }
+      .counter-tile.accent {
+        border-color: rgba(255, 107, 0, 0.42);
+        background: rgba(255, 107, 0, 0.08);
+      }
+      .counter-num {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.85rem;
+        font-weight: 700;
+        line-height: 1.05;
+        font-variant-numeric: tabular-nums;
+        color: #fff;
+      }
+      .counter-tile.accent .counter-num {
+        color: var(--orange-bright);
+      }
+      .beta-gate.closed .counter-tile.accent .counter-num {
+        color: #fda4af;
+      }
+      .counter-lbl {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-top: 0.2rem;
+      }
+      .quota-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.45rem;
+      }
+      .quota-big {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #e2e8f0;
+      }
+      .quota-big span {
+        color: var(--orange-bright);
+      }
+      .quota-left {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .refresh-mini {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--orange-bright);
+        border-radius: 6px;
+        padding: 0.14rem 0.45rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .refresh-mini:hover {
+        border-color: var(--border-accent);
+        background: rgba(255, 107, 0, 0.12);
+      }
+      .quota-track {
+        width: 100%;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+      .quota-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #ff6b00, #ffad42);
+        transition: width 0.5s ease;
+        width: 0%;
+      }
+      .beta-gate.closed .quota-fill {
+        background: linear-gradient(90deg, #f43f5e, #fb7185);
+      }
+      .quota-note {
+        margin-top: 0.55rem;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+
+      .dl-btn-full {
+        width: 100%;
+        padding: 0.95rem 1.35rem;
+        font-size: 1rem;
+        border-radius: 14px;
+        font-weight: 700;
+      }
+      .dl-btn-disabled {
+        width: 100%;
+        padding: 0.95rem 1.35rem;
+        font-size: 0.96rem;
+        border-radius: 14px;
+        font-weight: 700;
+        background: rgba(148, 163, 184, 0.12);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        color: #94a3b8;
+        cursor: not-allowed;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+      .gate-sub-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.65rem;
+        margin-top: 0.75rem;
+      }
+      @media (max-width: 520px) {
+        .gate-sub-actions {
+          grid-template-columns: 1fr;
+        }
+      }
+      .gate-meta {
+        margin-top: 1.15rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+      .sha-box {
+        margin-top: 0.55rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(8, 10, 14, 0.8);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.5rem 0.65rem;
+      }
+      .sha-box code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.72rem;
+        color: #cbd5e1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        flex: 1;
+      }
+      .post-dl-banner {
+        display: none;
+        margin-top: 0.85rem;
+        padding: 0.85rem 1rem;
+        border-radius: 12px;
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.42);
+        color: #d1fae5;
+        font-size: 0.85rem;
+      }
+      .post-dl-banner a {
+        color: #ffad42;
+        font-weight: 700;
+        text-decoration: underline;
+      }
+
+      /* Showcase Gallery */
+      .gallery-tabs {
+        display: flex;
+        gap: 0.65rem;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+      }
+      .gallery-tab {
+        padding: 0.52rem 1rem;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        color: var(--text-muted);
+        font-weight: 600;
+        font-size: 0.86rem;
+        cursor: pointer;
+        transition: all 0.16s ease;
+      }
+      .gallery-tab.active {
+        background: rgba(255, 107, 0, 0.16);
+        border-color: var(--border-accent);
+        color: #fff;
+      }
+      .gallery-frame {
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1.5px solid var(--border-accent);
+        background: #08090c;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      }
+      .gallery-frame img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* Spec Grid */
+      .cd-spec-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.15rem;
+      }
+      @media (max-width: 860px) {
+        .cd-spec-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .cd-spec-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.35rem;
+      }
+      .cd-spec-card h3 {
+        margin: 0 0 0.55rem;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.1rem;
+      }
+      .cd-spec-card.wear h3 { color: #6ee7b7; }
+      .cd-spec-card.garmin h3 { color: #7dd3fc; }
+      .cd-spec-card.amazfit h3 { color: #ffb057; }
+      .cd-spec-card ul {
+        margin: 0;
+        padding-left: 1.15rem;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+      .cd-spec-card li {
+        margin-bottom: 0.42rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand" href="index.html">
+          <img src="jsd-circular.jpg" alt="JSD CONCEPTS Logo" />
+          <span>JSD <span class="brand-accent">CONCEPTS</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="apps.html">Apps &amp; APKs</a>
+          <a href="garmin.html">Garmin</a>
+          <a href="chronodock.html" style="color: var(--orange-bright); font-weight: 700">ChronoDock Beta</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="privacy.html">Privacy</a>
+          <a class="nav-cta" href="https://github.com/jsd2472-prog" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="cd-hero">
+        <div class="container cd-hero-grid">
+          <!-- Left Pitch -->
+          <div>
+            <span class="eyebrow"><span class="dot"></span> Limited Wave 1 Windows Beta · 50 Downloads Cap</span>
+            <h1 style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.15rem, 4.4vw, 3.35rem); line-height: 1.08; margin: 1.05rem 0 0.95rem">
+              <span class="gradient-text">JSD ChronoDock</span><br />
+              3-in-1 Watch Face Studio &amp; Deployer
+            </h1>
+            <p class="hero-lead" style="margin-bottom: 1.2rem">
+              Design watch faces once on an interactive desktop canvas, compile
+              <strong>1, 2, or all 3 native watch platforms</strong> (zero runtime wrapper bloat),
+              and push directly to real <strong>Wear OS</strong>, <strong>Garmin</strong>, and
+              <strong>Amazfit</strong> watches from one Windows app.
+            </p>
+
+            <div class="cd-pills">
+              <span class="cd-pill wear">Wear OS 5 &amp; 6 · WFF v2</span>
+              <span class="cd-pill garmin">Garmin Connect IQ · Monkey C</span>
+              <span class="cd-pill amazfit">Amazfit · Zepp OS 3–5</span>
+            </div>
+
+            <div class="hero-stats" style="margin-top: 1.4rem">
+              <div class="stat-item">
+                <strong>100% Native Output</strong>
+                <span>Real .apk/.aab, .prg/.iq &amp; .zab</span>
+              </div>
+              <div class="stat-item">
+                <strong>1-Click Watch Deploy</strong>
+                <span>Wi-Fi ADB · USB MTP · Zeus QR</span>
+              </div>
+              <div class="stat-item">
+                <strong id="hero-live-counter">— / 50 Claimed</strong>
+                <span>Live Wave 1 download counter</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Live 50-Download Beta Gate -->
+          <div class="beta-gate" id="beta-gate-card">
+            <div class="gate-top">
+              <span class="gate-status-badge loading" id="gate-badge">
+                <span class="gate-status-dot"></span>
+                <span id="gate-badge-text">Checking Live Beta Slots…</span>
+              </span>
+              <span class="gate-version" id="gate-version">v1.0.0-beta.1 · Win64</span>
+            </div>
+
+            <div class="quota-box">
+              <div class="counter-tiles" aria-live="polite">
+                <div class="counter-tile accent">
+                  <div class="counter-num" id="counter-made">—</div>
+                  <div class="counter-lbl">Downloads Made</div>
+                </div>
+                <div class="counter-tile">
+                  <div class="counter-num" id="counter-left">—</div>
+                  <div class="counter-lbl">Spots Left (of 50)</div>
+                </div>
+              </div>
+              <div class="quota-row">
+                <div class="quota-big" id="quota-count-label">
+                  <span>—</span> / 50 downloads claimed
+                </div>
+                <div class="quota-left">
+                  <span id="quota-left-label">Syncing live…</span>
+                  <button class="refresh-mini" type="button" id="refresh-counter-btn" title="Refresh live download count">Refresh</button>
+                </div>
+              </div>
+              <div class="quota-track" aria-hidden="true">
+                <div class="quota-fill" id="quota-bar"></div>
+              </div>
+              <div class="quota-note" id="quota-note">
+                Live GitHub Release counter — Wave 1 automatically closes after <strong>50 downloads</strong> so we can collect tester feedback before Wave 2.
+              </div>
+            </div>
+
+            <!-- Dynamic Primary Action -->
+            <div id="gate-action-area">
+              <button class="dl-btn-disabled" type="button" disabled>
+                Checking Wave 1 availability…
+              </button>
+            </div>
+
+            <div class="post-dl-banner" id="post-dl-banner">
+              <strong>Download started!</strong> Thanks for testing Wave 1. Please share bugs, watch models tested, or feature requests on the
+              <a id="post-dl-feedback-link" href="https://github.com/jsd2472-prog/ChronoDock-Beta/issues/new" target="_blank" rel="noopener">Beta Feedback Tracker ↗</a>.
+            </div>
+
+            <div class="gate-sub-actions">
+              <a
+                class="btn btn-secondary"
+                id="btn-feedback"
+                href="https://github.com/jsd2472-prog/ChronoDock-Beta/issues/new"
+                target="_blank"
+                rel="noopener"
+                style="font-size: 0.86rem; padding: 0.68rem 0.9rem"
+              >
+                Submit Beta Feedback ↗
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://www.reddit.com/user/Hefty_Proposal_4341/"
+                target="_blank"
+                rel="noopener"
+                style="font-size: 0.86rem; padding: 0.68rem 0.9rem"
+              >
+                Wave 2 Updates (Reddit) ↗
+              </a>
+            </div>
+
+            <div class="gate-meta">
+              <div><strong>Package:</strong> <code>JSD-ChronoDock-Setup-1.0.0-beta.1-x64.exe</code> · 87.08 MB</div>
+              <div class="sha-box">
+                <span style="font-size: 0.7rem; font-weight: 700; color: var(--orange-bright)">SHA-256</span>
+                <code id="sha256-value">650924DD0D346BD6A51716A0C6F9C46C6F4B066CCCBED0C4A6A9BD66DC106084</code>
+                <button class="copy-btn" type="button" id="copy-sha-btn">Copy</button>
+              </div>
+              <div style="margin-top: 0.6rem; line-height: 1.45">
+                <strong>Windows SmartScreen note:</strong> Because Wave 1 is an early unsigned indie beta, Windows may show <em>"Windows protected your PC"</em> — click <strong>More info → Run anyway</strong> (verify the SHA-256 above anytime).
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2-Slide Visual Showcase -->
+      <section class="section" id="preview">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Inside JSD ChronoDock</h2>
+              <p>Switch between the unified Watch Face Library &amp; Hardware Dock and the 3-in-1 Visual WatchFace Studio.</p>
+            </div>
+          </div>
+
+          <div class="gallery-tabs" role="tablist" aria-label="ChronoDock preview slides">
+            <button class="gallery-tab active" type="button" data-slide="studio">
+              1. 3-in-1 Visual WatchFace Studio &amp; Builder
+            </button>
+            <button class="gallery-tab" type="button" data-slide="hub">
+              2. Watch Face Library &amp; Hardware Deploy Dock
+            </button>
+          </div>
+
+          <div class="gallery-frame">
+            <img
+              id="gallery-img"
+              src="assets/chronodock-studio.png"
+              alt="JSD ChronoDock 3-in-1 Visual WatchFace Studio and Multi-Platform Builder Modal"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Platform Native Output Specs -->
+      <section class="section" id="platforms">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Zero Runtime Wrapper Bloat — Real Native Compilers</h2>
+              <p>Pick your own Watch Face Library folder on launch. ChronoDock auto-detects existing SDKs on your Windows PC and bundles a ready-to-use Gradle wrapper.</p>
+            </div>
+          </div>
+
+          <div class="cd-spec-grid">
+            <div class="cd-spec-card wear">
+              <h3>Wear OS 5 &amp; 6</h3>
+              <ul>
+                <li>Pure declarative <strong>Watch Face Format v2</strong> (<code>hasCode="false"</code>)</li>
+                <li>Compile Debug <code>.apk</code>, Release <code>.apk</code>, or Play Store <code>.aab</code></li>
+                <li>Optional Android Phone Companion module (<code>:mobile</code>)</li>
+                <li>Built-in Wireless ADB pair/connect, 1-click install &amp; live watch screenshots</li>
+              </ul>
+            </div>
+
+            <div class="cd-spec-card garmin">
+              <h3>Garmin Connect IQ</h3>
+              <ul>
+                <li>Strict type-checked <strong>Monkey C</strong> (<code>-l 2</code>) across MIP &amp; AMOLED SKUs</li>
+                <li>Compile device <code>.prg</code> files or Connect IQ Store <code>.iq</code> packages</li>
+                <li>1-click Windows USB MTP sideload directly into <code>GARMIN\Apps\</code></li>
+                <li>Connect IQ Simulator launcher + 1-click Garmin Express unlock</li>
+              </ul>
+            </div>
+
+            <div class="cd-spec-card amazfit">
+              <h3>Amazfit Zepp OS 3–5</h3>
+              <ul>
+                <li>Generates multi-device <strong>Zepp OS 3.5–5.0</strong> projects &amp; universal <code>.zab</code> bundles</li>
+                <li>Covers Balance 3/2/1, T-Rex 3 / Ultra 2, Active 3/2, Cheetah &amp; Bip 6</li>
+                <li>Built-in <strong>Amazfit Porting Studio</strong> to unpack existing Wear OS / Garmin faces</li>
+                <li>In-app scannable QR code deployer via <code>zeus preview</code> + Dev Bridge</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Beta Tester Quick Start -->
+      <section class="section" id="quickstart">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Wave 1 Beta Tester Quick Start</h2>
+              <p>Help us shape ChronoDock before public launch — here is what we'd love feedback on.</p>
+            </div>
+          </div>
+          <div class="guide-grid">
+            <div class="step-card">
+              <span class="step-num">1</span>
+              <h3>Pick Your Watch Face Folder</h3>
+              <p>
+                Install and open ChronoDock, then click the folder chip in the top-right to point at your existing
+                <code>.apk</code>, <code>.prg</code>, <code>.iq</code>, or <code>.zab</code> builds (or start fresh in
+                <code>Documents\ChronoDock WatchFaces</code>).
+              </p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">2</span>
+              <h3>Test Studio &amp; Real Watches</h3>
+              <p>
+                Try designing or tweaking a watch face in <strong>WatchFace Studio</strong>, build for 1, 2, or all 3
+                platforms, and check the <strong>SDKs &amp; Store</strong> tab to verify toolchain detection on your PC.
+              </p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">3</span>
+              <h3>Report What Broke or What You Want</h3>
+              <p>
+                Let us know your Windows version, watch models tested, and the top feature you want next (e.g., WFS import,
+                custom fonts, macOS build) via
+                <a href="https://github.com/jsd2472-prog/ChronoDock-Beta/issues/new" target="_blank" rel="noopener" style="color: var(--orange-bright); font-weight: 600">GitHub Issues ↗</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>&copy; 2026 <strong>JSD CONCEPTS</strong> · jsdconcepts.com</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="apps.html">Apps &amp; APKs</a>
+          <a href="garmin.html">Garmin</a>
+          <a href="chronodock.html">ChronoDock Beta</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // ============================================================
+        // CHRONODOCK WAVE 1 BETA CONFIGURATION (50-DOWNLOAD AUTO-CAP)
+        // ============================================================
+        const BETA_CONFIG = {
+          repoOwner: "jsd2472-prog",
+          repoName: "ChronoDock-Beta",
+          releaseTag: "v1.0.0-beta.1",
+          assetName: "JSD-ChronoDock-Setup-1.0.0-beta.1-x64.exe",
+          maxDownloads: 50,
+          manuallyPaused: false, // Flip to true anytime to immediately pause beta downloads
+          sha256: "650924DD0D346BD6A51716A0C6F9C46C6F4B066CCCBED0C4A6A9BD66DC106084",
+          feedbackUrl: "https://github.com/jsd2472-prog/ChronoDock-Beta/issues/new",
+          releasesUrl: "https://github.com/jsd2472-prog/ChronoDock-Beta/releases",
+        };
+
+        const gateCard = document.getElementById("beta-gate-card");
+        const gateBadge = document.getElementById("gate-badge");
+        const gateBadgeText = document.getElementById("gate-badge-text");
+        const counterMade = document.getElementById("counter-made");
+        const counterLeft = document.getElementById("counter-left");
+        const heroLiveCounter = document.getElementById("hero-live-counter");
+        const quotaCountLabel = document.getElementById("quota-count-label");
+        const quotaLeftLabel = document.getElementById("quota-left-label");
+        const quotaBar = document.getElementById("quota-bar");
+        const quotaNote = document.getElementById("quota-note");
+        const actionArea = document.getElementById("gate-action-area");
+        const postDlBanner = document.getElementById("post-dl-banner");
+        const refreshCounterBtn = document.getElementById("refresh-counter-btn");
+
+        const CACHE_KEY = "chronodock_beta_gate_v1";
+        const CACHE_TTL_MS = 30 * 1000;
+
+        function setCounterNumbers(made, isClosed) {
+          const safeCount = Math.min(Math.max(0, made), BETA_CONFIG.maxDownloads);
+          const left = isClosed ? 0 : Math.max(0, BETA_CONFIG.maxDownloads - safeCount);
+          const pct = isClosed ? 100 : Math.min(100, Math.round((safeCount / BETA_CONFIG.maxDownloads) * 100));
+
+          if (counterMade) counterMade.textContent = String(safeCount);
+          if (counterLeft) counterLeft.textContent = String(left);
+          if (heroLiveCounter) {
+            heroLiveCounter.textContent = safeCount + " / " + BETA_CONFIG.maxDownloads + (isClosed ? " Full" : " Claimed");
+          }
+          quotaCountLabel.innerHTML =
+            "<span>" + safeCount + "</span> of " + BETA_CONFIG.maxDownloads + " downloads made (" + pct + "%)";
+          quotaLeftLabel.textContent = isClosed ? "Cap reached" : left + (left === 1 ? " spot left" : " spots left");
+          quotaBar.style.width = pct + "%";
+          return { safeCount, left, pct };
+        }
+
+        function renderOpen(count, downloadUrl) {
+          const { safeCount } = setCounterNumbers(count, false);
+
+          gateCard.classList.remove("closed");
+          gateBadge.className = "gate-status-badge open";
+          gateBadgeText.textContent = "Wave 1 Beta Open";
+          quotaNote.innerHTML =
+            "Live counter — Wave 1 automatically locks at <strong>" +
+            BETA_CONFIG.maxDownloads +
+            " downloads</strong> so we can collect real maker feedback before opening Wave 2.";
+
+          actionArea.innerHTML = "";
+          const btn = document.createElement("a");
+          btn.className = "btn btn-primary dl-btn-full";
+          btn.href = downloadUrl;
+          btn.rel = "noopener";
+          btn.textContent = "Download Windows Beta (.exe — 87.1 MB)";
+          btn.addEventListener("click", function () {
+            try {
+              sessionStorage.removeItem(CACHE_KEY);
+            } catch (_) {}
+            postDlBanner.style.display = "block";
+            setCounterNumbers(safeCount + 1, safeCount + 1 >= BETA_CONFIG.maxDownloads);
+          });
+          actionArea.appendChild(btn);
+        }
+
+        function renderClosed(count, reason) {
+          const displayCount = typeof count === "number" ? Math.min(count, BETA_CONFIG.maxDownloads) : BETA_CONFIG.maxDownloads;
+          gateCard.classList.add("closed");
+          gateBadge.className = "gate-status-badge closed";
+          gateBadgeText.textContent = "Wave 1 Closed · Collecting Feedback";
+          setCounterNumbers(displayCount, true);
+          quotaNote.innerHTML =
+            reason ||
+            "All <strong>50 Wave 1 beta downloads</strong> have been claimed! Downloads are paused while we review tester feedback and prepare Wave 2.";
+
+          actionArea.innerHTML =
+            '<button class="dl-btn-disabled" type="button" disabled>' +
+            "Wave 1 Full (50 / 50 Claimed) — Paused for Feedback" +
+            "</button>";
+        }
+
+        function renderRateLimited() {
+          gateCard.classList.add("closed");
+          gateBadge.className = "gate-status-badge loading";
+          gateBadgeText.textContent = "Live Counter Busy";
+          if (counterMade) counterMade.textContent = "—";
+          if (counterLeft) counterLeft.textContent = "50 max";
+          if (heroLiveCounter) heroLiveCounter.textContent = "50 Max Spots";
+          quotaCountLabel.innerHTML = "<span>50</span> max Wave 1 spots";
+          quotaLeftLabel.textContent = "Check GitHub";
+          quotaBar.style.width = "100%";
+          quotaNote.innerHTML =
+            "GitHub's public API rate limit was temporarily reached from your network. Check the live Wave 1 status directly on GitHub Releases (automatically closes at 50 downloads).";
+
+          actionArea.innerHTML =
+            '<a class="btn btn-primary dl-btn-full" href="' +
+            BETA_CONFIG.releasesUrl +
+            '" target="_blank" rel="noopener">Check Wave 1 Release on GitHub ↗</a>';
+        }
+
+        async function initBetaGate() {
+          // Optional local/author preview overrides: ?preview=open or ?preview=closed
+          const params = new URLSearchParams(window.location.search);
+          const preview = params.get("preview");
+          if (preview === "open") {
+            renderOpen(14, "#preview-download");
+            return;
+          }
+          if (preview === "closed") {
+            renderClosed(50);
+            return;
+          }
+
+          if (BETA_CONFIG.manuallyPaused) {
+            renderClosed(
+              50,
+              "Wave 1 downloads are currently paused while we review tester feedback and prepare the next ChronoDock build."
+            );
+            return;
+          }
+
+          // Check short session cache
+          try {
+            const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+            if (cachedRaw) {
+              const cached = JSON.parse(cachedRaw);
+              if (cached && Date.now() - cached.ts < CACHE_TTL_MS) {
+                if (cached.closed) {
+                  renderClosed(cached.count, cached.reason);
+                } else {
+                  renderOpen(cached.count, cached.downloadUrl);
+                }
+                return;
+              }
+            }
+          } catch (_) {}
+
+          const apiUrl =
+            "https://api.github.com/repos/" +
+            BETA_CONFIG.repoOwner +
+            "/" +
+            BETA_CONFIG.repoName +
+            "/releases/tags/" +
+            encodeURIComponent(BETA_CONFIG.releaseTag);
+
+          try {
+            const resp = await fetch(apiUrl, {
+              headers: { Accept: "application/vnd.github+json" },
+            });
+
+            if (resp.status === 404) {
+              // Fail-closed: release is unpublished/draft (either pre-launch or auto-capped at 50 downloads!)
+              const reason =
+                "Wave 1 downloads are currently closed (either capped at 50 downloads or paused between beta waves while we review tester feedback).";
+              try {
+                sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), closed: true, count: 50, reason }));
+              } catch (_) {}
+              renderClosed(50, reason);
+              return;
+            }
+
+            if (resp.status === 403 || resp.status === 429) {
+              renderRateLimited();
+              return;
+            }
+
+            if (!resp.ok) {
+              renderClosed(
+                50,
+                "Unable to verify Wave 1 slot availability right now. Downloads are paused safely until live count is confirmed."
+              );
+              return;
+            }
+
+            const release = await resp.json();
+            const assets = Array.isArray(release.assets) ? release.assets : [];
+            const asset =
+              assets.find((a) => a.name === BETA_CONFIG.assetName) ||
+              assets.find((a) => /\.exe$/i.test(a.name || ""));
+
+            if (!asset || !asset.browser_download_url) {
+              renderClosed(
+                50,
+                "The Wave 1 Windows installer has been temporarily removed while we collect tester feedback."
+              );
+              return;
+            }
+
+            const count = Number(asset.download_count || 0);
+            if (count >= BETA_CONFIG.maxDownloads) {
+              try {
+                sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), closed: true, count }));
+              } catch (_) {}
+              renderClosed(count);
+              return;
+            }
+
+            try {
+              sessionStorage.setItem(
+                CACHE_KEY,
+                JSON.stringify({ ts: Date.now(), closed: false, count, downloadUrl: asset.browser_download_url })
+              );
+            } catch (_) {}
+            renderOpen(count, asset.browser_download_url);
+          } catch (_) {
+            renderRateLimited();
+          }
+        }
+
+        // 2-Slide Gallery Switcher
+        const slides = {
+          studio: {
+            src: "assets/chronodock-studio.png",
+            alt: "JSD ChronoDock 3-in-1 Visual WatchFace Studio and Multi-Platform Builder Modal",
+          },
+          hub: {
+            src: "assets/chronodock-hero.png",
+            alt: "JSD ChronoDock Watch Face Library and Multi-Watch Hardware Deploy Dock",
+          },
+        };
+        document.querySelectorAll(".gallery-tab").forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            const key = tab.getAttribute("data-slide");
+            if (!slides[key]) return;
+            document.querySelectorAll(".gallery-tab").forEach((t) => t.classList.remove("active"));
+            tab.classList.add("active");
+            const img = document.getElementById("gallery-img");
+            img.src = slides[key].src;
+            img.alt = slides[key].alt;
+          });
+        });
+
+        // Copy SHA-256 button
+        const copyBtn = document.getElementById("copy-sha-btn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", async function () {
+            try {
+              await navigator.clipboard.writeText(BETA_CONFIG.sha256);
+              copyBtn.textContent = "Copied!";
+              setTimeout(() => (copyBtn.textContent = "Copy"), 1800);
+            } catch (_) {}
+          });
+        }
+
+        if (refreshCounterBtn) {
+          refreshCounterBtn.addEventListener("click", function () {
+            try {
+              sessionStorage.removeItem(CACHE_KEY);
+            } catch (_) {}
+            quotaLeftLabel.textContent = "Refreshing…";
+            initBetaGate();
+          });
+        }
+
+        initBetaGate();
+      })();
+    </script>
+  </body>
+</html>

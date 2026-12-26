@@ -1,8 +1,8 @@
 window.JSD_SNAPSHOT = {
-  "generatedAt": "2026-12-25T13:13:00-06:00",
-  "grandTotalInstalls": 252,
+  "generatedAt": "2026-12-25T20:05:00-06:00",
+  "grandTotalInstalls": 274,
   "totalDownloads": 83,
-  "totalFacerSyncs": 128,
+  "totalFacerSyncs": 150,
   "totalGarminDownloads": 41,
   "totalStars": 0,
   "products": [
@@ -352,14 +352,14 @@ window.JSD_SNAPSHOT = {
     "collectionUrl": "https://beta.facer.io/collection/jsd-apex-orange-series-1b13b1ace5",
     "followers": 16,
     "following": 10,
-    "snapshotUpdatedAt": "2026-12-25T09:29:00-06:00",
-    "totalSyncs": 128,
+    "snapshotUpdatedAt": "2026-12-25T20:05:00-06:00",
+    "totalSyncs": 150,
     "totalFaces": 9,
     "faces": [
       {
         "id": "HHSjwXweU4",
         "name": "JSD CyberPod - Motorsport",
-        "syncs": 20,
+        "syncs": 21,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -431,15 +431,15 @@ window.JSD_SNAPSHOT = {
       {
         "id": "ArEAxJhpaN",
         "name": "JSD Apex Carbon - 3K Weave",
-        "syncs": 10,
+        "syncs": 31,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
         "url": "https://www.facer.io/watchface/ArEAxJhpaN"
       }
     ],
-    "snapshotNote": "Facer exact Dec 25, 2026 1:13 PM CST dashboard screenshot: 128 total syncs across 9 live faces (Chrono Pulse 47, CyberPod 20, Apex Compass 12, StormCast 12, Tactical HUD 11, Apex Carbon 10, Apex Orange 7, Monarch Apex 5, Sovereign Amber 4; Lakeside Weather draft 0 excluded). Followers 16. Apex Carbon exact Facer link: https://www.facer.io/watchface/ArEAxJhpaN.",
-    "note": "Exact per-face syncs from Jason's Dec 25 1:13 PM CST Facer dashboard screenshot; sum 128."
+    "snapshotNote": "Facer exact Dec 25, 2026 8:05 PM CST dashboard screenshot: 150 total syncs across 9 live faces (Chrono Pulse 47, Apex Carbon 31, CyberPod 21, Apex Compass 12, StormCast 12, Tactical HUD 11, Apex Orange 7, Monarch Apex 5, Sovereign Amber 4; Lakeside Weather draft 0 excluded). Followers 16 at last check.",
+    "note": "Exact per-face syncs from Jason's Dec 25 8:05 PM CST Facer dashboard screenshot; sum 150."
   },
   "garmin": {
     "developerId": "0508ce1f-7d4d-4207-9553-fd43ee63f742",
@@ -523,7 +523,7 @@ window.JSD_SNAPSHOT = {
         "storeUrl": "https://apps.garmin.com/apps/081f5b30-3687-457d-aac2-592353e08fe8"
       }
     ],
-    "snapshotNote": "Garmin counts verified live Dec 25, 2026 ~4:51 AM CST check (41 total, 0 reviews, 6 live apps): CyberPod 10, Chrono Pulse 10 (was 1), Apex Compass 10 (was 1), Tactical HUD 10, Apex Orange 1, StormCast 0; no Apex Carbon Garmin listing yet."
+    "snapshotNote": "Garmin counts verified live Dec 25, 2026 ~8:00 PM CST check (41 total, 0 reviews, 6 live apps): CyberPod 10, Chrono Pulse 10, Apex Compass 10, Tactical HUD 10, Apex Orange 1, StormCast 0; no Apex Carbon Garmin listing yet."
   },
   "issues": [],
   "redditPosts": [
@@ -570,5 +570,6 @@ window.JSD_SNAPSHOT = {
       "products": "JSD CyberPod, JSD Tactical HUD, JSD Apex"
     }
   ],
-  "pendingFaces": []
+  "pendingFaces": [],
+  "snapshotNote": "Grand total 274 at Dec 25 8:05 PM CST: Facer 150 (8:05 PM exact screenshot), Garmin 41 (verified live 8:00 PM), GitHub 83 (10 repos; Apex Carbon repo re-pulled via API 8:05 PM, 3 downloads confirmed)."
 };

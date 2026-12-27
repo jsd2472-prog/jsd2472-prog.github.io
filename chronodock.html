@@ -452,7 +452,7 @@
         <div class="container cd-hero-grid">
           <!-- Left Pitch -->
           <div>
-            <span class="eyebrow"><span class="dot"></span> Beta 4 Live · White-Label + 8 Languages · Windows &amp; Linux x64 · 50 Downloads Cap</span>
+            <span class="eyebrow"><span class="dot"></span> Beta 5 Live · Phone Sync + White-Label + 8 Languages · Win &amp; Linux · 50 Cap</span>
             <h1 style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.15rem, 4.4vw, 3.35rem); line-height: 1.08; margin: 1.05rem 0 0.95rem">
               <span class="gradient-text">JSD ChronoDock</span><br />
               3-in-1 Watch Face Studio &amp; Deployer
@@ -498,7 +498,7 @@
                 <span class="gate-status-dot"></span>
                 <span id="gate-badge-text">Checking Live Beta Slots…</span>
               </span>
-              <span class="gate-version" id="gate-version">v1.0.0-beta.4 · Win64 &amp; Linux</span>
+              <span class="gate-version" id="gate-version">v1.0.0-beta.5 · Win64 &amp; Linux</span>
             </div>
 
             <div class="quota-box">
@@ -564,17 +564,17 @@
             </div>
 
             <div class="gate-meta" id="gate-meta-box">
-              <div id="pkg-win-line"><strong>Windows:</strong> <code>JSD-ChronoDock-Setup-1.0.0-beta.4-x64.exe</code> · 88.67 MB</div>
+              <div id="pkg-win-line"><strong>Windows:</strong> <code>JSD-ChronoDock-Setup-1.0.0-beta.5-x64.exe</code> · 88.71 MB</div>
               <div class="sha-box">
                 <span style="font-size: 0.7rem; font-weight: 700; color: var(--orange-bright)">WIN SHA-256</span>
-                <code id="sha256-value">10946CCD2FF4E1CA941B4B89743EEB3D2B37F7017277A24CF7713965083ADFF0</code>
+                <code id="sha256-value">DA1147456ACA5D5AA5BCC47D732D9C5F6F23A46B2A59E632A93174E23D468D08</code>
                 <button class="copy-btn" type="button" id="copy-sha-btn">Copy</button>
               </div>
               <div id="pkg-linux-wrap" style="margin-top: 0.65rem">
-                <div id="pkg-linux-line"><strong>Linux x64:</strong> <code>JSD-ChronoDock-1.0.0-beta.4-linux-x64.tar.gz</code> · 110.36 MB</div>
+                <div id="pkg-linux-line"><strong>Linux x64:</strong> <code>JSD-ChronoDock-1.0.0-beta.5-linux-x64.tar.gz</code> · 110.43 MB</div>
                 <div class="sha-box">
                   <span style="font-size: 0.7rem; font-weight: 700; color: #7dd3fc">LNX SHA-256</span>
-                  <code id="sha256-linux-value">E37A44CD06659CD444A6F4193574544A69BDACE76D55E4F1A9ADD8F84256A275</code>
+                  <code id="sha256-linux-value">83689135AEC84766EB04F79CE5AEE532EA90D23A40E53573D2CC6682B59BB6AB</code>
                   <button class="copy-btn" type="button" id="copy-sha-linux-btn">Copy</button>
                 </div>
               </div>
@@ -826,14 +826,22 @@
         const BETA_CONFIG = {
           repoOwner: "jsd2472-prog",
           repoName: "ChronoDock-Beta",
-          primaryTag: "v1.0.0-beta.4",
-          fallbackTag: "v1.0.0-beta.3",
+          primaryTag: "v1.0.0-beta.5",
+          fallbackTag: "v1.0.0-beta.4",
           mobileTag: "mobile-v1.0.0-beta.1",
           maxDownloads: 50,
           mobileMaxDownloads: 50,
           manuallyPaused: false, // Flip to true anytime to immediately pause beta downloads
           mobileManuallyPaused: false,
           checksums: {
+            "v1.0.0-beta.5": {
+              winName: "JSD-ChronoDock-Setup-1.0.0-beta.5-x64.exe",
+              winSize: "88.71 MB",
+              winSha: "DA1147456ACA5D5AA5BCC47D732D9C5F6F23A46B2A59E632A93174E23D468D08",
+              linuxName: "JSD-ChronoDock-1.0.0-beta.5-linux-x64.tar.gz",
+              linuxSize: "110.43 MB",
+              linuxSha: "83689135AEC84766EB04F79CE5AEE532EA90D23A40E53573D2CC6682B59BB6AB",
+            },
             "v1.0.0-beta.4": {
               winName: "JSD-ChronoDock-Setup-1.0.0-beta.4-x64.exe",
               winSize: "88.67 MB",
@@ -903,7 +911,7 @@
         const mobRefreshBtn = document.getElementById("mob-refresh-btn");
         const shaMobileEl = document.getElementById("sha256-mobile-value");
 
-        const CACHE_KEY = "chronodock_beta_gate_v5";
+        const CACHE_KEY = "chronodock_beta_gate_v6";
         const CACHE_TTL_MS = 20 * 1000;
         const FLOOR_TTL_MS = 3 * 60 * 1000;
         let activeTag = BETA_CONFIG.primaryTag;
@@ -977,7 +985,7 @@
           gateCard.classList.remove("closed");
           gateBadge.className = "gate-status-badge open";
           gateBadgeText.textContent =
-            tag === BETA_CONFIG.primaryTag ? "Beta 4 Open · Win & Linux" : "Beta 3 Open · Win & Linux";
+            tag === BETA_CONFIG.primaryTag ? "Beta 5 Open · Win & Linux" : "Beta 4 Open · Win & Linux";
           quotaNote.innerHTML =
             "Live counter — automatically locks at <strong>" +
             BETA_CONFIG.maxDownloads +

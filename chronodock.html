@@ -452,13 +452,14 @@
         <div class="container cd-hero-grid">
           <!-- Left Pitch -->
           <div>
-            <span class="eyebrow"><span class="dot"></span> Beta 3 Live · Windows &amp; Linux x64 · 50 Downloads Cap</span>
+            <span class="eyebrow"><span class="dot"></span> Beta 4 Live · White-Label + 8 Languages · Windows &amp; Linux x64 · 50 Downloads Cap</span>
             <h1 style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.15rem, 4.4vw, 3.35rem); line-height: 1.08; margin: 1.05rem 0 0.95rem">
               <span class="gradient-text">JSD ChronoDock</span><br />
               3-in-1 Watch Face Studio &amp; Deployer
             </h1>
             <p class="hero-lead" style="margin-bottom: 1.2rem">
               Design watch faces once on an interactive desktop canvas — with
+              <strong>100% white-label creator output</strong>, <strong>8 built-in languages (EN, FR, ES, DE, IT, PT, NL, PL)</strong>,
               <strong>20 custom watch fonts</strong>, <strong>16 complication icons</strong>,
               <strong>13 live sensors</strong>, and <strong>12 dial backgrounds</strong> — compile
               <strong>1, 2, or all 3 native watch platforms</strong>, and push directly to real
@@ -475,8 +476,8 @@
 
             <div class="hero-stats" style="margin-top: 1.4rem">
               <div class="stat-item">
-                <strong>20 Fonts · 16 Icons</strong>
-                <span>13 live sensors &amp; 12 dial styles</span>
+                <strong>White-Label · 8 Langs</strong>
+                <span>20 fonts · 16 icons · 13 sensors</span>
               </div>
               <div class="stat-item">
                 <strong>1-Click Watch Deploy</strong>
@@ -496,7 +497,7 @@
                 <span class="gate-status-dot"></span>
                 <span id="gate-badge-text">Checking Live Beta Slots…</span>
               </span>
-              <span class="gate-version" id="gate-version">v1.0.0-beta.3 · Win64 &amp; Linux</span>
+              <span class="gate-version" id="gate-version">v1.0.0-beta.4 · Win64 &amp; Linux</span>
             </div>
 
             <div class="quota-box">
@@ -562,17 +563,17 @@
             </div>
 
             <div class="gate-meta" id="gate-meta-box">
-              <div id="pkg-win-line"><strong>Windows:</strong> <code>JSD-ChronoDock-Setup-1.0.0-beta.3-x64.exe</code> · 88.66 MB</div>
+              <div id="pkg-win-line"><strong>Windows:</strong> <code>JSD-ChronoDock-Setup-1.0.0-beta.4-x64.exe</code> · 88.67 MB</div>
               <div class="sha-box">
                 <span style="font-size: 0.7rem; font-weight: 700; color: var(--orange-bright)">WIN SHA-256</span>
-                <code id="sha256-value">CA61420649B55F22847E7D33EA619FCB94ACE455ABF5EB2FDFF3A211D3D59561</code>
+                <code id="sha256-value">10946CCD2FF4E1CA941B4B89743EEB3D2B37F7017277A24CF7713965083ADFF0</code>
                 <button class="copy-btn" type="button" id="copy-sha-btn">Copy</button>
               </div>
               <div id="pkg-linux-wrap" style="margin-top: 0.65rem">
-                <div><strong>Linux x64:</strong> <code>JSD-ChronoDock-1.0.0-beta.3-linux-x64.tar.gz</code> · 110.35 MB</div>
+                <div id="pkg-linux-line"><strong>Linux x64:</strong> <code>JSD-ChronoDock-1.0.0-beta.4-linux-x64.tar.gz</code> · 110.36 MB</div>
                 <div class="sha-box">
                   <span style="font-size: 0.7rem; font-weight: 700; color: #7dd3fc">LNX SHA-256</span>
-                  <code id="sha256-linux-value">4E421AFA4FA542109C36017CEED3598D45489259AF032B34ADC1DD86D856A936</code>
+                  <code id="sha256-linux-value">E37A44CD06659CD444A6F4193574544A69BDACE76D55E4F1A9ADD8F84256A275</code>
                   <button class="copy-btn" type="button" id="copy-sha-linux-btn">Copy</button>
                 </div>
               </div>
@@ -722,18 +723,26 @@
 
         // ============================================================
         // CHRONODOCK BETA CONFIGURATION (50-DOWNLOAD AUTO-CAP)
-        // Automatically serves v1.0.0-beta.3 (Windows + Linux) as soon
-        // as published on GitHub, and seamlessly falls back to beta.2
-        // while beta.3 is being drafted/uploaded.
+        // Automatically serves v1.0.0-beta.4 (Windows + Linux) as soon
+        // as published on GitHub, and seamlessly falls back to beta.3
+        // while beta.4 is being drafted/uploaded.
         // ============================================================
         const BETA_CONFIG = {
           repoOwner: "jsd2472-prog",
           repoName: "ChronoDock-Beta",
-          primaryTag: "v1.0.0-beta.3",
-          fallbackTag: "v1.0.0-beta.2",
+          primaryTag: "v1.0.0-beta.4",
+          fallbackTag: "v1.0.0-beta.3",
           maxDownloads: 50,
           manuallyPaused: false, // Flip to true anytime to immediately pause beta downloads
           checksums: {
+            "v1.0.0-beta.4": {
+              winName: "JSD-ChronoDock-Setup-1.0.0-beta.4-x64.exe",
+              winSize: "88.67 MB",
+              winSha: "10946CCD2FF4E1CA941B4B89743EEB3D2B37F7017277A24CF7713965083ADFF0",
+              linuxName: "JSD-ChronoDock-1.0.0-beta.4-linux-x64.tar.gz",
+              linuxSize: "110.36 MB",
+              linuxSha: "E37A44CD06659CD444A6F4193574544A69BDACE76D55E4F1A9ADD8F84256A275",
+            },
             "v1.0.0-beta.3": {
               winName: "JSD-ChronoDock-Setup-1.0.0-beta.3-x64.exe",
               winSize: "88.66 MB",
@@ -777,9 +786,10 @@
         const pkgWinLine = document.getElementById("pkg-win-line");
         const shaWinEl = document.getElementById("sha256-value");
         const pkgLinuxWrap = document.getElementById("pkg-linux-wrap");
+        const pkgLinuxLine = document.getElementById("pkg-linux-line");
         const shaLinuxEl = document.getElementById("sha256-linux-value");
 
-        const CACHE_KEY = "chronodock_beta_gate_v3";
+        const CACHE_KEY = "chronodock_beta_gate_v4";
         const CACHE_TTL_MS = 20 * 1000;
         const FLOOR_TTL_MS = 3 * 60 * 1000;
         let activeTag = BETA_CONFIG.primaryTag;
@@ -821,6 +831,9 @@
           if (pkgLinuxWrap) {
             pkgLinuxWrap.style.display = hasLinux && meta && meta.linuxSha ? "block" : "none";
           }
+          if (pkgLinuxLine && meta && meta.linuxName) {
+            pkgLinuxLine.innerHTML = "<strong>Linux x64:</strong> <code>" + meta.linuxName + "</code> · " + meta.linuxSize;
+          }
           if (shaLinuxEl && meta && meta.linuxSha) {
             shaLinuxEl.textContent = meta.linuxSha;
           }
@@ -850,7 +863,7 @@
           gateCard.classList.remove("closed");
           gateBadge.className = "gate-status-badge open";
           gateBadgeText.textContent =
-            tag === BETA_CONFIG.primaryTag ? "Beta 3 Open · Win & Linux" : "Beta 2 Open · Win & Linux";
+            tag === BETA_CONFIG.primaryTag ? "Beta 4 Open · Win & Linux" : "Beta 3 Open · Win & Linux";
           quotaNote.innerHTML =
             "Live counter — automatically locks at <strong>" +
             BETA_CONFIG.maxDownloads +

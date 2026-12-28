@@ -1,0 +1,19 @@
+{
+  "name": "ChronoDock Studio Mobile",
+  "short_name": "ChronoDock",
+  "description": "Offline Watch Face Studio for Wear OS, Garmin, and Amazfit by JSD CONCEPTS",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0E14",
+  "theme_color": "#FF6B00",
+  "icons": [
+    {
+      "src": "./jsd-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

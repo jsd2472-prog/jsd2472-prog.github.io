@@ -452,7 +452,7 @@
         <div class="container cd-hero-grid">
           <!-- Left Pitch -->
           <div>
-            <span class="eyebrow"><span class="dot"></span> Beta 5 Live · Phone Sync + White-Label + 8 Languages · Win &amp; Linux · 50 Cap</span>
+            <span class="eyebrow"><span class="dot"></span> Beta 6 Live · On-Watch Complications &amp; Customizer + Phone Sync · Win &amp; Linux · 50 Cap</span>
             <h1 style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.15rem, 4.4vw, 3.35rem); line-height: 1.08; margin: 1.05rem 0 0.95rem">
               <span class="gradient-text">JSD ChronoDock</span><br />
               3-in-1 Watch Face Studio &amp; Deployer
@@ -498,7 +498,7 @@
                 <span class="gate-status-dot"></span>
                 <span id="gate-badge-text">Checking Live Beta Slots…</span>
               </span>
-              <span class="gate-version" id="gate-version">v1.0.0-beta.5 · Win64 &amp; Linux</span>
+              <span class="gate-version" id="gate-version">v1.0.0-beta.6 · Win64 &amp; Linux</span>
             </div>
 
             <div class="quota-box">
@@ -564,17 +564,17 @@
             </div>
 
             <div class="gate-meta" id="gate-meta-box">
-              <div id="pkg-win-line"><strong>Windows:</strong> <code>JSD-ChronoDock-Setup-1.0.0-beta.5-x64.exe</code> · 88.71 MB</div>
+              <div id="pkg-win-line"><strong>Windows:</strong> <code>JSD-ChronoDock-Setup-1.0.0-beta.6-x64.exe</code> · 88.72 MB</div>
               <div class="sha-box">
                 <span style="font-size: 0.7rem; font-weight: 700; color: var(--orange-bright)">WIN SHA-256</span>
-                <code id="sha256-value">DA1147456ACA5D5AA5BCC47D732D9C5F6F23A46B2A59E632A93174E23D468D08</code>
+                <code id="sha256-value">C4B04AE66B0916BCBFD3252AB1C46BFB852FC9E9B78CB1D4A01F3376FE64F9B1</code>
                 <button class="copy-btn" type="button" id="copy-sha-btn">Copy</button>
               </div>
               <div id="pkg-linux-wrap" style="margin-top: 0.65rem">
-                <div id="pkg-linux-line"><strong>Linux x64:</strong> <code>JSD-ChronoDock-1.0.0-beta.5-linux-x64.tar.gz</code> · 110.43 MB</div>
+                <div id="pkg-linux-line"><strong>Linux x64:</strong> <code>JSD-ChronoDock-1.0.0-beta.6-linux-x64.tar.gz</code> · 110.44 MB</div>
                 <div class="sha-box">
                   <span style="font-size: 0.7rem; font-weight: 700; color: #7dd3fc">LNX SHA-256</span>
-                  <code id="sha256-linux-value">83689135AEC84766EB04F79CE5AEE532EA90D23A40E53573D2CC6682B59BB6AB</code>
+                  <code id="sha256-linux-value">02BEE755B6D76CCCCF3B41676D88F4F005B2032E7F16F365803433780B165F05</code>
                   <button class="copy-btn" type="button" id="copy-sha-linux-btn">Copy</button>
                 </div>
               </div>
@@ -728,10 +728,10 @@
             <div class="cd-spec-card wear">
               <h3>Wear OS 5 &amp; 6</h3>
               <ul>
-                <li>Pure zero-DEX <strong>Watch Face Format v2</strong> (<code>hasCode="false"</code>, <code>0 classes.dex</code>, zipaligned + v3 signed for Galaxy Watch 7/8)</li>
-                <li>Auto-bundles any of the <strong>20 custom TTF fonts</strong> into <code>res/font/</code> + baked PNG complication icons</li>
-                <li>Compile Debug <code>.apk</code>, Release <code>.apk</code>, Play Store <code>.aab</code> &amp; optional <code>:mobile</code> companion</li>
-                <li>Built-in Wireless ADB pair/connect, 1-click install, Studio Undo/Redo &amp; live watch screenshots (Windows &amp; Linux)</li>
+                <li>Pure zero-DEX <strong>Watch Face Format v2</strong> (<code>hasCode="false"</code>, <code>0 classes.dex</code>, zipaligned + v3 signed for Galaxy Watch 5–8 &amp; Pixel Watch)</li>
+                <li><strong>Full On-Watch Customization:</strong> up to 8 tappable <strong>Complication Slots</strong>, Theme Color (with live icon tinting), Dial Background, Bezel Ring, Time Font, Hands &amp; Seconds toggle</li>
+                <li>Auto-bundles any of the <strong>20 custom TTF fonts</strong> into <code>res/font/</code> + 8-language localized resources</li>
+                <li>Compile Debug/Release <code>.apk</code>, Play Store <code>.aab</code> &amp; optional <code>:mobile</code> companion + built-in Wireless ADB deployer</li>
               </ul>
             </div>
 
@@ -819,21 +819,29 @@
 
         // ============================================================
         // CHRONODOCK BETA CONFIGURATION (50-DOWNLOAD AUTO-CAP)
-        // Automatically serves v1.0.0-beta.4 (Windows + Linux) as soon
-        // as published on GitHub, and seamlessly falls back to beta.3
-        // while beta.4 is being drafted/uploaded.
+        // Automatically serves v1.0.0-beta.6 (Windows + Linux) as soon
+        // as published on GitHub, and seamlessly falls back to beta.5
+        // while beta.6 is being drafted/uploaded.
         // ============================================================
         const BETA_CONFIG = {
           repoOwner: "jsd2472-prog",
           repoName: "ChronoDock-Beta",
-          primaryTag: "v1.0.0-beta.5",
-          fallbackTag: "v1.0.0-beta.4",
+          primaryTag: "v1.0.0-beta.6",
+          fallbackTag: "v1.0.0-beta.5",
           mobileTag: "mobile-v1.0.0-beta.1",
           maxDownloads: 50,
           mobileMaxDownloads: 50,
           manuallyPaused: false, // Flip to true anytime to immediately pause beta downloads
           mobileManuallyPaused: false,
           checksums: {
+            "v1.0.0-beta.6": {
+              winName: "JSD-ChronoDock-Setup-1.0.0-beta.6-x64.exe",
+              winSize: "88.72 MB",
+              winSha: "C4B04AE66B0916BCBFD3252AB1C46BFB852FC9E9B78CB1D4A01F3376FE64F9B1",
+              linuxName: "JSD-ChronoDock-1.0.0-beta.6-linux-x64.tar.gz",
+              linuxSize: "110.44 MB",
+              linuxSha: "02BEE755B6D76CCCCF3B41676D88F4F005B2032E7F16F365803433780B165F05",
+            },
             "v1.0.0-beta.5": {
               winName: "JSD-ChronoDock-Setup-1.0.0-beta.5-x64.exe",
               winSize: "88.71 MB",
@@ -911,7 +919,7 @@
         const mobRefreshBtn = document.getElementById("mob-refresh-btn");
         const shaMobileEl = document.getElementById("sha256-mobile-value");
 
-        const CACHE_KEY = "chronodock_beta_gate_v6";
+        const CACHE_KEY = "chronodock_beta_gate_v7";
         const CACHE_TTL_MS = 20 * 1000;
         const FLOOR_TTL_MS = 3 * 60 * 1000;
         let activeTag = BETA_CONFIG.primaryTag;
@@ -985,7 +993,7 @@
           gateCard.classList.remove("closed");
           gateBadge.className = "gate-status-badge open";
           gateBadgeText.textContent =
-            tag === BETA_CONFIG.primaryTag ? "Beta 5 Open · Win & Linux" : "Beta 4 Open · Win & Linux";
+            tag === BETA_CONFIG.primaryTag ? "Beta 6 Open · Win & Linux" : "Beta 5 Open · Win & Linux";
           quotaNote.innerHTML =
             "Live counter — automatically locks at <strong>" +
             BETA_CONFIG.maxDownloads +

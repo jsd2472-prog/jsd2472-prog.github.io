@@ -592,9 +592,13 @@
         <div class="container">
           <div class="section-header" style="margin-bottom: 1.4rem">
             <div>
-              <span class="eyebrow"><span class="dot"></span> New · Standalone Offline Android APK · 50 Free Beta Downloads</span>
-              <h2 style="margin-top: 0.7rem">ChronoDock Studio Mobile (Android)</h2>
-              <p>Design watch faces anywhere on your phone — even in airplane mode with zero Wi-Fi or cell service — then sync directly to Desktop ChronoDock to compile native Wear OS, Garmin, and Amazfit builds.</p>
+              <span class="eyebrow"><span class="dot"></span> Mobile Studio · Zero-Install Offline Web App + Hardened Android APK</span>
+              <h2 style="margin-top: 0.7rem">ChronoDock Studio Mobile (Web PWA &amp; Android)</h2>
+              <p>Design watch faces anywhere on your phone — right in your browser with zero install at <a href="studio/" style="color: var(--orange-bright); font-weight: 700; text-decoration: underline">jsdconcepts.com/studio/</a> (works offline as an Add-to-Home-Screen PWA), or grab the hardened offline Android APK below — then sync directly to Desktop ChronoDock to compile native Wear OS, Garmin, and Amazfit builds.</p>
+              <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.65rem">
+                <a class="btn btn-primary" href="studio/" style="padding: 0.72rem 1.25rem; font-size: 0.92rem">Launch Web Studio Now (Zero Install · Offline PWA) →</a>
+                <a class="btn btn-secondary" href="https://github.com/jsd2472-prog/ChronoDock-Beta/tree/main/mobile-android-source" target="_blank" rel="noopener" style="padding: 0.72rem 1.05rem; font-size: 0.88rem">Inspect Open-Source Android Wrapper ↗</a>
+              </div>
             </div>
           </div>
 
@@ -624,7 +628,7 @@
                   <span class="gate-status-dot"></span>
                   <span id="mob-gate-badge-text">Checking Mobile Beta Slots…</span>
                 </span>
-                <span class="gate-version" id="mob-gate-version">mobile-v1.0.0-beta.1 · Android 8+</span>
+                <span class="gate-version" id="mob-gate-version">mobile-v1.0.0-beta.2 · Android 8+</span>
               </div>
 
               <div class="quota-box">
@@ -667,14 +671,14 @@
               </div>
 
               <div class="gate-meta" style="margin-top: 1rem">
-                <div><strong>Android APK:</strong> <code>ChronoDock-Studio-Mobile-1.0.0-beta.1.apk</code> · 6.28 MB</div>
+                <div id="mob-pkg-line"><strong>Android APK:</strong> <code>ChronoDock-Studio-Mobile-1.0.0-beta.2.apk</code> · 6.28 MB</div>
                 <div class="sha-box">
                   <span style="font-size: 0.7rem; font-weight: 700; color: #6ee7b7">APK SHA-256</span>
-                  <code id="sha256-mobile-value">D02F1A465602FCA4D4C50D1FA3A5900D69FE425316037AF2F19D39FEA82B12CB</code>
+                  <code id="sha256-mobile-value">6501FE176104B1C9AA049641150A13BF10228A99CDA4CCCC030B14935211FAFB</code>
                   <button class="copy-btn" type="button" id="copy-sha-mobile-btn">Copy</button>
                 </div>
                 <div style="margin-top: 0.65rem; line-height: 1.45">
-                  <strong>Android Install:</strong> Release-signed by <strong>JSD CONCEPTS</strong> (Android 8.0+ / API 26+). Tap the downloaded <code>.apk</code> and allow installing from your browser or file manager. Works 100% offline with zero account sign-in.
+                  <strong>Security Hardened (Beta 2):</strong> Global cleartext disabled (<code>usesCleartextTraffic="false"</code>), WebView locked strictly to bundled local assets, LAN sync restricted to private home Wi-Fi IPs only, and full wrapper source published at <a href="https://github.com/jsd2472-prog/ChronoDock-Beta/tree/main/mobile-android-source" target="_blank" rel="noopener" style="color: #6ee7b7; text-decoration: underline">GitHub ↗</a>. Prefer zero sideloading? Use <a href="studio/" style="color: var(--orange-bright); text-decoration: underline">jsdconcepts.com/studio/</a> in any mobile browser!
                 </div>
               </div>
             </div>
@@ -828,7 +832,22 @@
           repoName: "ChronoDock-Beta",
           primaryTag: "v1.0.0-beta.6",
           fallbackTag: "v1.0.0-beta.5",
-          mobileTag: "mobile-v1.0.0-beta.1",
+          mobileTag: "mobile-v1.0.0-beta.2",
+          mobileFallbackTag: "mobile-v1.0.0-beta.1",
+          mobileChecksums: {
+            "mobile-v1.0.0-beta.2": {
+              name: "ChronoDock-Studio-Mobile-1.0.0-beta.2.apk",
+              size: "6.28 MB",
+              sha: "6501FE176104B1C9AA049641150A13BF10228A99CDA4CCCC030B14935211FAFB",
+              ver: "v1.0.0-beta.2",
+            },
+            "mobile-v1.0.0-beta.1": {
+              name: "ChronoDock-Studio-Mobile-1.0.0-beta.1.apk",
+              size: "6.28 MB",
+              sha: "D02F1A465602FCA4D4C50D1FA3A5900D69FE425316037AF2F19D39FEA82B12CB",
+              ver: "v1.0.0-beta.1",
+            },
+          },
           maxDownloads: 50,
           mobileMaxDownloads: 50,
           manuallyPaused: false, // Flip to true anytime to immediately pause beta downloads
@@ -917,9 +936,11 @@
         const mobActionArea = document.getElementById("mob-gate-action-area");
         const mobPostDlBanner = document.getElementById("mob-post-dl-banner");
         const mobRefreshBtn = document.getElementById("mob-refresh-btn");
+        const mobGateVersion = document.getElementById("mob-gate-version");
+        const mobPkgLine = document.getElementById("mob-pkg-line");
         const shaMobileEl = document.getElementById("sha256-mobile-value");
 
-        const CACHE_KEY = "chronodock_beta_gate_v7";
+        const CACHE_KEY = "chronodock_beta_gate_v8";
         const CACHE_TTL_MS = 20 * 1000;
         const FLOOR_TTL_MS = 3 * 60 * 1000;
         let activeTag = BETA_CONFIG.primaryTag;
@@ -1090,12 +1111,19 @@
           return { safeCount, left, pct };
         }
 
-        function renderMobileOpen(count, apkUrl, apkSizeLabel) {
+        function renderMobileOpen(count, apkUrl, apkSizeLabel, activeMobTag) {
           if (!mobGateCard) return;
+          const mTag = activeMobTag || BETA_CONFIG.mobileTag;
+          const mMeta = BETA_CONFIG.mobileChecksums[mTag] || BETA_CONFIG.mobileChecksums[BETA_CONFIG.mobileTag];
+          if (mobGateVersion) mobGateVersion.textContent = mTag + " · Android 8+";
+          if (mobPkgLine && mMeta) {
+            mobPkgLine.innerHTML = "<strong>Android APK:</strong> <code>" + mMeta.name + "</code> · " + (apkSizeLabel || mMeta.size);
+          }
+          if (shaMobileEl && mMeta) shaMobileEl.textContent = mMeta.sha;
           const { safeCount } = setMobileCounterNumbers(count, false);
           mobGateCard.classList.remove("closed");
           mobGateBadge.className = "gate-status-badge open";
-          mobGateBadgeText.textContent = "Android Beta Open · 100% Offline";
+          mobGateBadgeText.textContent = "Android Beta Open · Hardened & Offline";
           mobQuotaNote.innerHTML =
             "Live counter — automatically locks at <strong>" +
             BETA_CONFIG.mobileMaxDownloads +
@@ -1105,11 +1133,11 @@
           btn.className = "btn btn-primary dl-btn-full";
           btn.href = apkUrl;
           btn.rel = "noopener";
-          btn.textContent = "Download Android APK (v1.0.0-beta.1 — " + (apkSizeLabel || "6.28 MB") + ")";
+          btn.textContent = "Download Android APK (" + (mMeta ? mMeta.ver : "v1.0.0-beta.2") + " — " + (apkSizeLabel || "6.28 MB") + ")";
           btn.addEventListener("click", function () {
             try { sessionStorage.removeItem(CACHE_KEY); } catch (_) {}
             const bumped = Math.min(BETA_CONFIG.mobileMaxDownloads, safeCount + 1);
-            setLocalFloor(BETA_CONFIG.mobileTag, bumped);
+            setLocalFloor(mTag, bumped);
             if (mobPostDlBanner) mobPostDlBanner.style.display = "block";
             setMobileCounterNumbers(bumped, bumped >= BETA_CONFIG.mobileMaxDownloads);
           });
@@ -1150,12 +1178,15 @@
             renderMobileClosed(50, "Android Mobile Beta is currently paused while we review tester feedback.");
             return { closed: true, count: 50 };
           }
-          const mobRel = list.find((r) => r.tag_name === BETA_CONFIG.mobileTag);
+          const mobRel =
+            list.find((r) => r.tag_name === BETA_CONFIG.mobileTag) ||
+            list.find((r) => r.tag_name === BETA_CONFIG.mobileFallbackTag);
           if (!mobRel) {
             const reason = "ChronoDock Studio Mobile APK is being prepared for launch — check back in a moment!";
             renderMobileClosed(0, reason);
             return { closed: true, count: 0, reason };
           }
+          const mTag = mobRel.tag_name;
           const mAssets = Array.isArray(mobRel.assets) ? mobRel.assets : [];
           const apkAsset = mAssets.find((a) => /\.apk$/i.test(a.name || ""));
           if (!apkAsset) {
@@ -1165,14 +1196,14 @@
           const apiCount = mAssets
             .filter((a) => /\.apk$/i.test(a.name || ""))
             .reduce((sum, a) => sum + Number(a.download_count || 0), 0);
-          const count = Math.max(apiCount, getLocalFloor(BETA_CONFIG.mobileTag));
+          const count = Math.max(apiCount, getLocalFloor(mTag));
           if (apiCount >= BETA_CONFIG.mobileMaxDownloads || count >= BETA_CONFIG.mobileMaxDownloads) {
             renderMobileClosed(count);
             return { closed: true, count };
           }
           const sizeLabel = apkAsset.size ? (apkAsset.size / (1024 * 1024)).toFixed(2) + " MB" : "6.28 MB";
-          renderMobileOpen(count, apkAsset.browser_download_url, sizeLabel);
-          return { closed: false, count, apkUrl: apkAsset.browser_download_url, sizeLabel };
+          renderMobileOpen(count, apkAsset.browser_download_url, sizeLabel, mTag);
+          return { closed: false, count, apkUrl: apkAsset.browser_download_url, sizeLabel, mTag };
         }
 
         async function initBetaGate() {
@@ -1210,7 +1241,7 @@
                 }
                 if (cached.mobile) {
                   if (cached.mobile.closed) renderMobileClosed(cached.mobile.count, cached.mobile.reason);
-                  else renderMobileOpen(cached.mobile.count, cached.mobile.apkUrl, cached.mobile.sizeLabel);
+                  else renderMobileOpen(cached.mobile.count, cached.mobile.apkUrl, cached.mobile.sizeLabel, cached.mobile.mTag);
                 }
                 return;
               }

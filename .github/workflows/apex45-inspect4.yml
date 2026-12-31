@@ -1,0 +1,27 @@
+name: apex45-inspect4
+on: workflow_dispatch
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import re
+          def clean(s): return re.sub(r'[A-Za-z0-9+/=]{80,}','<L>',s)
+          h=open('index.html').read()
+          for t in ['DESIGNS','data-design','dataset.design','watch-slot','wearing','apex45-screenshot']:
+              print('##',t,h.count(t))
+              for m in list(re.finditer(re.escape(t),h))[:5]:
+                  print('```'); print(clean(h[max(0,m.start()-250):m.start()+900])); print('```')
+          for t in ['seven','Seven','7 FACES','7 faces','Nine','nine']:
+              print('##',t,h.count(t))
+              for m in list(re.finditer(re.escape(t),h))[:8]:
+                  print(clean(h[max(0,m.start()-130):m.start()+170]).replace(chr(10),' '))
+          c=open('chronodock.html').read()
+          for t in ['custom fonts','WFS import','.wfs','.aab','Beta 10']:
+              print('## chrono',t,c.lower().count(t.lower()))
+              for m in list(re.finditer(re.escape(t),c,re.I))[:4]:
+                  print(clean(c[max(0,m.start()-200):m.start()+260]).replace(chr(10),' '))
+          PY

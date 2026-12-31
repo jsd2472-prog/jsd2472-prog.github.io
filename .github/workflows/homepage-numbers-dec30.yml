@@ -23,8 +23,10 @@ jobs:
           s, n = re.subn(r'(class="w-name"[^>]*>\s*)JSD Chrono Pulse', r'\g<1>JSD Apex Carbon', s)
           print(n, 'wearing')
           assert n == 1
-          sub(r'alt="JSD Chrono Pulse cream-and-black yin-yang dial"', 'alt="JSD Chrono Pulse ivory and obsidian dial flowing into each other"')
-          sub(r'A cream-and-black yin-yang dial with Roman numerals,', 'An ivory and obsidian dial, the two tones flowing into each other (not split down the middle), with Roman numerals,')
+          s, n = re.subn(r'cream-and-black yin-yang dial', 'ivory and obsidian flowing into each other dial', s)
+          print(n, 'cream phrase')
+          assert n == 2
+          sub(r'A ivory and obsidian flowing into each other dial with Roman numerals,', 'An ivory and obsidian dial, the two tones flowing into each other (not split down the middle), with Roman numerals,')
           sub(r'46\s+syncs as of Dec 24, 2026', '52 syncs as of Dec 30, 2026')
           cards = [('JSD Apex Carbon','61','0','4'),('JSD Chrono Pulse — Yin Yang','52','10+','3'),('JSD CyberPod','22','10+','17'),('JSD Apex Compass','17','10+','3'),('JSD StormCast','13','1+','13'),('JSD Tactical HUD','14','10+','11'),('JSD Apex Orange Hybrid','11','10+','20'),('JSD Monarch Apex','6','1+','3'),('JSD Sovereign Amber','4','1+','4')]
           for name, f, g, h in cards:

@@ -74,6 +74,7 @@ jobs:
             });
 
             initBetaGate();
+          })();
           </script>
           </body>
           </html>

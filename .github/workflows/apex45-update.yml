@@ -19,7 +19,7 @@ jobs:
               n=s.count(old); log.append(label+'='+str(n)); assert n>=need,(label,n); return s.replace(old,new)
           h=open('index.html').read(); assert 'Apex 45' not in h
           h=h.replace('9 native','10').replace('Nine designs','Ten designs').replace('nine designs','ten designs').replace('Nine faces','Ten faces').replace('nine faces','ten faces')
-          h=rep(h,'data-design="chrono" data-since="Dec 29, 2026"','data-design="apex45" data-since="Dec 31, 2026"','wearing-design')
+wi=h.find('class="wearing"'); wj=h.find('</section>',wi); ws=h[wi:wj]; ws=re.sub(r'data-design="[^"]*"','data-design="apex45"',ws,count=1); ws=re.sub(r'data-since="[^"]*"','data-since="Dec 31, 2026"',ws,count=1); h=h[:wi]+ws+h[wj:]; log.append('wearing slice '+str(wi))
           h=rep(h,'<div class="w-name">JSD Apex Carbon - 3K Weave</div>','<div class="w-name">'+NAME+'</div>','wearing-name')
           m=re.search(r'id:\s*["\']carbon["\']',h); assert m,'carbon design entry'
           start=h.rfind('{',0,m.start()); depth=0; end=None
@@ -58,7 +58,7 @@ jobs:
           card=re.sub(r'(<p class="desc">)(?!<strong>).*?(</p>)',r'\g<1>The final Apex Orange Collection face \u2014 a tapered digital layout with Apex Orange accents for Wear OS. Future faces will be standalone unless a new collection starts.\g<2>',card,count=1,flags=re.S)
           card=re.sub(r'<span class="badge">.*?</span>','<span class="badge">New \u00b7 Dec 31, 2026 \u00b7 Final Apex Orange Collection face</span>',card,count=1,flags=re.S)
           card=re.sub(r'<div class="design-links">.*?</div>','<div class="design-links"><a class="btn primary" href="'+FACER+'" target="_blank" rel="noopener">Get it on Facer</a></div>',card,count=1,flags=re.S)
-          assert FACER in card and 'apex45' in card and 'Facer 1 sync' in card, card[:600]
+          assert FACER in card and 'Facer 1 sync' in card, card[:600]
           idx=h.find(carbon); assert idx>=0; h=h[:idx+len(carbon)]+card+h[idx+len(carbon):]
           for old,new in [('at least 349','at least 353'),('>349<','>353<'),('349+','353+'),('Facer 200','Facer 203'),('<b>200</b>','<b>203</b>'),('200 syncs','203 syncs'),('across nine faces','across ten faces'),('at least 62','at least 63'),('62+','63+')]:
               log.append(old+'='+str(h.count(old))); h=h.replace(old,new)

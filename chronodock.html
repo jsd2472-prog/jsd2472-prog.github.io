@@ -1324,6 +1324,57 @@
             }
 
             const releases = await resp.json();
-            const list = Array.isArray(releases) ? releases.filter((r) =>Try a feature and report what broke — Beta 10 already includes WFS import and custom fonts, so tell us what needs fixing next.</script>
-  </body>
+            const list = Array.isArray(releases) ? releases.filter((r) => r && !r.draft) : [];
+      const mobile = applyMobileReleaseData(list);
+      const release =
+        list.find((r) => r.tag_name === BETA_CONFIG.primaryTag) ||
+        list.find((r) => r.tag_name === BETA_CONFIG.fallbackTag);
+      if (!release) {
+        renderClosed(BETA_CONFIG.maxDownloads, "Unable to verify live beta slots right now. Please try again shortly.");
+        return;
+      }
+      const tag = release.tag_name;
+      const assets = Array.isArray(release.assets) ? release.assets : [];
+      const isDesktopAsset = (a) =>
+        a && typeof a.name === "string" &&
+        (a.name.toLowerCase().endsWith(".exe") || a.name.toLowerCase().endsWith(".tar.gz"));
+      const winAsset = assets.find((a) => a && typeof a.name === "string" && a.name.toLowerCase().endsWith(".exe"));
+      const linuxAsset = assets.find((a) => a && typeof a.name === "string" && a.name.toLowerCase().endsWith(".tar.gz"));
+      const apiCount = assets.filter(isDesktopAsset).reduce((sum, a) => sum + (Number(a.download_count) || 0), 0);
+      const count = Math.max(apiCount, getLocalFloor(tag));
+      const winUrl = winAsset ? winAsset.browser_download_url : "";
+      const linuxUrl = linuxAsset ? linuxAsset.browser_download_url : "";
+      const closed = count >= BETA_CONFIG.maxDownloads;
+      try {
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({
+          ts: Date.now(), closed, count, reason: "", tag, winUrl, linuxUrl, mobile,
+        }));
+      } catch (_) {}
+      if (closed) {
+        renderClosed(count);
+      } else {
+        renderOpen(tag, count, winUrl, linuxUrl);
+      }
+    } catch (err) {
+      if (err && (err.status === 403 || err.status === 429)) {
+        renderRateLimited();
+        renderMobileRateLimited();
+      } else {
+        renderClosed(BETA_CONFIG.maxDownloads, "Unable to verify live beta slots right now. Please try again shortly.");
+        renderMobileClosed(BETA_CONFIG.mobileMaxDownloads, "Unable to verify mobile beta slots right now. Please try again shortly.");
+      }
+    }
+  }
+
+  [refreshCounterBtn, mobRefreshBtn].filter(Boolean).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      try { sessionStorage.removeItem(CACHE_KEY); } catch (_) {}
+      initBetaGate();
+    });
+  });
+
+  initBetaGate();
+})();
+</script>
+</body>
 </html>

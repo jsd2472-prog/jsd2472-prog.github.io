@@ -1,0 +1,157 @@
+name: apex45-update
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply Apex 45 update
+        run: |
+          python3 - <<'PY'
+          import re,json,sys
+          ART='assets/apex45-screenshot-crop-dec31-720.jpg'
+          FACER='https://www.facer.io/watchface/KoesuADyhP'
+          NAME='JSD Apex 45 - Tapered Digital'
+          log=[]
+          def rep(s,old,new,label,need=1):
+              n=s.count(old); log.append(label+' count='+str(n))
+              assert n>=need,(label,n)
+              return s.replace(old,new)
+          def rx(s,pat,new,label,need=1):
+              s,n=re.subn(pat,new,s,flags=re.S); log.append(label+' count='+str(n))
+              assert n>=need,(label,n)
+              return s
+          h=open('index.html').read()
+          assert 'Apex 45' not in h
+          # meta counts (preserve OG/Twitter tags, update number only)
+          h=rep(h,'9 native Wear OS watch face designs','10 watch face designs','meta9',1)
+          # lede
+          h=rx(h,r'Nine watch face designs.*?native Wear OS apps \+ ChronoDock\.', 'Ten watch face designs \u2014 eight of them the complete 8-face Apex Orange Collection, with '+NAME+' as the final Apex Orange Collection face. Future faces will be standalone unless a new collection starts. Plus Wristwatch TV, native Wear OS apps + ChronoDock.','lede')
+          # wearing slot
+          h=rep(h,'data-design="chrono" data-since="Dec 29, 2026"','data-design="apex45" data-since="Dec 31, 2026"','wearing-design')
+          h=rep(h,'<div class="w-name">JSD Apex Carbon - 3K Weave</div>','<div class="w-name">'+NAME+'</div>','wearing-name')
+          # DESIGNS entry clone from chrono if parseable
+          m=re.search(r'id:\s*["\']chrono["\']',h)
+          if m:
+              start=h.rfind('{',0,m.start()); depth=0; end=None
+              for i in range(start,len(h)):
+                  if h[i]=='{': depth+=1
+                  elif h[i]=='}':
+                      depth-=1
+                      if depth==0: end=i+1; break
+              entry=h[start:end]
+              e2=re.sub(r'id:\s*["\']chrono["\']','id: "apex45"',entry)
+              e2=re.sub(r'(name:\s*["\'])[^"\']*(["\'])',r'\g<1>'+NAME+r'\g<2>',e2,count=1)
+              e2=re.sub(r'((?:img|src|image|art):\s*["\'])[^"\']*(["\'])',r'\g<1>'+ART+r'\g<2>',e2,count=1)
+              e2=re.sub(r'((?:where|platform|store):\s*["\'])[^"\']*(["\'])',r'\g<1>Facer \u00b7 Apex Orange Collection\g<2>',e2,count=1)
+              assert 'apex45' in e2 and ART in e2, e2[:500]
+              h=h[:end]+','+e2+h[end:]; log.append('designs-entry cloned')
+          else:
+              log.append('designs-entry NOT found')
+          # collection copy
+          h=rep(h,'Seven faces share','Eight faces share','collection-seven')
+          h=rx(h,r'(Eight faces share[^<]*?one signature\.)',r'\1 Now the complete 8-face Apex Orange Collection, finished by Apex 45 \u2014 the final Apex Orange Collection face. Future faces will be standalone unless a new collection starts.','collection-complete')
+          # collection chip clone (within collection section)
+          ci=h.find('The Apex Orange Collection'); cj=h.find('</section>',ci)
+          sec=h[ci:cj]
+          cm=re.search(r'<(span|li|a)([^>]*)>([^<]*Apex Carbon[^<]*)</\1>',sec)
+          if cm:
+              chip=cm.group(0).replace(cm.group(3),'JSD Apex 45')
+              sec=sec[:cm.end()]+chip+sec[cm.end():]; h=h[:ci]+sec+h[cj:]; log.append('chip cloned '+chip)
+          else: log.append('chip NOT found')
+          # cards: update Carbon + Compass stats inside their articles
+          arts=list(re.finditer(r'<article class="design">.*?</article>',h,re.S))
+          assert len(arts)==9,len(arts)
+          carbon=None
+          for a in reversed(arts):
+              blk=a.group(0); orig=blk
+              if 'JSD Apex Carbon' in blk:
+                  blk=blk.replace('Facer 61 / Garmin 0','Facer 62 / Garmin 1+')
+                  carbon=blk
+              if 'Compass' in blk:
+                  blk=re.sub(r'Facer 17\b','Facer 18',blk)
+              if blk!=orig: h=h[:a.start()]+blk+h[a.end():]
+          assert carbon and 'Facer 62 / Garmin 1+' in carbon
+          # build Apex 45 card from Carbon card
+          card=carbon
+          card=re.sub(r'<img src="[^"]*" alt="[^"]*">','<img src="'+ART+'" alt="'+NAME+' watch face" style="width:100%;height:100%;object-fit:cover;object-position:center">',card,count=1)
+          card=re.sub(r'<h3>.*?</h3>','<h3>'+NAME+'</h3>',card,count=1,flags=re.S)
+          card=re.sub(r'<p class="desc"><strong>.*?</strong></p>','<p class="desc"><strong>Facer 1 sync \u00b7 Garmin not yet \u00b7 GitHub not yet</strong></p>',card,count=1,flags=re.S)
+          card=re.sub(r'<p class="where">.*?</p>','<p class="where">Facer \u00b7 Apex Orange Collection \u00b7 Final collection face</p>',card,count=1,flags=re.S)
+          card=re.sub(r'(<p class="desc">)(?!<strong>).*?(</p>)',r'\g<1>The final Apex Orange Collection face \u2014 a tapered digital layout with Apex Orange accents for Wear OS. Future faces will be standalone unless a new collection starts.\g<2>',card,count=1,flags=re.S)
+          card=re.sub(r'<span class="badge">.*?</span>','<span class="badge">New \u00b7 Dec 31, 2026 \u00b7 Final Apex Orange Collection face</span>',card,count=1,flags=re.S)
+          card=re.sub(r'<div class="design-links">.*?</div>','<div class="design-links"><a class="btn primary" href="'+FACER+'" target="_blank" rel="noopener">Get it on Facer</a></div>',card,count=1,flags=re.S)
+          assert FACER in card and ART in card and 'Facer 1 sync' in card
+          # insert immediately after Carbon card
+          idx=h.find(carbon); assert idx>=0
+          h=h[:idx+len(carbon)]+card+h[idx+len(carbon):]
+          # dashboard + hero numbers
+          pairs=[('at least 349','at least 353'),('>349<','>353<'),('349+','353+'),('Facer 200','Facer 203'),('<b>200</b>','<b>203</b>'),('200 syncs','203 syncs'),('across nine faces','across ten faces'),('at least 62','at least 63'),('62+','63+')]
+          for old,new in pairs:
+              log.append(old+' count='+str(h.count(old))); h=h.replace(old,new)
+          # stats section date refresh
+          si=h.find('id="stats"'); sj=h.find('</section>',si)
+          if si>=0:
+              sec=h[si:sj].replace('Dec 30, 2026','Dec 31, 2026').replace('December 30, 2026','December 31, 2026')
+              h=h[:si]+sec+h[sj:]
+          log.append('remaining 349='+str(h.count('349'))+' seven='+str(h.lower().count('seven'))+' nine='+str(h.lower().count('nine')))
+          for t in ['349','seven','nine']:
+              for mm in list(re.finditer(t,h,re.I))[:5]:
+                  log.append(t+' ctx: '+re.sub(r'[A-Za-z0-9+/=]{120,}','<L>',h[max(0,mm.start()-140):mm.start()+160]).replace(chr(10),' '))
+          open('index.html','w').write(h)
+          # stats files
+          def fix_stats(d):
+              d['updatedAt']='2026-12-31T05:55:00-06:00'
+              if 'snapshotNote' in d: d['snapshotNote']='Dec 31, 2026 5:55 AM CST: Facer 203 exact across ten faces (Apex 45 first sync), Garmin at least 63 floor (buckets, never exact; Apex Carbon now 1+), GitHub 87 incl. Wristwatch TV 9. Grand floor at least 353.'
+              for k in list(d.keys()):
+                  if k.lower() in ('grandtotal','totalfloor','grandfloor','total','grand') and isinstance(d[k],(int,float)): d[k]=353
+              f=d['facer']; f['totalSyncs']=203; f['totalFaces']=10; f['snapshotUpdatedAt']='2026-12-31T05:55:00-06:00'
+              f['snapshotNote']='Exact Dec 31, 2026 5:55 AM CST Facer dashboard: Carbon 62, Chrono 52, CyberPod 22, Compass 18, Tactical 14, StormCast 13, Apex Orange 11, Monarch 6, Sovereign 4, Apex 45 1 = 203 across ten faces.'
+              for face in f['faces']:
+                  if 'Carbon' in face['name']: face['syncs']=62
+                  if 'Compass' in face['name']: face['syncs']=18
+              if not any('Apex 45' in x['name'] for x in f['faces']):
+                  f['faces'].append({'name':NAME,'id':'KoesuADyhP','syncs':1,'url':FACER,'garmin':'not yet','github':'not yet','note':'Final Apex Orange Collection face; published Dec 31, 2026. Garmin not yet, GitHub not yet.'})
+              g=d['garmin']; g['totalDownloads']=63; g['liveApps']=9; g['snapshotUpdatedAt']='2026-12-31T05:55:00-06:00'
+              g['snapshotNote']='Floor only (Garmin buckets, never exact): six apps at 10+ plus StormCast, Sovereign and Apex Carbon at 1+ each = at least 63. Apex 45 not on Garmin yet.'
+              for app in g.get('apps',[]):
+                  if 'Carbon' in app['name']: app['downloads']=1; app['bucket']='1+'
+              if 'github' in d and isinstance(d['github'],dict):
+                  for k in ('totalDownloads','total','downloads'):
+                      if k in d['github']: d['github'][k]=87
+              d['grandFloor']=353; d['apex45']={'name':NAME,'facerSyncs':1,'garmin':'not yet','github':'not yet','url':FACER,'note':'Final Apex Orange Collection face, Dec 31, 2026.'}
+              return d
+          sj=json.load(open('stats.json')); sj=fix_stats(sj)
+          open('stats.json','w').write(json.dumps(sj,indent=2)+'\n')
+          raw=open('stats-data.js').read(); pre=raw[:raw.find('{')]
+          sd=json.loads(raw[raw.find('{'):raw.rfind('}')+1]); sd=fix_stats(sd)
+          open('stats-data.js','w').write(pre+json.dumps(sd,indent=2)+';\n')
+          # chronodock fixes, merging into Beta 10 file
+          c=open('chronodock.html').read(); assert 'Beta 10' in c
+          parts=re.split(r'(<[^>]+>)',c); changed=0
+          for i,p in enumerate(parts):
+              if p.startswith('<'): continue
+              low=p.lower()
+              if ('custom fonts' in low or 'wfs import' in low) and any(w in low for w in ['next','coming','example','soon','planned']):
+                  parts[i]='Try a feature and report what broke \u2014 Beta 10 already includes WFS import and custom fonts, so tell us what needs fixing next.'; changed+=1
+          c=''.join(parts); log.append('chronodock stale replaced='+str(changed))
+          assert changed>=1,'stale step-3 line not found'
+          # step 1 .wfs/.aab restore: first paragraph after Import heading
+          m=re.search(r'(Import[^<]*</h\d>\s*<p[^>]*>)(.*?)(</p>)',c,re.S)
+          if m and '.wfs' not in m.group(2):
+              c=c[:m.start()]+m.group(1)+m.group(2).rstrip()+' Bring your .wfs or .aab file \u2014 ChronoDock imports both.'+m.group(3)+c[m.end():]; log.append('chronodock step1 wfs/aab added')
+          else: log.append('chronodock step1 already/unknown '+str(bool(m)))
+          open('chronodock.html','w').write(c)
+          print(chr(10).join(log))
+          PY
+      - name: Commit and push
+        run: |
+          rm -f .github/workflows/apex45-inspect.yml .github/workflows/apex45-inspect2.yml .github/workflows/apex45-inspect3.yml .github/workflows/apex45-update.yml
+          git config user.name "jsd2472-prog"
+          git config user.email "jsd2472-prog@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Add Apex 45 final Apex Orange Collection face, Dec 31 stats (353 floor)"
+          git push

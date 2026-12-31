@@ -19,7 +19,7 @@ jobs:
               n=s.count(old); log.append(label+'='+str(n)); assert n>=need,(label,n); return s.replace(old,new)
           h=open('index.html').read(); assert 'Apex 45' not in h
           h=h.replace('9 native','10').replace('Nine designs','Ten designs').replace('nine designs','ten designs').replace('Nine faces','Ten faces').replace('nine faces','ten faces')
-wi=h.find('class="wearing"'); wj=h.find('</section>',wi); ws=h[wi:wj]; ws=re.sub(r'data-design="[^"]*"','data-design="apex45"',ws,count=1); ws=re.sub(r'data-since="[^"]*"','data-since="Dec 31, 2026"',ws,count=1); h=h[:wi]+ws+h[wj:]; log.append('wearing slice '+str(wi))
+          wi=h.find('class="wearing"'); wj=h.find('</section>',wi); ws=h[wi:wj]; ws=re.sub(r'data-design="[^"]*"','data-design="apex45"',ws,count=1); ws=re.sub(r'data-since="[^"]*"','data-since="Dec 31, 2026"',ws,count=1); h=h[:wi]+ws+h[wj:]; log.append('wearing slice '+str(wi))
           h=rep(h,'<div class="w-name">JSD Apex Carbon - 3K Weave</div>','<div class="w-name">'+NAME+'</div>','wearing-name')
           m=re.search(r'id:\s*["\']carbon["\']',h); assert m,'carbon design entry'
           start=h.rfind('{',0,m.start()); depth=0; end=None

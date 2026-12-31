@@ -1,0 +1,25 @@
+name: apex45-inspect
+on: workflow_dispatch
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect snippets
+        run: |
+          python3 - <<'PY'
+          import re,os
+          for fn in ['index.html','stats.json','stats-data.js','chronodock.html']:
+              s=open(fn,encoding='utf-8',errors='replace').read()
+              print('FILE',fn,len(s))
+              s2=re.sub(r'[A-Za-z0-9+/=]{200,}','<LONG>',s)
+              terms=['Apex Carbon','349','200','seven','Seven','Nine','nine','Currently wearing','3K Weave','Compass','Apex Orange Collection','stats-data','Facer 61','Facer 17','custom fonts','WFS import','Import Your Own','Beta 10','og:','twitter:']
+              for t in terms:
+                  idx=[m.start() for m in re.finditer(re.escape(t),s2)]
+                  if idx:
+                      print('TERM',t,'count',len(idx))
+                      for i in idx[:4]:
+                          print(repr(s2[max(0,i-350):i+450]))
+                          print('---')
+          print('ROOT',sorted(os.listdir('.')))
+          PY

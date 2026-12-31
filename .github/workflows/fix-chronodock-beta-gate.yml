@@ -75,8 +75,8 @@ jobs:
 
             initBetaGate();
           </script>
-        </body>
-      </html>
+          </body>
+          </html>
           '''
           p.write_text(head + replacement)
           print("chronodock.html repaired")

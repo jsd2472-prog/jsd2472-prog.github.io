@@ -28,7 +28,7 @@ jobs:
           # meta counts (preserve OG/Twitter tags, update number only)
           h=h.replace('9 native Wear OS watch face designs','10 watch face designs').replace('9 watch face designs','10 watch face designs').replace('9 native','10').replace('Nine watch faces','Ten watch faces')
           # lede
-          h=rx(h,r'Nine watch face designs.*?native Wear OS apps \+ ChronoDock\.', 'Ten watch face designs \u2014 eight of them the complete 8-face Apex Orange Collection, with '+NAME+' as the final Apex Orange Collection face. Future faces will be standalone unless a new collection starts. Plus Wristwatch TV, native Wear OS apps + ChronoDock.','lede')
+          h=rx(h,r'Nine watch face designs[^<]*', 'Ten watch face designs \u2014 eight of them the complete 8-face Apex Orange Collection, with '+NAME+' as the final Apex Orange Collection face. Future faces will be standalone unless a new collection starts. Plus Wristwatch TV, native Wear OS apps + ChronoDock.','lede')
           # wearing slot
           h=rep(h,'data-design="chrono" data-since="Dec 29, 2026"','data-design="apex45" data-since="Dec 31, 2026"','wearing-design')
           h=rep(h,'<div class="w-name">JSD Apex Carbon - 3K Weave</div>','<div class="w-name">'+NAME+'</div>','wearing-name')

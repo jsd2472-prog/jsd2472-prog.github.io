@@ -1,0 +1,23 @@
+name: apex45-inspect5
+on: workflow_dispatch
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import re
+          def clean(s): return re.sub(r'[A-Za-z0-9+/=]{80,}','<L>',s)
+          h=open('index.html').read()
+          print('## designs pairs')
+          for m in re.finditer(r'id:\s*"([^"]*)"\s*,\s*name:\s*"([^"]*)"',h): print(m.group(1),'|',m.group(2))
+          for t in ['class="wearing"','WEARING','wearing','data-design','querySelectorAll(".watch-slot','watch-slot']:
+              print('##',t,h.count(t))
+              for m in list(re.finditer(re.escape(t),h))[:4]:
+                  print('```'); print(clean(h[max(0,m.start()-200):m.start()+800])); print('```')
+          arts=re.findall(r'<article class="design">.*?</article>',h,re.S)
+          print('articles',len(arts))
+          print('```'); print(clean(arts[-1][:1200])); print('```')
+          PY

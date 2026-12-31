@@ -17,21 +17,44 @@ jobs:
           log=[]
           def rep(s,old,new,label,need=1):
               n=s.count(old); log.append(label+'='+str(n)); assert n>=need,(label,n); return s.replace(old,new)
+          def clean(s): return re.sub(r'[A-Za-z0-9+/=]{80,}','<L>',s)
           h=open('index.html').read(); assert 'Apex 45' not in h
           h=h.replace('9 native','10').replace('Nine designs','Ten designs').replace('nine designs','ten designs').replace('Nine faces','Ten faces').replace('nine faces','ten faces')
-          wi=h.find('class="wearing"'); wj=h.find('</section>',wi); ws=h[wi:wj]; ws=re.sub(r'data-design="[^"]*"','data-design="apex45"',ws,count=1); ws=re.sub(r'data-since="[^"]*"','data-since="Dec 31, 2026"',ws,count=1); h=h[:wi]+ws+h[wj:]; log.append('wearing slice '+str(wi))
+          wi=h.find('class="wearing"'); wj=h.find('</section>',wi); ws=h[wi:wj]; ws=re.sub(r'data-design="[^"]*"','data-design="apex45"',ws,count=1); ws=re.sub(r'data-since="[^"]*"','data-since="Dec 31, 2026"',ws,count=1); h=h[:wi]+ws+h[wj:]
           h=re.sub(r'(<div class="w-name">)[^<]*(</div>)',r'\g<1>'+NAME+r'\g<2>',h,count=1)
-          m=re.search(r'name:\s*["\'][^"\']*Carbon',h); assert m,'carbon design entry'
-          start=h.rfind('{',0,m.start()); depth=0; end=None
-          for i in range(start,len(h)):
-              depth+= (h[i]=='{')-(h[i]=='}')
-              if depth==0 and i>start: end=i+1; break
-          entry=h[start:end]; log.append('carbon entry keys: '+','.join(re.findall(r'(\w+)\s*:',entry)[:20]))
-          e2=re.sub(r'((?:id|slug|key):\s*["\'])[^"\']*(["\'])',r'\g<1>apex45\g<2>',entry)
-          e2=re.sub(r'(name:\s*["\'])[^"\']*(["\'])',r'\g<1>'+NAME+r'\g<2>',e2,count=1)
-          e2=re.sub(r'((?:img|src|image|art|face):\s*["\'])[^"\']*(["\'])',r'\g<1>'+ART+r'\g<2>',e2,count=1)
-          e2=re.sub(r'((?:where|platform|store|tag):\s*["\'])[^"\']*(["\'])',r'\g<1>Facer \u00b7 Apex Orange Collection\g<2>',e2,count=1)
-          assert ART in e2, e2[:400]
+          di=h.find('DESIGNS'); log.append('DESIGNS ctx: '+clean(h[di:di+700]).replace(chr(10),' '))
+          ai=h.find('[',di); depth=0; instr=None; esc=False; end=None
+          for i in range(ai,len(h)):
+              ch=h[i]
+              if instr:
+                  if esc: esc=False
+                  elif ch=='\\': esc=True
+                  elif ch==instr: instr=None
+              elif ch in '"\'`': instr=ch
+              elif ch in '[{(': depth+=1
+              elif ch in ']})':
+                  depth-=1
+                  if depth==0: end=i; break
+          assert end,'DESIGNS array end'
+          inner=h[ai+1:end]; elems=[]; depth=0; instr=None; esc=False; last=0
+          for i,ch in enumerate(inner):
+              if instr:
+                  if esc: esc=False
+                  elif ch=='\\': esc=True
+                  elif ch==instr: instr=None
+              elif ch in '"\'`': instr=ch
+              elif ch in '[{(': depth+=1
+              elif ch in ']})': depth-=1
+              elif ch==',' and depth==0: elems.append(inner[last:i]); last=i+1
+          elems.append(inner[last:]); elems=[e for e in elems if e.strip()]
+          log.append('DESIGNS elems='+str(len(elems))+' last='+clean(elems[-1][:350]).replace(chr(10),' '))
+          e2=elems[-1]
+          e2=re.sub(r'(["\'`])data:image[^"\'`]*\1',r'\g<1>'+ART+r'\g<1>',e2)
+          e2=re.sub(r'(["\'`])[^"\'`]*\.(?:jpg|jpeg|png|webp)\1',r'\g<1>'+ART+r'\g<1>',e2)
+          e2=re.sub(r'(["\'`])[^"\'`]*Carbon[^"\'`]*\1',r'\g<1>'+NAME+r'\g<1>',e2)
+          e2=re.sub(r'((?:id|slug|key):\s*["\'])[^"\']*(["\'])',r'\g<1>apex45\g<2>',e2)
+          if ART not in e2:
+              print(chr(10).join(log)); raise SystemExit('ART not inserted into DESIGNS clone')
           h=h[:end]+','+e2+h[end:]
           h=rep(h,'Seven faces built','Eight faces built','collection-seven')
           h,n=re.subn(r'(Eight faces built[^<]*?one signature[^<]*\.)',r'\1 Now the complete 8-face Apex Orange Collection, finished by Apex 45 \u2014 the final Apex Orange Collection face. Future faces will be standalone unless a new collection starts.',h,count=1)
@@ -50,8 +73,7 @@ jobs:
               if 'Compass' in blk: blk=re.sub(r'Facer 17\b','Facer 18',blk)
               if blk!=orig: h=h[:a.start()]+blk+h[a.end():]
           assert carbon and 'Facer 62 / Garmin 1+' in carbon
-          card=carbon.replace('data-design="carbon"','data-design="apex45"')
-          if 'apex45' not in card: card=card.replace('<div class="watch-slot">','<div class="watch-slot" data-design="apex45">',1)
+          card=carbon
           card=re.sub(r'<h3>.*?</h3>','<h3>'+NAME+'</h3>',card,count=1,flags=re.S)
           card=re.sub(r'<p class="desc"><strong>.*?</strong></p>','<p class="desc"><strong>Facer 1 sync \u00b7 Garmin not yet \u00b7 GitHub not yet</strong></p>',card,count=1,flags=re.S)
           card=re.sub(r'<p class="where">.*?</p>','<p class="where">Facer \u00b7 Apex Orange Collection \u00b7 Final collection face</p>',card,count=1,flags=re.S)
@@ -66,7 +88,7 @@ jobs:
           if si>=0: h=h[:si]+h[si:sj].replace('Dec 30, 2026','Dec 31, 2026')+h[sj:]
           log.append('remaining 349='+str(h.count('349'))+' seven='+str(h.lower().count('seven'))+' nine='+str(h.lower().count('nine')))
           for t in ['349','seven','nine']:
-              for mm in list(re.finditer(t,h,re.I))[:4]: log.append(t+' ctx: '+re.sub(r'[A-Za-z0-9+/=]{100,}','<L>',h[max(0,mm.start()-120):mm.start()+140]).replace(chr(10),' '))
+              for mm in list(re.finditer(t,h,re.I))[:4]: log.append(t+' ctx: '+clean(h[max(0,mm.start()-120):mm.start()+140]).replace(chr(10),' '))
           open('index.html','w').write(h)
           def fix(d):
               d['generatedAt']='2026-12-31T05:55:00-06:00'; d['grandTotalInstalls']=353; d['updatedAt']='2026-12-31T05:55:00-06:00'

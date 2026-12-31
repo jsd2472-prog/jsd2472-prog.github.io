@@ -108,8 +108,8 @@ jobs:
                       if k in d['github']: d['github'][k]=87
               d['grandFloor']=353; d['apex45']={'name':NAME,'facerSyncs':1,'garmin':'not yet','github':'not yet','url':FACER,'note':'Final Apex Orange Collection face, Dec 31, 2026.'}
               return d
-          open('stats.json','w').write(json.dumps(fix(json.load(open('stats.json'))),indent=2)+'\n')
-          sd=json.load(open('stats.json'))
+          sd=fix(json.load(open('stats.json'))); open('stats.json','w').write(json.dumps(sd,indent=2)+chr(10))
+          pass
           open('stats-data.js','w').write('window.JSD_SNAPSHOT = '+json.dumps(sd,indent=2)+';'+chr(10))
           c=open('chronodock.html').read(); assert 'Beta 10' in c
           parts=re.split(r'(<[^>]+>)',c); changed=0

@@ -17,7 +17,7 @@ jobs:
           print('w-name',n); assert n==1
           arts=list(re.finditer(r'<article class="design">.*?</article>',h,re.S))
           a=arts[-1]; blk=a.group(0); assert 'Apex 45' in blk
-          blk2,n=re.subn(r'<img class="face-img[^"]*" src="[^"]*" alt="[^"]*">','<img class="face-img face-img-apex45" src="'+ART+'" alt="JSD Apex 45 - Tapered Digital watch face" style="width:100%;height:100%;object-fit:cover;object-position:center">',blk,count=1)
+          blk2,n=re.subn(r'<img[^>]*face-img[^>]*>','<img class="face-img face-img-apex45" src="'+ART+'" alt="JSD Apex 45 - Tapered Digital watch face" style="width:100%;height:100%;object-fit:cover;object-position:center">',blk,count=1)
           print('card img',n); assert n==1
           h=h[:a.start()]+blk2+h[a.end():]
           if 'complete 8-face Apex Orange Collection, finished by Apex 45' not in h:

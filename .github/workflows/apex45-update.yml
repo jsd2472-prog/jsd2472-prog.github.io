@@ -21,13 +21,13 @@ jobs:
           h=h.replace('9 native','10').replace('Nine designs','Ten designs').replace('nine designs','ten designs').replace('Nine faces','Ten faces').replace('nine faces','ten faces')
           wi=h.find('class="wearing"'); wj=h.find('</section>',wi); ws=h[wi:wj]; ws=re.sub(r'data-design="[^"]*"','data-design="apex45"',ws,count=1); ws=re.sub(r'data-since="[^"]*"','data-since="Dec 31, 2026"',ws,count=1); h=h[:wi]+ws+h[wj:]; log.append('wearing slice '+str(wi))
           h=re.sub(r'(<div class="w-name">)[^<]*(</div>)',r'\g<1>'+NAME+r'\g<2>',h,count=1)
-          m=re.search(r'id:\s*["\']carbon["\']',h); assert m,'carbon design entry'
+          m=re.search(r'name:\s*["\'][^"\']*Carbon',h); assert m,'carbon design entry'
           start=h.rfind('{',0,m.start()); depth=0; end=None
           for i in range(start,len(h)):
               depth+= (h[i]=='{')-(h[i]=='}')
               if depth==0 and i>start: end=i+1; break
           entry=h[start:end]; log.append('carbon entry keys: '+','.join(re.findall(r'(\w+)\s*:',entry)[:20]))
-          e2=re.sub(r'id:\s*["\']carbon["\']','id: "apex45"',entry)
+          e2=re.sub(r'((?:id|slug|key):\s*["\'])[^"\']*(["\'])',r'\g<1>apex45\g<2>',entry)
           e2=re.sub(r'(name:\s*["\'])[^"\']*(["\'])',r'\g<1>'+NAME+r'\g<2>',e2,count=1)
           e2=re.sub(r'((?:img|src|image|art|face):\s*["\'])[^"\']*(["\'])',r'\g<1>'+ART+r'\g<2>',e2,count=1)
           e2=re.sub(r'((?:where|platform|store|tag):\s*["\'])[^"\']*(["\'])',r'\g<1>Facer \u00b7 Apex Orange Collection\g<2>',e2,count=1)

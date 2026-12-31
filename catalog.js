@@ -1,4 +1,4 @@
-// Unified catalog for JSD CONCEPTS apps and all 9 released Wear OS 5/6 watch faces.
+// Unified catalog for JSD CONCEPTS apps and all 10 released Wear OS 5/6 watch faces.
 // Every watch face uses the matching brushed-titanium studio watch render from assets/.
 
 const JSD_CATALOG = {
@@ -39,9 +39,25 @@ const JSD_CATALOG = {
 
   watchFaces: [
     {
+      name: "JSD Apex 45",
+      version: "v1.0.0",
+      status: "New · Apex Orange #8 (Final)",
+      released: true,
+      image: "assets/watch-apex-45.png",
+      size: "894 KB WFF",
+      packageId: "jsd.watchface.apex45",
+      sha256: "074EDE3F4D65CFF85EB1B7EA4F79B423CEBD8BCC8D53E16CB84F955B5E940AA9",
+      description:
+        "The 8th and final watch face closing out the JSD Apex Orange Collection — dark honeycomb tactical WFF v2 dial with tapered 16-segment Steps & Battery arcs, bold digital time + AM/PM seconds, Rain %, UV Index, Alerts, Heart Rate, Battery %, live weather, and top JSD bezel medallion.",
+      links: {
+        facerUrl: "https://www.facer.io/watchface/KoesuADyhP",
+        garminUrl: "https://apps.garmin.com/apps/1eb89ef5-0706-49a7-8994-7c42b7d098df"
+      }
+    },
+    {
       name: "JSD Apex Carbon",
       version: "v1.0.1",
-      status: "New Release",
+      status: "Released",
       released: true,
       image: "assets/watch-apex-carbon.png",
       size: "1.55 MB APK",
@@ -77,6 +93,7 @@ const JSD_CATALOG = {
         companionApk:
           "https://github.com/jsd2472-prog/JsdSovereignAmber-WearOS6/releases/download/v1.0.0/JsdSovereignAmber_phone_companion.apk",
         facerUrl: "https://www.facer.io/watchface/rZ5ZfAbg29",
+        garminUrl: "https://apps.garmin.com/apps/c4278ae7-b993-4d34-8e4e-c95369f9cefa",
         releasePage:
           "https://github.com/jsd2472-prog/JsdSovereignAmber-WearOS6/releases/tag/v1.0.0"
       }
@@ -120,6 +137,7 @@ const JSD_CATALOG = {
         companionApk:
           "https://github.com/jsd2472-prog/JsdMonarchApex-WearOS6/releases/download/v1.0.0/JsdMonarchApex_phone_companion.apk",
         facerUrl: "https://www.facer.io/watchface/oADLHuKwmV",
+        garminUrl: "https://apps.garmin.com/apps/bb9c239b-4e91-43d4-8b45-3dab2d0b7661",
         releasePage:
           "https://github.com/jsd2472-prog/JsdMonarchApex-WearOS6/releases/tag/v1.0.0"
       }
@@ -280,9 +298,10 @@ function renderWatchFaces() {
 
   container.innerHTML = JSD_CATALOG.watchFaces
     .map((face) => {
-      const actions = [
-        `<a class="btn btn-primary" href="${face.links.githubApk}">Watch APK</a>`
-      ];
+      const actions = [];
+      if (face.links.githubApk) {
+        actions.push(`<a class="btn btn-primary" href="${face.links.githubApk}">Watch APK</a>`);
+      }
       if (face.links.companionApk) {
         actions.push(`<a class="btn btn-secondary" href="${face.links.companionApk}">Phone APK</a>`);
       }
@@ -290,12 +309,15 @@ function renderWatchFaces() {
         actions.push(`<a class="btn btn-secondary" href="${face.links.driveApk}" target="_blank" rel="noopener">Drive</a>`);
       }
       if (face.links.facerUrl) {
-        actions.push(`<a class="btn btn-secondary" href="${face.links.facerUrl}" target="_blank" rel="noopener">Facer ↗</a>`);
+        const cls = actions.length === 0 ? "btn btn-primary" : "btn btn-secondary";
+        actions.push(`<a class="${cls}" href="${face.links.facerUrl}" target="_blank" rel="noopener">Facer ↗</a>`);
       }
       if (face.links.garminUrl) {
         actions.push(`<a class="btn btn-secondary" href="${face.links.garminUrl}" target="_blank" rel="noopener">Garmin ↗</a>`);
       }
-      actions.push(`<a class="btn btn-secondary" href="${face.links.releasePage}" target="_blank" rel="noopener">Notes</a>`);
+      if (face.links.releasePage) {
+        actions.push(`<a class="btn btn-secondary" href="${face.links.releasePage}" target="_blank" rel="noopener">Notes</a>`);
+      }
 
       return `
         <article class="face-card released">

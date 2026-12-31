@@ -57,7 +57,7 @@ jobs:
               print(chr(10).join(log)); raise SystemExit('ART not inserted into DESIGNS clone')
           h=h[:end]+','+e2+h[end:]
           h=rep(h,'Seven faces built','Eight faces built','collection-seven')
-          h,n=re.subn(r'(Eight faces built[^<]*?one signature[^<]*\.)',r'\1 Now the complete 8-face Apex Orange Collection, finished by Apex 45 \u2014 the final Apex Orange Collection face. Future faces will be standalone unless a new collection starts.',h,count=1)
+          h,n=re.subn(r'(Eight faces built[^<]*?one signature[^<]*\.)',r'\1 Now the complete 8-face Apex Orange Collection, finished by Apex 45 — the final Apex Orange Collection face. Future faces will be standalone unless a new collection starts.',h,count=1)
           log.append('collection-complete='+str(n)); assert n==1
           ci=h.find('The Apex Orange Collection'); cj=h.find('</section>',ci); sec=h[ci:cj]
           cm=re.search(r'<(span|li|a)([^>]*)>([^<]*Apex Carbon[^<]*)</\1>',sec)
@@ -75,10 +75,10 @@ jobs:
           assert carbon and 'Facer 62 / Garmin 1+' in carbon
           card=carbon
           card=re.sub(r'<h3>.*?</h3>','<h3>'+NAME+'</h3>',card,count=1,flags=re.S)
-          card=re.sub(r'<p class="desc"><strong>.*?</strong></p>','<p class="desc"><strong>Facer 1 sync \u00b7 Garmin not yet \u00b7 GitHub not yet</strong></p>',card,count=1,flags=re.S)
-          card=re.sub(r'<p class="where">.*?</p>','<p class="where">Facer \u00b7 Apex Orange Collection \u00b7 Final collection face</p>',card,count=1,flags=re.S)
-          card=re.sub(r'(<p class="desc">)(?!<strong>).*?(</p>)',r'\g<1>The final Apex Orange Collection face \u2014 a tapered digital layout with Apex Orange accents for Wear OS. Future faces will be standalone unless a new collection starts.\g<2>',card,count=1,flags=re.S)
-          card=re.sub(r'<span class="badge">.*?</span>','<span class="badge">New \u00b7 Dec 31, 2026 \u00b7 Final Apex Orange Collection face</span>',card,count=1,flags=re.S)
+          card=re.sub(r'<p class="desc"><strong>.*?</strong></p>','<p class="desc"><strong>Facer 1 sync · Garmin not yet · GitHub not yet</strong></p>',card,count=1,flags=re.S)
+          card=re.sub(r'<p class="where">.*?</p>','<p class="where">Facer · Apex Orange Collection · Final collection face</p>',card,count=1,flags=re.S)
+          card=re.sub(r'(<p class="desc">)(?!<strong>).*?(</p>)',r'\g<1>The final Apex Orange Collection face — a tapered digital layout with Apex Orange accents for Wear OS. Future faces will be standalone unless a new collection starts.\g<2>',card,count=1,flags=re.S)
+          card=re.sub(r'<span class="badge">.*?</span>','<span class="badge">New · Dec 31, 2026 · Final Apex Orange Collection face</span>',card,count=1,flags=re.S)
           card=re.sub(r'<div class="design-links">.*?</div>','<div class="design-links"><a class="btn primary" href="'+FACER+'" target="_blank" rel="noopener">Get it on Facer</a></div>',card,count=1,flags=re.S)
           assert FACER in card and 'Facer 1 sync' in card, card[:600]
           idx=h.find(carbon); assert idx>=0; h=h[:idx+len(carbon)]+card+h[idx+len(carbon):]
@@ -117,11 +117,11 @@ jobs:
               if p.startswith('<'): continue
               low=p.lower()
               if ('custom fonts' in low or 'wfs import' in low) and any(w in low for w in ['next','coming','example','soon','planned','try']):
-                  parts[i]='Try a feature and report what broke \u2014 Beta 10 already includes WFS import and custom fonts, so tell us what needs fixing next.'; changed+=1
+                  parts[i]='Try a feature and report what broke — Beta 10 already includes WFS import and custom fonts, so tell us what needs fixing next.'; changed+=1
           c=''.join(parts); log.append('chronodock stale replaced='+str(changed))
           m=re.search(r'(Import[^<]*</h\d>\s*<p[^>]*>)(.*?)(</p>)',c,re.S)
           if m and '.wfs' not in m.group(2):
-              c=c[:m.start()]+m.group(1)+m.group(2).rstrip()+' Bring your .wfs or .aab file \u2014 ChronoDock imports both.'+m.group(3)+c[m.end():]; log.append('chronodock step1 added')
+              c=c[:m.start()]+m.group(1)+m.group(2).rstrip()+' Bring your .wfs or .aab file — ChronoDock imports both.'+m.group(3)+c[m.end():]; log.append('chronodock step1 added')
           else: log.append('chronodock step1 m='+str(bool(m)))
           open('chronodock.html','w').write(c)
           print(chr(10).join(log))

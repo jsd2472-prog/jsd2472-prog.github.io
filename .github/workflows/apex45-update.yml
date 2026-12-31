@@ -109,8 +109,8 @@ jobs:
               d['grandFloor']=353; d['apex45']={'name':NAME,'facerSyncs':1,'garmin':'not yet','github':'not yet','url':FACER,'note':'Final Apex Orange Collection face, Dec 31, 2026.'}
               return d
           open('stats.json','w').write(json.dumps(fix(json.load(open('stats.json'))),indent=2)+'\n')
-          raw=open('stats-data.js').read(); pre=raw[:raw.find('{')]
-          open('stats-data.js','w').write(pre+json.dumps(fix(json.loads(raw[raw.find('{'):raw.rfind('}')+1])),indent=2)+';\n')
+          sd=json.load(open('stats.json'))
+          open('stats-data.js','w').write('window.JSD_SNAPSHOT = '+json.dumps(sd,indent=2)+';'+chr(10))
           c=open('chronodock.html').read(); assert 'Beta 10' in c
           parts=re.split(r'(<[^>]+>)',c); changed=0
           for i,p in enumerate(parts):

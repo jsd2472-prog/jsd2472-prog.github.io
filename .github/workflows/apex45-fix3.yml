@@ -1,0 +1,30 @@
+name: apex45-fix3
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Final counts
+        run: |
+          python3 - <<'PY'
+          import re
+          h=open('index.html').read()
+          for a,b in [('7 faces, one color','8 faces, one color'),('Garmin Connect IQ — 7 faces','Garmin Connect IQ — 8 faces'),('Garmin Connect IQ - 7 faces','Garmin Connect IQ - 8 faces')]:
+              print(a,h.count(a)); h=h.replace(a,b)
+          ci=h.find('Eight faces built'); seg=h[ci:ci+900]
+          if 'complete 8-face' not in seg:
+              seg2=seg.replace('one signature color.','one signature color. Now the complete 8-face Apex Orange Collection, finished by Apex 45 — the final Apex Orange Collection face. Future faces will be standalone unless a new collection starts.',1)
+              h=h[:ci]+seg2+h[ci+900:]; print('collection sentence added',seg2!=seg)
+          open('index.html','w').write(h)
+          PY
+      - name: Commit and push
+        run: |
+          rm -f .github/workflows/apex45-fix3.yml
+          git config user.name "jsd2472-prog"
+          git config user.email "jsd2472-prog@users.noreply.github.com"
+          git add -A; git status --short
+          git commit -m "Apex 45 final eight-face counts and collection copy"
+          git push

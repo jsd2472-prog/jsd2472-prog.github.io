@@ -1,8 +1,8 @@
 window.JSD_SNAPSHOT = {
-  "generatedAt": "2026-12-30T19:04:00-06:00",
-  "grandTotalInstalls": 339,
+  "generatedAt": "2026-12-30T19:07:00-06:00",
+  "grandTotalInstalls": 349,
   "totalDownloads": 87,
-  "totalFacerSyncs": 190,
+  "totalFacerSyncs": 200,
   "totalGarminDownloads": 62,
   "totalStars": 0,
   "products": [
@@ -67,7 +67,7 @@ window.JSD_SNAPSHOT = {
       "releases": [
         {
           "tag": "v1.0.0",
-          "title": "JSD Tactical HUD v1.0.0 \u2014 Wear OS 6 Watch Face",
+          "title": "JSD Tactical HUD v1.0.0 — Wear OS 6 Watch Face",
           "publishedAt": "2026-12-07T05:18:26Z",
           "htmlUrl": "https://github.com/jsd2472-prog/JsdTacticalHud-WearOS6/releases/tag/v1.0.0",
           "assets": [
@@ -159,7 +159,7 @@ window.JSD_SNAPSHOT = {
       "releases": [
         {
           "tag": "v1.0.0",
-          "title": "JSD Sovereign Amber v1.0.0 \u2014 Wear OS 5/6 Watch Face (WFF v2)",
+          "title": "JSD Sovereign Amber v1.0.0 — Wear OS 5/6 Watch Face (WFF v2)",
           "publishedAt": "2026-12-23T15:34:28Z",
           "htmlUrl": "https://github.com/jsd2472-prog/JsdSovereignAmber-WearOS6/releases/tag/v1.0.0",
           "assets": [
@@ -195,7 +195,7 @@ window.JSD_SNAPSHOT = {
       "releases": [
         {
           "tag": "v1.0.0",
-          "title": "JSD Monarch Apex v1.0.0 \u2014 Wear OS 5/6 Watch Face (WFF v2)",
+          "title": "JSD Monarch Apex v1.0.0 — Wear OS 5/6 Watch Face (WFF v2)",
           "publishedAt": "2026-12-23T15:31:24Z",
           "htmlUrl": "https://github.com/jsd2472-prog/JsdMonarchApex-WearOS6/releases/tag/v1.0.0",
           "assets": [
@@ -231,7 +231,7 @@ window.JSD_SNAPSHOT = {
       "releases": [
         {
           "tag": "v1.2.0",
-          "title": "JSD Apex Compass v1.2.0 \u2014 Wear OS 5/6 Watch Face (WFF v2)",
+          "title": "JSD Apex Compass v1.2.0 — Wear OS 5/6 Watch Face (WFF v2)",
           "publishedAt": "2026-12-23T15:29:21Z",
           "htmlUrl": "https://github.com/jsd2472-prog/JsdApexCompass-WearOS6/releases/tag/v1.2.0",
           "assets": [
@@ -267,7 +267,7 @@ window.JSD_SNAPSHOT = {
       "releases": [
         {
           "tag": "v1.0.0",
-          "title": "JSD Chrono Pulse v1.0.0 \u2014 Wear OS 5/6 Watch Face (WFF v2)",
+          "title": "JSD Chrono Pulse v1.0.0 — Wear OS 5/6 Watch Face (WFF v2)",
           "publishedAt": "2026-12-23T15:27:00Z",
           "htmlUrl": "https://github.com/jsd2472-prog/Chrono-pulse/releases/tag/v1.0.0",
           "assets": [
@@ -303,7 +303,7 @@ window.JSD_SNAPSHOT = {
       "releases": [
         {
           "tag": "v1.0.1",
-          "title": "JSD Apex Carbon v1.0.1 \u2014 Transparent Complication Slots Fix",
+          "title": "JSD Apex Carbon v1.0.1 — Transparent Complication Slots Fix",
           "publishedAt": "2026-12-25T00:49:41Z",
           "htmlUrl": "https://github.com/jsd2472-prog/JsdApexCarbon-WearOS6/releases/tag/v1.0.1",
           "assets": [
@@ -323,7 +323,7 @@ window.JSD_SNAPSHOT = {
         },
         {
           "tag": "v1.0.0",
-          "title": "JSD Apex Carbon v1.0.0 \u2014 Wear OS 6 Watch Face & Companion Studio",
+          "title": "JSD Apex Carbon v1.0.0 — Wear OS 6 Watch Face & Companion Studio",
           "publishedAt": "2026-12-24T22:00:39Z",
           "htmlUrl": "https://github.com/jsd2472-prog/JsdApexCarbon-WearOS6/releases/tag/v1.0.0",
           "assets": [
@@ -352,8 +352,8 @@ window.JSD_SNAPSHOT = {
     "collectionUrl": "https://beta.facer.io/collection/jsd-apex-orange-series-1b13b1ace5",
     "followers": 16,
     "following": 10,
-    "snapshotUpdatedAt": "2026-12-30T16:42:00-06:00",
-    "totalSyncs": 190,
+    "snapshotUpdatedAt": "2026-12-30T19:07:00-06:00",
+    "totalSyncs": 200,
     "totalFaces": 9,
     "faces": [
       {
@@ -368,7 +368,7 @@ window.JSD_SNAPSHOT = {
       {
         "id": "0FD76B8Efl",
         "name": "JSD Apex Compass - Tactical",
-        "syncs": 15,
+        "syncs": 17,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -386,7 +386,7 @@ window.JSD_SNAPSHOT = {
       {
         "id": "Nyxw9ZQDK7",
         "name": "JSD StormCast - Live Weather",
-        "syncs": 12,
+        "syncs": 13,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -395,7 +395,7 @@ window.JSD_SNAPSHOT = {
       {
         "id": "7fCBr8OxF8",
         "name": "JSD Tactical HUD - Twin Panel",
-        "syncs": 12,
+        "syncs": 14,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -404,7 +404,7 @@ window.JSD_SNAPSHOT = {
       {
         "id": "l2IF2kImSU",
         "name": "JSD Apex Orange - Hybrid Dial",
-        "syncs": 10,
+        "syncs": 11,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -413,7 +413,7 @@ window.JSD_SNAPSHOT = {
       {
         "id": "oADLHuKwmV",
         "name": "JSD Monarch Apex - Butterfly",
-        "syncs": 5,
+        "syncs": 6,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -431,15 +431,15 @@ window.JSD_SNAPSHOT = {
       {
         "id": "ArEAxJhpaN",
         "name": "JSD Apex Carbon - 3K Weave",
-        "syncs": 58,
+        "syncs": 61,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
         "url": "https://www.facer.io/watchface/ArEAxJhpaN"
       }
     ],
-    "snapshotNote": "Facer at least 190 syncs across 9 live faces: Dec 29, 2026 8:49 PM CST dashboard (189: Apex Carbon 58, Chrono Pulse 52, CyberPod 22, Apex Compass 15, StormCast 12, Tactical HUD 12, Apex Orange 9, Monarch Apex 5, Sovereign Amber 4; Lakeside Weather draft excluded) plus Facer milestone email Dec 30 4:42 PM CST: Apex Orange Hybrid hit 10 syncs, so Facer total is at least 190 (other faces may have moved). Followers 16 as of Dec 24. Exact syncs not shown on public Facer pages (checked Dec 30).",
-    "note": "Per-face syncs from Jason's Dec 29 8:49 PM CST Facer dashboard plus Dec 30 Apex Orange 10-sync milestone; sum at least 190."
+    "snapshotNote": "Facer 200 syncs exact across 9 live faces, Jason's Facer Creator dashboard screenshot Dec 30, 2026 7:07 PM CST: Apex Carbon 61, Chrono Pulse 52, CyberPod 22, Apex Compass 17, Tactical HUD 14, StormCast 13, Apex Orange Hybrid 11, Monarch Apex 6, Sovereign Amber 4 (Lakeside Weather draft 0 excluded). Followers 16 as of Dec 24 (not refreshed). Exact syncs not shown on public Facer pages (checked Dec 30).",
+    "note": "Per-face syncs exact from Jason's Dec 30, 2026 7:07 PM CST Facer dashboard screenshot; sum 200."
   },
   "garmin": {
     "developerId": "0508ce1f-7d4d-4207-9553-fd43ee63f742",
@@ -589,32 +589,32 @@ window.JSD_SNAPSHOT = {
     {
       "id": "androidwatchfaces_apex",
       "subreddit": "r/androidwatchfaces",
-      "title": "[Free] JSD Apex \u2014 Customizable Wear OS 6 Hybrid Watch Face",
+      "title": "[Free] JSD Apex — Customizable Wear OS 6 Hybrid Watch Face",
       "url": "https://www.reddit.com/r/androidwatchfaces/comments/1yejlmo/free_jsd_apex_customizable_wear_os_6_hybrid_watch/",
       "products": "JSD Apex"
     },
     {
       "id": "androidwatchfaces_cyber_hud",
       "subreddit": "r/androidwatchfaces",
-      "title": "[Free] JSD CyberPod & JSD Tactical HUD \u2014 Updated Free Wear OS 5/6 Watch Faces (Watch Face Format v2)",
+      "title": "[Free] JSD CyberPod & JSD Tactical HUD — Updated Free Wear OS 5/6 Watch Faces (Watch Face Format v2)",
       "url": "https://www.reddit.com/r/androidwatchfaces/comments/1yhwpl8/free_jsd_cyberpod_jsd_tactical_hud_updated_free/",
       "products": "JSD CyberPod, JSD Tactical HUD, JSD Apex"
     },
     {
       "id": "wearosfaces_cyber_hud",
       "subreddit": "r/wearosfaces",
-      "title": "[Free] JSD CyberPod (Apex Orange) & JSD Tactical HUD \u2014 Free Wear OS 5/6 Watch Faces (WFF v2)",
+      "title": "[Free] JSD CyberPod (Apex Orange) & JSD Tactical HUD — Free Wear OS 5/6 Watch Faces (WFF v2)",
       "url": "https://www.reddit.com/r/wearosfaces/comments/1yhx19m/free_jsd_cyberpod_apex_orange_jsd_tactical_hud/",
       "products": "JSD CyberPod, JSD Tactical HUD, JSD Apex"
     },
     {
       "id": "galaxywatchface_cyber_hud",
       "subreddit": "r/GalaxyWatchFace",
-      "title": "[Free] JSD CyberPod (Apex Orange) & JSD Tactical HUD \u2014 Free Galaxy Watch / Wear OS 5\u20136 Watch Faces",
+      "title": "[Free] JSD CyberPod (Apex Orange) & JSD Tactical HUD — Free Galaxy Watch / Wear OS 5–6 Watch Faces",
       "url": "https://www.reddit.com/r/GalaxyWatchFace/comments/1yhx5k1/free_jsd_cyberpod_apex_orange_jsd_tactical_hud/",
       "products": "JSD CyberPod, JSD Tactical HUD, JSD Apex"
     }
   ],
   "pendingFaces": [],
-  "snapshotNote": "Grand total is a FLOOR of at least 339 at Dec 30, 2026: Facer at least 190 (Dec 29 dashboard + Dec 30 Apex Orange milestone), Garmin at least 62 (public buckets, Dec 30 morning; 10+ means 10-49), GitHub 87 exact (Dec 30 afternoon, all release assets summed, 10 products incl. Wristwatch TV). ChronoDock (70 downloads Dec 30) and WatchMaker excluded from this total. Next milestone post at 500 watch faces only."
+  "snapshotNote": "Grand total is a FLOOR of at least 349 at Dec 30, 2026 evening: Facer 200 exact (Jason's dashboard screenshot Dec 30 7:07 PM CST), Garmin at least 62 (public buckets, Dec 30 morning; 10+ means 10-49, never exact), GitHub 87 exact (Dec 30 afternoon, all release assets summed, 10 products incl. Wristwatch TV). ChronoDock (70 downloads Dec 30) and WatchMaker excluded from this total. Next milestone post at 500 watch faces only."
 };

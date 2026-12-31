@@ -1,0 +1,51 @@
+name: Homepage numbers Dec 30 one-off
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply approved homepage numbers
+        run: |
+          python3 <<'PY'
+          import pathlib
+          p = pathlib.Path('index.html')
+          s = p.read_text()
+          reps = [
+            ('<div class="stat"><b>109</b><span>total Facer syncs across all nine faces</span></div>', '<div class="stat"><b>at least 349</b><span>grand total floor: Facer 200 + Garmin at least 62 + GitHub 87</span></div>\n<div class="stat"><b>200</b><span>total Facer syncs across all nine faces</span></div>'),
+            ('<div class="stat"><b>46</b><span>syncs on JSD Chrono Pulse alone</span></div>', '<div class="stat"><b>52</b><span>syncs on JSD Chrono Pulse alone</span></div>\n<div class="stat"><b>at least 62</b><span>Garmin syncs (public buckets, floor)</span></div>\n<div class="stat"><b>87</b><span>GitHub downloads</span></div>'),
+            ('<span class="w-name">JSD Chrono Pulse</span>', '<span class="w-name">JSD Apex Carbon</span>'),
+            ('alt="JSD Chrono Pulse cream-and-black split dial with cyan ring"', 'alt="JSD Chrono Pulse ivory and obsidian dial flowing into each other with cyan ring"'),
+            ('A cream-and-black split dial with a glowing cyan ring,', 'An ivory and obsidian dial, the two tones flowing into each other (not split down the middle), with a glowing cyan ring,'),
+            ('<span class="badge">46 syncs as of Dec 24, 2026</span>', '<span class="badge">52 syncs as of Dec 30, 2026</span>'),
+            ('<h3>JSD Apex Carbon</h3>', '<h3>JSD Apex Carbon</h3>\n<p class="desc"><strong>Facer 61 / Garmin 0 / GitHub 4</strong></p>'),
+            ('<h3>JSD Chrono Pulse — Yin Yang</h3>', '<h3>JSD Chrono Pulse — Yin Yang</h3>\n<p class="desc"><strong>Facer 52 / Garmin 10+ / GitHub 3</strong></p>'),
+            ('<h3>JSD CyberPod</h3>', '<h3>JSD CyberPod</h3>\n<p class="desc"><strong>Facer 22 / Garmin 10+ / GitHub 17</strong></p>'),
+            ('<h3>JSD Apex Compass</h3>', '<h3>JSD Apex Compass</h3>\n<p class="desc"><strong>Facer 17 / Garmin 10+ / GitHub 3</strong></p>'),
+            ('<h3>JSD StormCast</h3>', '<h3>JSD StormCast</h3>\n<p class="desc"><strong>Facer 13 / Garmin 1+ / GitHub 13</strong></p>'),
+            ('<h3>JSD Tactical HUD</h3>', '<h3>JSD Tactical HUD</h3>\n<p class="desc"><strong>Facer 14 / Garmin 10+ / GitHub 11</strong></p>'),
+            ('<h3>JSD Apex Orange Hybrid</h3>', '<h3>JSD Apex Orange Hybrid</h3>\n<p class="desc"><strong>Facer 11 / Garmin 10+ / GitHub 20</strong></p>'),
+            ('<h3>JSD Monarch Apex</h3>', '<h3>JSD Monarch Apex</h3>\n<p class="desc"><strong>Facer 6 / Garmin 1+ / GitHub 3</strong></p>'),
+            ('<h3>JSD Sovereign Amber</h3>', '<h3>JSD Sovereign Amber</h3>\n<p class="desc"><strong>Facer 4 / Garmin 1+ / GitHub 4</strong></p>'),
+          ]
+          for old, new in reps:
+              n = s.count(old)
+              print(n, old[:70])
+              assert n == 1, old
+              s = s.replace(old, new)
+          assert 'cream-and-black' not in s
+          assert 'at least 349' in s and 'JSD Apex Carbon</span>' in s
+          p.write_text(s)
+          print('patched ok')
+          PY
+      - name: Commit to main and remove one-off workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm .github/workflows/homepage-numbers-dec30.yml
+          git add index.html .github/workflows/homepage-numbers-dec30.yml
+          git diff --cached --stat
+          git commit -m "Update homepage numbers to 349 floor (Dec 30)"
+          git push origin main

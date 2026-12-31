@@ -15,7 +15,7 @@ jobs:
           s = p.read_text()
           reps = [
             ('<div class="stat"><b>109</b><span>total Facer syncs across all nine faces</span></div>', '<div class="stat"><b>at least 349</b><span>grand total floor: Facer 200 + Garmin at least 62 + GitHub 87</span></div>\n<div class="stat"><b>200</b><span>total Facer syncs across all nine faces</span></div>'),
-            ('<div class="stat"><b>46</b><span>syncs on JSD Chrono Pulse alone</span></div>', '<div class="stat"><b>52</b><span>syncs on JSD Chrono Pulse alone</span></div>\n<div class="stat"><b>at least 62</b><span>Garmin syncs (public buckets, floor)</span></div>\n<div class="stat"><b>87</b><span>GitHub downloads</span></div>'),
+            ('<div class="stat"><b>46</b><span>JSD Chrono Pulse syncs</span></div>', '<div class="stat"><b>52</b><span>JSD Chrono Pulse syncs</span></div>\n<div class="stat"><b>at least 62</b><span>Garmin syncs (public buckets, floor)</span></div>\n<div class="stat"><b>87</b><span>GitHub downloads</span></div>'),
             ('<span class="w-name">JSD Chrono Pulse</span>', '<span class="w-name">JSD Apex Carbon</span>'),
             ('alt="JSD Chrono Pulse cream-and-black split dial with cyan ring"', 'alt="JSD Chrono Pulse ivory and obsidian dial flowing into each other with cyan ring"'),
             ('A cream-and-black split dial with a glowing cyan ring,', 'An ivory and obsidian dial, the two tones flowing into each other (not split down the middle), with a glowing cyan ring,'),

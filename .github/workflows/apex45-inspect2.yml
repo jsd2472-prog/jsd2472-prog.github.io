@@ -1,0 +1,43 @@
+name: apex45-inspect2
+on: workflow_dispatch
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import re
+          def clean(s):
+              return re.sub(r'[A-Za-z0-9+/=]{160,}','<LONG>',s)
+          def show(title,s,a,b):
+              i=s.find(a); j=s.find(b,i+1) if i>=0 else -1
+              print('##',title,i,j)
+              print('```')
+              print(clean(s[i:j+len(b)] if i>=0 and j>=0 else s[max(0,i-200):i+1200]))
+              print('```')
+          h=open('index.html').read()
+          show('wearing',h,'<div class="wearing">','</div>')
+          show('lede',h,'<p class="lede">','</p>')
+          show('collection',h,'<h2>The Apex Orange Collection</h2>','</div>')
+          arts=re.findall(r'<article class="design">.*?</article>',h,re.S)
+          print('articles',len(arts))
+          for a in arts:
+              m=re.search(r'<h3>(.*?)</h3>',a)
+              print('CARD',m.group(1) if m else '?')
+          carb=[a for a in arts if 'Apex Carbon' in a][0]
+          print('## carbon card'); print('```'); print(clean(carb)); print('```')
+          for name in ['Compass','Apex Carbon']:
+              a=[x for x in arts if name in x][0]
+              print(name, re.findall(r'Facer[^<]*',a))
+          show('dashboard',h,'<section class="stats" id="stats">','</section>')
+          for t in ['seven','Seven','nine','Nine','9 watch','9 native','349','200','62']:
+              print('TERM',t,h.count(t))
+              for m in list(re.finditer(re.escape(t),h))[:6]:
+                  print('```'); print(clean(h[max(0,m.start()-220):m.start()+300])); print('```')
+          c=open('chronodock.html').read()
+          show('chrono steps',c,'<div class="steps">','</div>')
+          d=open('stats-data.js').read()
+          print('## stats-data len',len(d)); print('```'); print(d[:6000]); print('```')
+          PY

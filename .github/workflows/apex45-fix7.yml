@@ -1,0 +1,30 @@
+name: apex45-fix7
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Polish
+        run: |
+          python3 - <<'PY'
+          c=open('chronodock.html').read()
+          old='existing <code>.apk</code>'
+          print('chrono',c.count(old))
+          c=c.replace(old,'existing <code>.wfs</code>, <code>.aab</code>, <code>.apk</code>',1)
+          open('chronodock.html','w').write(c)
+          h=open('index.html').read()
+          print('seven',h.count('separate from these seven'))
+          h=h.replace('separate from these seven','separate from these eight')
+          open('index.html','w').write(h)
+          PY
+      - name: Commit and push
+        run: |
+          rm -f .github/workflows/apex45-fix7.yml
+          git config user.name "jsd2472-prog"
+          git config user.email "jsd2472-prog@users.noreply.github.com"
+          git add -A; git status --short
+          git commit -m "ChronoDock step 1 wfs/aab, eight-face wording"
+          git push

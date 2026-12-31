@@ -1,0 +1,37 @@
+name: apex45-fix2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix wearing and card image
+        run: |
+          python3 - <<'PY'
+          import re
+          ART='assets/apex45-screenshot-crop-dec31-720.jpg'
+          h=open('index.html').read()
+          h,n=re.subn(r'(<span class="w-name">)[^<]*(</span>)',r'\g<1>JSD Apex 45 - Tapered Digital\g<2>',h)
+          print('w-name',n); assert n==1
+          arts=list(re.finditer(r'<article class="design">.*?</article>',h,re.S))
+          a=arts[-1]; blk=a.group(0); assert 'Apex 45' in blk
+          blk2,n=re.subn(r'<img class="face-img[^"]*" src="[^"]*" alt="[^"]*">','<img class="face-img face-img-apex45" src="'+ART+'" alt="JSD Apex 45 - Tapered Digital watch face" style="width:100%;height:100%;object-fit:cover;object-position:center">',blk,count=1)
+          print('card img',n); assert n==1
+          h=h[:a.start()]+blk2+h[a.end():]
+          if 'complete 8-face Apex Orange Collection, finished by Apex 45' not in h:
+              h=h.replace('one signature color.','one signature color. Now the complete 8-face Apex Orange Collection, finished by Apex 45 — the final Apex Orange Collection face. Future faces will be standalone unless a new collection starts.',1)
+          for pat in [r'>7<',r'7 faces',r'7 FACES']:
+              print(pat,len(re.findall(pat,h)))
+              for m in list(re.finditer(pat,h))[:6]: print(re.sub(r'[A-Za-z0-9+/=]{80,}','<L>',h[max(0,m.start()-120):m.start()+120]).replace(chr(10),' '))
+          open('index.html','w').write(h)
+          PY
+      - name: Commit and push
+        run: |
+          rm -f .github/workflows/apex45-inspect5.yml .github/workflows/apex45-fix2.yml
+          git config user.name "jsd2472-prog"
+          git config user.email "jsd2472-prog@users.noreply.github.com"
+          git add -A; git status --short
+          git commit -m "Fix Apex 45 wearing name and card artwork"
+          git push

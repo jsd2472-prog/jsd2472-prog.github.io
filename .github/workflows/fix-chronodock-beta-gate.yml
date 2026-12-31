@@ -1,0 +1,102 @@
+name: Fix ChronoDock beta gate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Repair corrupted initBetaGate tail
+        run: |
+          python3 <<'PY'
+          import pathlib
+          p = pathlib.Path("chronodock.html")
+          s = p.read_text()
+          marker = "      const list = Array.isArray(releases) ? releases.filter((r) =>"
+          assert s.count(marker) == 1, ("marker count", s.count(marker))
+          head, tail = s.split(marker, 1)
+          assert "Try a feature and report what broke" in tail, "corrupted footer injection not in tail"
+          assert tail.rstrip().endswith("</html>"), "tail does not end with </html>"
+          assert "refreshCounterBtn.addEventListener" not in head
+          assert "mobRefreshBtn.addEventListener" not in head
+          replacement = '''      const list = Array.isArray(releases) ? releases.filter((r) => r && !r.draft) : [];
+                const mobile = applyMobileReleaseData(list);
+                const release =
+                  list.find((r) => r.tag_name === BETA_CONFIG.primaryTag) ||
+                  list.find((r) => r.tag_name === BETA_CONFIG.fallbackTag);
+                if (!release) {
+                  renderClosed(BETA_CONFIG.maxDownloads, "Unable to verify live beta slots right now. Please try again shortly.");
+                  return;
+                }
+                const tag = release.tag_name;
+                const assets = Array.isArray(release.assets) ? release.assets : [];
+                const isDesktopAsset = (a) =>
+                  a && typeof a.name === "string" &&
+                  (a.name.toLowerCase().endsWith(".exe") || a.name.toLowerCase().endsWith(".tar.gz"));
+                const winAsset = assets.find((a) => a && typeof a.name === "string" && a.name.toLowerCase().endsWith(".exe"));
+                const linuxAsset = assets.find((a) => a && typeof a.name === "string" && a.name.toLowerCase().endsWith(".tar.gz"));
+                const apiCount = assets.filter(isDesktopAsset).reduce((sum, a) => sum + (Number(a.download_count) || 0), 0);
+                const count = Math.max(apiCount, getLocalFloor(tag));
+                const winUrl = winAsset ? winAsset.browser_download_url : "";
+                const linuxUrl = linuxAsset ? linuxAsset.browser_download_url : "";
+                const closed = count >= BETA_CONFIG.maxDownloads;
+                try {
+                  sessionStorage.setItem(CACHE_KEY, JSON.stringify({
+                    ts: Date.now(), closed, count, reason: "", tag, winUrl, linuxUrl, mobile,
+                  }));
+                } catch (_) {}
+                if (closed) {
+                  renderClosed(count);
+                } else {
+                  renderOpen(tag, count, winUrl, linuxUrl);
+                }
+              } catch (err) {
+                if (err && (err.status === 403 || err.status === 429)) {
+                  renderRateLimited();
+                  renderMobileRateLimited();
+                } else {
+                  renderClosed(BETA_CONFIG.maxDownloads, "Unable to verify live beta slots right now. Please try again shortly.");
+                  renderMobileClosed(BETA_CONFIG.mobileMaxDownloads, "Unable to verify mobile beta slots right now. Please try again shortly.");
+                }
+              }
+            }
+
+            [refreshCounterBtn, mobRefreshBtn].filter(Boolean).forEach((btn) => {
+              btn.addEventListener("click", () => {
+                try { sessionStorage.removeItem(CACHE_KEY); } catch (_) {}
+                initBetaGate();
+              });
+            });
+
+            initBetaGate();
+          </script>
+        </body>
+      </html>
+          '''
+          p.write_text(head + replacement)
+          print("chronodock.html repaired")
+          PY
+      - name: Verify JavaScript syntax
+        run: |
+          python3 <<'PY'
+          import pathlib, re
+          s = pathlib.Path("chronodock.html").read_text()
+          scripts = re.findall(r"<script>(.*?)</script>", s, re.S)
+          assert scripts, "no script blocks found"
+          pathlib.Path("/tmp/chronodock.js").write_text(scripts[-1])
+          print("script blocks:", len(scripts))
+          PY
+          node --check /tmp/chronodock.js
+      - name: Commit repair
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chronodock.html
+          git diff --cached --stat
+          git commit -m "Fix ChronoDock beta gate script truncation"
+          git push

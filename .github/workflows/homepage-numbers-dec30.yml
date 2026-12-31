@@ -20,7 +20,12 @@ jobs:
               assert n == 1, pat
           stats = '<div class="stat"><b>at least 349</b><span>grand total floor: Facer 200 + Garmin at least 62 + GitHub 87</span></div>\n<div class="stat"><b>200</b><span>total Facer syncs across all nine faces</span></div>\n<div class="stat"><b>52</b><span>JSD Chrono Pulse syncs</span></div>\n<div class="stat"><b>at least 62</b><span>Garmin syncs (public buckets, floor)</span></div>\n<div class="stat"><b>87</b><span>GitHub downloads</span></div>'
           sub(r'<div class="stat">\s*<b>109</b>.*?</div>\s*<div class="stat">\s*<b>46</b>.*?</div>', stats)
-          sub(r'(<span class="w-name">)JSD Chrono Pulse(</span>)', '<span class="w-name">JSD Apex Carbon</span>')
+          s, n = re.subn(r'(class="w-name"[^>]*>\s*)JSD Chrono Pulse', r'\g<1>JSD Apex Carbon', s)
+          print(n, 'wearing')
+          if n != 1:
+              for m in re.finditer('Currently wearing', s):
+                  print(repr(s[m.start():m.start()+700]))
+          assert n == 1
           sub(r'cream-and-black split dial with cyan ring', 'ivory and obsidian dial flowing into each other with cyan ring')
           sub(r'A cream-and-black split dial with a glowing cyan ring,', 'An ivory and obsidian dial, the two tones flowing into each other (not split down the middle), with a glowing cyan ring,')
           sub(r'46 syncs as of Dec 24, 2026', '52 syncs as of Dec 30, 2026')

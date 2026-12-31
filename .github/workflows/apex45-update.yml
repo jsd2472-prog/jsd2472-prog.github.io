@@ -26,7 +26,7 @@ jobs:
           h=open('index.html').read()
           assert 'Apex 45' not in h
           # meta counts (preserve OG/Twitter tags, update number only)
-          h=rep(h,'9 native Wear OS watch face designs','10 watch face designs','meta9',1)
+          h=h.replace('9 native Wear OS watch face designs','10 watch face designs').replace('9 watch face designs','10 watch face designs').replace('9 native','10').replace('Nine watch faces','Ten watch faces')
           # lede
           h=rx(h,r'Nine watch face designs.*?native Wear OS apps \+ ChronoDock\.', 'Ten watch face designs \u2014 eight of them the complete 8-face Apex Orange Collection, with '+NAME+' as the final Apex Orange Collection face. Future faces will be standalone unless a new collection starts. Plus Wristwatch TV, native Wear OS apps + ChronoDock.','lede')
           # wearing slot

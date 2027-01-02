@@ -1,9 +1,9 @@
 window.JSD_SNAPSHOT = {
-  "generatedAt": "2026-12-31T23:45:00Z",
-  "grandTotalInstalls": 306,
-  "totalDownloads": 82,
-  "totalFacerSyncs": 201,
-  "totalGarminDownloads": 23,
+  "generatedAt": "2027-01-02T02:10:00Z",
+  "grandTotalInstalls": 377,
+  "totalDownloads": 91,
+  "totalFacerSyncs": 223,
+  "totalGarminDownloads": 63,
   "totalStars": 0,
   "products": [
     {
@@ -38,8 +38,24 @@ window.JSD_SNAPSHOT = {
       "repoUrl": "https://github.com/jsd2472-prog/JsdApexCarbon-WearOS6",
       "driveUrl": "https://drive.google.com/file/d/1O7MRf-nT0A_hT_e8ZtA6SIwKeDNtN9Rl/view?usp=drivesdk",
       "stars": 0,
-      "totalDownloads": 2,
+      "totalDownloads": 4,
       "releases": [
+        {
+          "tag": "v1.0.1",
+          "title": "JSD Apex Carbon v1.0.1",
+          "publishedAt": "",
+          "htmlUrl": "https://github.com/jsd2472-prog/JsdApexCarbon-WearOS6/releases/tag/v1.0.1",
+          "assets": [
+            {
+              "name": "JsdApexCarbon_phone_companion.apk",
+              "downloadCount": 0
+            },
+            {
+              "name": "JsdApexCarbon_wear_os.apk",
+              "downloadCount": 2
+            }
+          ]
+        },
         {
           "tag": "v1.0.0",
           "title": "JSD Apex Carbon v1.0.0 \u2014 Wear OS 6 Watch Face & Companion Studio",
@@ -217,7 +233,7 @@ window.JSD_SNAPSHOT = {
       "repoUrl": "https://github.com/jsd2472-prog/JsdApex-WearOS6",
       "driveUrl": "https://drive.google.com/file/d/15_2FB4_8xlMctZ92s1Yrp0oY2mg7nxa_/view?usp=drivesdk",
       "stars": 0,
-      "totalDownloads": 19,
+      "totalDownloads": 21,
       "releases": [
         {
           "tag": "v1.0.0",
@@ -227,7 +243,7 @@ window.JSD_SNAPSHOT = {
           "assets": [
             {
               "name": "JsdApex-1.0.0-release.apk",
-              "downloadCount": 19,
+              "downloadCount": 21,
               "sizeBytes": 268180,
               "downloadUrl": "https://github.com/jsd2472-prog/JsdApex-WearOS6/releases/download/v1.0.0/JsdApex-1.0.0-release.apk"
             }
@@ -242,7 +258,7 @@ window.JSD_SNAPSHOT = {
       "repoUrl": "https://github.com/jsd2472-prog/JsdTacticalHud-WearOS6",
       "driveUrl": "https://drive.google.com/file/d/1BKu9If_Qpabba8mT2az4sEiPb4LHoX9y/view?usp=drivesdk",
       "stars": 0,
-      "totalDownloads": 11,
+      "totalDownloads": 12,
       "releases": [
         {
           "tag": "v1.0.0",
@@ -258,7 +274,7 @@ window.JSD_SNAPSHOT = {
             },
             {
               "name": "JsdTacticalHud-1.0.0-release.apk",
-              "downloadCount": 10,
+              "downloadCount": 11,
               "sizeBytes": 787180,
               "downloadUrl": "https://github.com/jsd2472-prog/JsdTacticalHud-WearOS6/releases/download/v1.0.0/JsdTacticalHud-1.0.0-release.apk"
             }
@@ -273,7 +289,7 @@ window.JSD_SNAPSHOT = {
       "repoUrl": "https://github.com/jsd2472-prog/JsdCyberPod-WearOS6",
       "driveUrl": "https://drive.google.com/file/d/1_E2xdteH1L0LPmVvH38HJR3cu3A9iVk5/view?usp=drivesdk",
       "stars": 0,
-      "totalDownloads": 17,
+      "totalDownloads": 18,
       "releases": [
         {
           "tag": "v1.0.0",
@@ -289,7 +305,7 @@ window.JSD_SNAPSHOT = {
             },
             {
               "name": "JsdCyberPod-1.0.0-release.apk",
-              "downloadCount": 14,
+              "downloadCount": 15,
               "sizeBytes": 741992,
               "downloadUrl": "https://github.com/jsd2472-prog/JsdCyberPod-WearOS6/releases/download/v1.0.0/JsdCyberPod-1.0.0-release.apk"
             }
@@ -304,7 +320,7 @@ window.JSD_SNAPSHOT = {
       "repoUrl": "https://github.com/jsd2472-prog/JsdStormCast-WearOS6",
       "driveUrl": "https://drive.google.com/file/d/1uYEysSXSCpD5pQjs9nJ1IITW7uk7Mixg/view?usp=drivesdk",
       "stars": 0,
-      "totalDownloads": 11,
+      "totalDownloads": 14,
       "releases": [
         {
           "tag": "v1.0.0",
@@ -320,7 +336,7 @@ window.JSD_SNAPSHOT = {
             },
             {
               "name": "JsdStormCast-1.0.0-release.apk",
-              "downloadCount": 8,
+              "downloadCount": 11,
               "sizeBytes": 362292,
               "downloadUrl": "https://github.com/jsd2472-prog/JsdStormCast-WearOS6/releases/download/v1.0.0/JsdStormCast-1.0.0-release.apk"
             }
@@ -336,8 +352,8 @@ window.JSD_SNAPSHOT = {
     "collectionUrl": "https://beta.facer.io/collection/jsd-apex-orange-series-1b13b1ace5",
     "followers": 16,
     "following": 10,
-    "snapshotUpdatedAt": "2026-12-31T23:45:00Z",
-    "totalSyncs": 201,
+    "snapshotUpdatedAt": "2027-01-02T02:07:00Z",
+    "totalSyncs": 223,
     "totalFaces": 11,
     "faces": [
       {
@@ -347,13 +363,12 @@ window.JSD_SNAPSHOT = {
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
-        "url": "https://www.facer.io/watchface/kEJmYyKxAf",
-        "urlNote": "Standalone, published Jan 1 2027. Facer live; Garmin not yet; GitHub not yet; Amazfit no. Sync count unknown (0 placeholder) - Jason dashboard total was 223 on Jan 1 4:44 PM CST with no per-face breakdown, so totals left at prior snapshot to avoid contradicting per-face entries."
+        "url": "https://www.facer.io/watchface/kEJmYyKxAf"
       },
       {
         "id": "KoesuADyhP",
         "name": "JSD Apex 45 - Tapered Digital",
-        "syncs": 0,
+        "syncs": 5,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -362,7 +377,7 @@ window.JSD_SNAPSHOT = {
       {
         "id": "DPrD8e6S84",
         "name": "JSD Chrono Pulse - Yin Yang",
-        "syncs": 46,
+        "syncs": 53,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -371,7 +386,7 @@ window.JSD_SNAPSHOT = {
       {
         "id": "HHSjwXweU4",
         "name": "JSD CyberPod - Motorsport",
-        "syncs": 19,
+        "syncs": 24,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -380,7 +395,7 @@ window.JSD_SNAPSHOT = {
       {
         "id": "0FD76B8Efl",
         "name": "JSD Apex Compass - Tactical",
-        "syncs": 12,
+        "syncs": 20,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -389,7 +404,7 @@ window.JSD_SNAPSHOT = {
       {
         "id": "Nyxw9ZQDK7",
         "name": "JSD StormCast - Live Weather",
-        "syncs": 10,
+        "syncs": 14,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -398,7 +413,7 @@ window.JSD_SNAPSHOT = {
       {
         "id": "7fCBr8OxF8",
         "name": "JSD Tactical HUD - Twin Panel",
-        "syncs": 9,
+        "syncs": 14,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -407,7 +422,7 @@ window.JSD_SNAPSHOT = {
       {
         "id": "l2IF2kImSU",
         "name": "JSD Apex Orange - Hybrid Dial",
-        "syncs": 6,
+        "syncs": 12,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -416,7 +431,7 @@ window.JSD_SNAPSHOT = {
       {
         "id": "oADLHuKwmV",
         "name": "JSD Monarch Apex - Butterfly",
-        "syncs": 4,
+        "syncs": 6,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -425,7 +440,7 @@ window.JSD_SNAPSHOT = {
       {
         "id": "rZ5ZfAbg29",
         "name": "JSD Sovereign Amber - Jewel",
-        "syncs": 2,
+        "syncs": 4,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -434,7 +449,7 @@ window.JSD_SNAPSHOT = {
       {
         "id": "ArEAxJhpaN",
         "name": "JSD Apex Carbon - 3K Weave",
-        "syncs": 1,
+        "syncs": 71,
         "comments": 0,
         "status": "Live",
         "platform": "Wear OS (WFF)",
@@ -447,7 +462,7 @@ window.JSD_SNAPSHOT = {
     "developerName": "JSD-CONCEPTS",
     "developerUrl": "https://apps.garmin.com/developer/0508ce1f-7d4d-4207-9553-fd43ee63f742/apps",
     "dashboardUrl": "https://apps.garmin.com/developer/dashboard",
-    "totalDownloads": 23,
+    "totalDownloads": 63,
     "liveApps": 9,
     "totalApps": 10,
     "apps": [
@@ -461,7 +476,8 @@ window.JSD_SNAPSHOT = {
         "averageRating": 0,
         "reviewCount": 0,
         "version": "1.0.0",
-        "storeUrl": "https://apps.garmin.com/apps/1eb89ef5-0706-49a7-8994-7c42b7d098df"
+        "storeUrl": "https://apps.garmin.com/apps/1eb89ef5-0706-49a7-8994-7c42b7d098df",
+        "downloadsBucket": "pending review - not live"
       },
       {
         "key": "JsdSovereignAmber",
@@ -469,11 +485,12 @@ window.JSD_SNAPSHOT = {
         "id": "c4278ae7-b993-4d34-8e4e-c95369f9cefa",
         "status": "APPROVED",
         "live": true,
-        "downloads": 0,
+        "downloads": 1,
         "averageRating": 0,
         "reviewCount": 0,
         "version": "1.0.0",
-        "storeUrl": "https://apps.garmin.com/apps/c4278ae7-b993-4d34-8e4e-c95369f9cefa"
+        "storeUrl": "https://apps.garmin.com/apps/c4278ae7-b993-4d34-8e4e-c95369f9cefa",
+        "downloadsBucket": "1+"
       },
       {
         "key": "JsdMonarchApex",
@@ -481,11 +498,12 @@ window.JSD_SNAPSHOT = {
         "id": "bb9c239b-4e91-43d4-8b45-3dab2d0b7661",
         "status": "APPROVED",
         "live": true,
-        "downloads": 0,
+        "downloads": 10,
         "averageRating": 0,
         "reviewCount": 0,
         "version": "1.0.0",
-        "storeUrl": "https://apps.garmin.com/apps/bb9c239b-4e91-43d4-8b45-3dab2d0b7661"
+        "storeUrl": "https://apps.garmin.com/apps/bb9c239b-4e91-43d4-8b45-3dab2d0b7661",
+        "downloadsBucket": "10+"
       },
       {
         "key": "JsdApexCarbon",
@@ -493,11 +511,12 @@ window.JSD_SNAPSHOT = {
         "id": "5439ddda-143a-461b-919b-bfa69ecb687a",
         "status": "APPROVED",
         "live": true,
-        "downloads": 0,
+        "downloads": 1,
         "averageRating": 0,
         "reviewCount": 0,
         "version": "1.0.0",
-        "storeUrl": "https://apps.garmin.com/apps/5439ddda-143a-461b-919b-bfa69ecb687a"
+        "storeUrl": "https://apps.garmin.com/apps/5439ddda-143a-461b-919b-bfa69ecb687a",
+        "downloadsBucket": "1+"
       },
       {
         "key": "JsdCyberPod",
@@ -506,10 +525,11 @@ window.JSD_SNAPSHOT = {
         "status": "APPROVED",
         "live": true,
         "downloads": 10,
-        "averageRating": 0,
-        "reviewCount": 0,
+        "averageRating": 5.0,
+        "reviewCount": 1,
         "version": "1.0.0",
-        "storeUrl": "https://apps.garmin.com/apps/fe986eb2-fd3a-4105-ad00-0f550706e658"
+        "storeUrl": "https://apps.garmin.com/apps/fe986eb2-fd3a-4105-ad00-0f550706e658",
+        "downloadsBucket": "10+"
       },
       {
         "key": "JsdChronoPulse",
@@ -517,11 +537,12 @@ window.JSD_SNAPSHOT = {
         "id": "19a40ab0-8d4f-4440-87d8-b0d367b078bb",
         "status": "APPROVED",
         "live": true,
-        "downloads": 1,
+        "downloads": 10,
         "averageRating": 0,
         "reviewCount": 0,
         "version": "1.0.0",
-        "storeUrl": "https://apps.garmin.com/apps/19a40ab0-8d4f-4440-87d8-b0d367b078bb"
+        "storeUrl": "https://apps.garmin.com/apps/19a40ab0-8d4f-4440-87d8-b0d367b078bb",
+        "downloadsBucket": "10+"
       },
       {
         "key": "JsdTacticalHud",
@@ -530,10 +551,11 @@ window.JSD_SNAPSHOT = {
         "status": "APPROVED",
         "live": true,
         "downloads": 10,
-        "averageRating": 0,
-        "reviewCount": 0,
+        "averageRating": 5.0,
+        "reviewCount": 1,
         "version": "1.0.0",
-        "storeUrl": "https://apps.garmin.com/apps/081f5b30-3687-457d-aac2-592353e08fe8"
+        "storeUrl": "https://apps.garmin.com/apps/081f5b30-3687-457d-aac2-592353e08fe8",
+        "downloadsBucket": "10+"
       },
       {
         "key": "JsdApexCompass",
@@ -541,11 +563,12 @@ window.JSD_SNAPSHOT = {
         "id": "503c1eb7-86f8-4f03-806d-5fdcdede7223",
         "status": "APPROVED",
         "live": true,
-        "downloads": 1,
-        "averageRating": 0,
-        "reviewCount": 0,
+        "downloads": 10,
+        "averageRating": 5.0,
+        "reviewCount": 1,
         "version": "1.0.0",
-        "storeUrl": "https://apps.garmin.com/apps/503c1eb7-86f8-4f03-806d-5fdcdede7223"
+        "storeUrl": "https://apps.garmin.com/apps/503c1eb7-86f8-4f03-806d-5fdcdede7223",
+        "downloadsBucket": "10+"
       },
       {
         "key": "JsdApexOrange",
@@ -553,11 +576,12 @@ window.JSD_SNAPSHOT = {
         "id": "af4c6f04-b79e-4751-9cfb-b34402f4b21a",
         "status": "APPROVED",
         "live": true,
-        "downloads": 1,
-        "averageRating": 0,
-        "reviewCount": 0,
+        "downloads": 10,
+        "averageRating": 5.0,
+        "reviewCount": 1,
         "version": "1.0.0",
-        "storeUrl": "https://apps.garmin.com/apps/af4c6f04-b79e-4751-9cfb-b34402f4b21a"
+        "storeUrl": "https://apps.garmin.com/apps/af4c6f04-b79e-4751-9cfb-b34402f4b21a",
+        "downloadsBucket": "10+"
       },
       {
         "key": "JsdStormCast",
@@ -565,13 +589,16 @@ window.JSD_SNAPSHOT = {
         "id": "a8c21ba7-d1b2-4e58-a002-3e453ec47b7e",
         "status": "APPROVED",
         "live": true,
-        "downloads": 0,
-        "averageRating": 0,
-        "reviewCount": 0,
+        "downloads": 1,
+        "averageRating": 5.0,
+        "reviewCount": 1,
         "version": "1.0.0",
-        "storeUrl": "https://apps.garmin.com/apps/a8c21ba7-d1b2-4e58-a002-3e453ec47b7e"
+        "storeUrl": "https://apps.garmin.com/apps/a8c21ba7-d1b2-4e58-a002-3e453ec47b7e",
+        "downloadsBucket": "1+"
       }
-    ]
+    ],
+    "totalDownloadsNote": "Floor: public Connect IQ buckets (10+ means 10-49), verified Jan 1 2027 4:53 PM CST across 9 live faces; Apex 45 pending review, not live, 0. Actual total is at least 63.",
+    "snapshotUpdatedAt": "2027-01-01T22:53:00Z"
   },
   "issues": [],
   "redditPosts": [
@@ -632,5 +659,8 @@ window.JSD_SNAPSHOT = {
       "products": "Wristwatch TV, JSD Apex"
     }
   ],
-  "snapshotNote": "Jan 1 2027: JSD Apex Digital Butterfly added (Facer live, standalone; Garmin/GitHub not yet). Totals unchanged from Dec 31 23:45Z snapshot (grand 306, Facer 201, Garmin 23, GitHub 82) because Jason's Jan 1 dashboard total (223 Facer syncs) had no per-face breakdown and existing per-face entries do not sum to the total; grand-total definition still undecided."
+  "snapshotNote": "Jan 1 2027 evening reconcile: Facer 223 exact per-face from Jason dashboard screenshot 8:07 PM CST; Garmin floor 63 buckets verified 4:53 PM CST (9 live, Apex 45 pending review not live); GitHub 91 exact incl Wristwatch TV 9, faces-only 82, pulled 8:10 PM CST. Totals are floors: at least 377 site-definition, at least 368 faces-only; definition undecided.",
+  "grandTotalNote": "Floor (at least 377): Facer 223 exact (Jason dashboard Jan 1 2027 8:07 PM CST, 11 faces) + Garmin at least 63 (public buckets, 9 live faces, Jan 1 4:53 PM CST; Apex 45 pending) + GitHub 91 exact (Jan 1 8:10 PM CST, incl Wristwatch TV app 9). Faces-only floor at least 368 (excl Wristwatch TV). Counting definition undecided - Jason has not chosen. ChronoDock/WatchMaker excluded. Milestone post at 500 watch faces only.",
+  "facesOnlyTotalInstalls": 368,
+  "totalFaces": 11
 };

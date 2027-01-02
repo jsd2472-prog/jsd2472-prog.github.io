@@ -1,4 +1,4 @@
-// Unified catalog for JSD CONCEPTS apps and all 10 released Wear OS 5/6 watch faces.
+// Unified catalog for JSD CONCEPTS apps and all 11 released Wear OS 5/6 watch faces.
 // Every watch face uses the matching brushed-titanium studio watch render from assets/.
 
 const JSD_CATALOG = {
@@ -39,19 +39,46 @@ const JSD_CATALOG = {
 
   watchFaces: [
     {
+      name: "JSD Apex Digital Butterfly",
+      version: "v1.0.0",
+      status: "New · Standalone",
+      released: true,
+      image: "assets/watch-apex-digital-butterfly.png",
+      size: "754 KB APK",
+      packageId: "com.watchface.apexdigitalbutterfly",
+      sha256: "379542A495FBBF5B27FDF060B3B6F1A706E5CA008FB690731E52F8D53AB63965",
+      description:
+        "Standalone digital Wear OS 5/6 WFF v2 watch face featuring a vibrant amber butterfly centerpiece, full outer progress ring, oversized cyan digital time + AM/PM seconds, 6 customizable circular telemetry pods (Heart Rate, Steps, Calories, Rain %, Weather/Temp, and Alerts), 7 theme colors, 5 dial backgrounds, 5 time fonts, and Low-OPR OLED AOD.",
+      links: {
+        githubApk:
+          "https://github.com/jsd2472-prog/JsdApexDigitalButterfly-WearOS6/releases/download/v1.0.0/ApexDigitalButterfly_wear_os.apk",
+        companionApk:
+          "https://github.com/jsd2472-prog/JsdApexDigitalButterfly-WearOS6/releases/download/v1.0.0/ApexDigitalButterfly_phone_companion.apk",
+        facerUrl: "https://www.facer.io/watchface/kEJmYyKxAf",
+        releasePage:
+          "https://github.com/jsd2472-prog/JsdApexDigitalButterfly-WearOS6/releases/tag/v1.0.0"
+      }
+    },
+    {
       name: "JSD Apex 45",
       version: "v1.0.0",
-      status: "New · Apex Orange #8 (Final)",
+      status: "Apex Orange #8 (Final)",
       released: true,
       image: "assets/watch-apex-45.png",
-      size: "894 KB WFF",
+      size: "742 KB APK",
       packageId: "jsd.watchface.apex45",
-      sha256: "074EDE3F4D65CFF85EB1B7EA4F79B423CEBD8BCC8D53E16CB84F955B5E940AA9",
+      sha256: "A5F5E5DB0ACBB001887730ECFDE2B916A8C7ECF63E603EFE1AB9E636458671F9",
       description:
         "The 8th and final watch face closing out the JSD Apex Orange Collection — dark honeycomb tactical WFF v2 dial with tapered 16-segment Steps & Battery arcs, bold digital time + AM/PM seconds, Rain %, UV Index, Alerts, Heart Rate, Battery %, live weather, and top JSD bezel medallion.",
       links: {
+        githubApk:
+          "https://github.com/jsd2472-prog/JsdApex45-WearOS6/releases/download/v1.0.0/JSDApex45_wear_os.apk",
+        companionApk:
+          "https://github.com/jsd2472-prog/JsdApex45-WearOS6/releases/download/v1.0.0/JSDApex45_phone_companion.apk",
         facerUrl: "https://www.facer.io/watchface/KoesuADyhP",
-        garminUrl: "https://apps.garmin.com/apps/1eb89ef5-0706-49a7-8994-7c42b7d098df"
+        garminUrl: "https://apps.garmin.com/apps/1eb89ef5-0706-49a7-8994-7c42b7d098df",
+        releasePage:
+          "https://github.com/jsd2472-prog/JsdApex45-WearOS6/releases/tag/v1.0.0"
       }
     },
     {
